@@ -3,62 +3,107 @@
 @php
     $primaryUrl = $homepage->hero_primary_url ?: route('storefront.products.index');
     $secondaryUrl = $homepage->hero_secondary_url ?: route('storefront.bundles.index');
-    $heroProducts = $featured->filter(fn ($p) => $p->getFirstMedia('cover'))->take(3);
+    $showcase = $featured->isNotEmpty() ? $featured : $latest;
+    $heroCard = $showcase->first();
+    $heroRows = $showcase->slice(1, 2);
     $latestOnly = $latest->reject(fn ($p) => $featured->contains('id', $p->id))->take(3);
     $hasCatalog = $featured->isNotEmpty() || $latest->isNotEmpty();
+    $propIcons = ['sparkles', 'book', 'bolt', 'shield', 'refresh', 'grid'];
+    // Column counts that avoid a lone card on the last row.
+    $productCols = fn (int $count) => match (true) {
+        $count % 4 === 0 && $count % 3 !== 0 => 'xl:grid-cols-4',
+        default => 'lg:grid-cols-3',
+    };
+    $categoryCols = fn (int $count) => match (true) {
+        $count <= 2 => 'lg:grid-cols-2',
+        $count === 3, $count === 6, $count === 9 => 'lg:grid-cols-3',
+        $count === 5 => 'lg:grid-cols-3 xl:grid-cols-5',
+        default => 'lg:grid-cols-4',
+    };
 @endphp
 
 @section('content')
     {{-- Hero --}}
-    <section class="relative overflow-hidden border-b border-zinc-200">
-        <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#f4f4f5_1px,transparent_1px),linear-gradient(to_bottom,#f4f4f5_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top_left,black_35%,transparent_75%)]" aria-hidden="true"></div>
-        <div class="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-12">
-            <div class="{{ $heroProducts->isNotEmpty() ? 'lg:col-span-6' : 'lg:col-span-9' }}">
-                <p class="eyebrow">{{ $homepage->hero_eyebrow }}</p>
-                <h1 class="mt-4 text-4xl font-semibold leading-[1.08] tracking-tightest text-ink sm:text-5xl lg:text-[3.5rem]">{{ $homepage->hero_title }}</h1>
-                <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">{{ $homepage->hero_subtitle }}</p>
-                <div class="mt-9 flex flex-wrap gap-3">
-                    <a href="{{ $primaryUrl }}" class="btn-primary btn-lg">{{ $homepage->hero_primary_label }}</a>
+    <section class="relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-100/50 blur-3xl" aria-hidden="true"></div>
+        <div class="container-page relative grid grid-cols-1 items-center gap-14 pb-16 pt-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
+            <div class="min-w-0 lg:col-span-7">
+                <p class="eyebrow rounded-full bg-white px-3.5 py-1.5 shadow-soft ring-1 ring-line/70">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
+                    {{ $homepage->hero_eyebrow }}
+                </p>
+                <h1 class="display mt-7 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]">{{ $homepage->hero_title }}</h1>
+                <p class="lead mt-6 max-w-xl">{{ $homepage->hero_subtitle }}</p>
+                <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                    <a href="{{ $primaryUrl }}" class="btn-accent btn-lg">
+                        {{ $homepage->hero_primary_label }}
+                        <x-storefront.icon name="arrow-right" class="h-4 w-4" stroke="2" />
+                    </a>
                     <a href="{{ $secondaryUrl }}" class="btn-secondary btn-lg">{{ $homepage->hero_secondary_label }}</a>
                 </div>
-                <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600">
-                    @foreach (['Secure checkout by Gumroad', 'Instant digital delivery', 'Documentation included'] as $point)
+                <ul class="mt-10 grid gap-3 text-sm text-ink-soft sm:flex sm:flex-wrap sm:gap-x-6">
+                    @foreach ([['lock', 'Secure checkout by Gumroad'], ['bolt', 'Instant digital delivery'], ['book', 'Documentation included']] as [$icon, $point])
                         <li class="flex items-center gap-2">
-                            <svg class="h-4 w-4 text-brand-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.58l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>
+                            <x-storefront.icon :name="$icon" class="h-[1.125rem] w-[1.125rem] text-brand-600" />
                             {{ $point }}
                         </li>
                     @endforeach
                 </ul>
-            </div>
 
-            @if ($heroProducts->isNotEmpty())
-                <div class="lg:col-span-6">
-                    <div class="grid grid-cols-6 gap-4">
-                        @foreach ($heroProducts as $product)
-                            @php($media = $product->getFirstMedia('cover'))
-                            <a href="{{ $product->url() }}" @class([
-                                'group overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm',
-                                'col-span-6' => $heroProducts->count() === 1,
-                                'col-span-6 sm:col-span-4' => $heroProducts->count() > 1 && $loop->first,
-                                'col-span-3 sm:col-span-2' => $heroProducts->count() > 1 && ! $loop->first,
-                            ])>
-                                <img src="{{ $media->hasGeneratedConversion('card') ? $media->getUrl('card') : $media->getUrl() }}" alt="{{ $product->name }}" class="aspect-[4/3] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" width="960" height="720" @if (! $loop->first) loading="lazy" @endif>
-                            </a>
+                @if ($categories->isNotEmpty())
+                    <div class="mt-10 flex flex-wrap items-center gap-2">
+                        <span class="mr-1 text-sm text-muted">Explore</span>
+                        @foreach ($categories->take(6) as $category)
+                            <a href="{{ $category->url() }}" class="chip">{{ $category->name }}</a>
                         @endforeach
                     </div>
-                </div>
-            @endif
+                @endif
+            </div>
+
+            <div class="min-w-0 lg:col-span-5">
+                @if ($heroCard)
+                    <div class="relative mx-auto max-w-md lg:ml-auto lg:mr-0">
+                        <x-storefront.product-card :product="$heroCard" :eager="true" />
+                        @if ($heroRows->isNotEmpty())
+                            <div class="mt-4 space-y-3 sm:-ml-10 lg:-ml-16">
+                                @foreach ($heroRows as $product)
+                                    <x-storefront.product-row :product="$product" />
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                @elseif (! empty($homepage->value_props))
+                    <div class="surface mx-auto max-w-md space-y-2 p-3 lg:ml-auto lg:mr-0">
+                        @foreach ($homepage->value_props as $prop)
+                            <div class="flex items-start gap-4 rounded-2xl p-4 {{ $loop->first ? 'bg-canvas' : '' }}">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                                    <x-storefront.icon :name="$propIcons[$loop->index % count($propIcons)]" class="h-5 w-5" />
+                                </span>
+                                <div>
+                                    <p class="font-semibold text-ink">{{ $prop['title'] }}</p>
+                                    <p class="mt-1 text-sm leading-6 text-muted">{{ $prop['body'] }}</p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
         </div>
     </section>
 
     {{-- Value propositions --}}
-    @if (! empty($homepage->value_props))
-        <section class="border-b border-zinc-200 bg-zinc-50/60">
-            <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    @if ($hasCatalog && ! empty($homepage->value_props))
+        <section class="border-y border-line/80 bg-white/60">
+            <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
                 @foreach ($homepage->value_props as $prop)
-                    <div>
-                        <h2 class="text-sm font-semibold text-ink">{{ $prop['title'] }}</h2>
-                        <p class="mt-2 text-sm leading-6 text-zinc-600">{{ $prop['body'] }}</p>
+                    <div class="flex gap-4">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                            <x-storefront.icon :name="$propIcons[$loop->index % count($propIcons)]" class="h-5 w-5" />
+                        </span>
+                        <div>
+                            <h2 class="text-[15px] font-semibold text-ink">{{ $prop['title'] }}</h2>
+                            <p class="mt-1.5 text-sm leading-6 text-muted">{{ $prop['body'] }}</p>
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -66,11 +111,11 @@
     @endif
 
     @if (! $hasCatalog)
-        <section class="section">
+        <section class="section border-t border-line/80">
             <div class="container-page max-w-2xl text-center">
                 <p class="eyebrow">Coming soon</p>
-                <h2 class="mt-3 section-title">Our first products are almost ready</h2>
-                <p class="mt-4 text-zinc-600">We're putting the finishing touches on the catalogue. Subscribe below to hear when products launch.</p>
+                <h2 class="section-title mt-3">Our first products are almost ready</h2>
+                <p class="lead mt-4">We're putting the finishing touches on the catalogue. Subscribe below to hear when products launch.</p>
             </div>
         </section>
     @endif
@@ -79,14 +124,8 @@
     @if ($featured->isNotEmpty())
         <section class="section">
             <div class="container-page">
-                <div class="flex items-end justify-between gap-6">
-                    <div>
-                        <p class="eyebrow">Featured</p>
-                        <h2 class="mt-2 section-title">Start with our flagship products</h2>
-                    </div>
-                    <a href="{{ route('storefront.products.index') }}" class="link hidden shrink-0 text-sm sm:inline">View all products →</a>
-                </div>
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @include('storefront.partials.section-heading', ['eyebrow' => 'Featured', 'title' => 'Start with our flagship products', 'link' => route('storefront.products.index'), 'linkLabel' => 'View all products'])
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $productCols($featured->count()) }}">
                     @foreach ($featured as $product)
                         <x-storefront.product-card :product="$product" />
                     @endforeach
@@ -97,19 +136,12 @@
 
     {{-- Categories --}}
     @if ($categories->isNotEmpty())
-        <section class="section border-t border-zinc-200 bg-zinc-50/60">
+        <section class="section border-t border-line/80 bg-white/50">
             <div class="container-page">
-                <p class="eyebrow">Categories</p>
-                <h2 class="mt-2 section-title">Find what you're building</h2>
-                <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @include('storefront.partials.section-heading', ['eyebrow' => 'Categories', 'title' => 'Find what you’re building'])
+                <div class="mt-10 grid gap-4 sm:grid-cols-2 {{ $categoryCols($categories->count()) }}">
                     @foreach ($categories as $category)
-                        <a href="{{ $category->url() }}" class="group flex flex-col rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300">
-                            @if ($image = $category->imageUrl())
-                                <img src="{{ $image }}" alt="" class="mb-4 aspect-[16/10] w-full rounded-xl object-cover" loading="lazy" width="960" height="600">
-                            @endif
-                            <span class="font-semibold text-ink">{{ $category->name }}</span>
-                            <span class="mt-1 text-sm text-zinc-500">{{ $category->products_count }} {{ \Illuminate\Support\Str::plural('product', $category->products_count) }}</span>
-                        </a>
+                        <x-storefront.category-card :category="$category" />
                     @endforeach
                 </div>
             </div>
@@ -120,11 +152,10 @@
     @if ($bestSellers->isNotEmpty())
         <section class="section">
             <div class="container-page">
-                <p class="eyebrow">Popular</p>
-                <h2 class="mt-2 section-title">Best sellers</h2>
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @include('storefront.partials.section-heading', ['eyebrow' => 'Popular', 'title' => 'Best sellers'])
+                <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                     @foreach ($bestSellers as $product)
-                        <x-storefront.product-card :product="$product" />
+                        <x-storefront.product-row :product="$product" />
                     @endforeach
                 </div>
             </div>
@@ -133,16 +164,10 @@
 
     {{-- Recently published --}}
     @if ($latestOnly->isNotEmpty())
-        <section class="section {{ $bestSellers->isNotEmpty() ? 'border-t border-zinc-200' : '' }}">
+        <section class="section border-t border-line/80">
             <div class="container-page">
-                <div class="flex items-end justify-between gap-6">
-                    <div>
-                        <p class="eyebrow">New</p>
-                        <h2 class="mt-2 section-title">Recently published</h2>
-                    </div>
-                    <a href="{{ route('storefront.products.index', ['sort' => 'newest']) }}" class="link hidden shrink-0 text-sm sm:inline">See what's new →</a>
-                </div>
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @include('storefront.partials.section-heading', ['eyebrow' => 'New', 'title' => 'Recently published', 'link' => route('storefront.products.index', ['sort' => 'newest']), 'linkLabel' => 'See what’s new'])
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $productCols($latestOnly->count()) }}">
                     @foreach ($latestOnly as $product)
                         <x-storefront.product-card :product="$product" />
                     @endforeach
@@ -151,21 +176,12 @@
         </section>
     @endif
 
-    {{-- Collections --}}
+    {{-- Curated collections --}}
     @foreach ($collections as $collection)
-        <section class="section border-t border-zinc-200">
+        <section class="section border-t border-line/80">
             <div class="container-page">
-                <div class="flex items-end justify-between gap-6">
-                    <div>
-                        <p class="eyebrow">Collection</p>
-                        <h2 class="mt-2 section-title">{{ $collection->name }}</h2>
-                        @if ($collection->description)
-                            <p class="mt-3 max-w-2xl text-zinc-600">{{ $collection->description }}</p>
-                        @endif
-                    </div>
-                    <a href="{{ $collection->url() }}" class="link hidden shrink-0 text-sm sm:inline">View collection →</a>
-                </div>
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @include('storefront.partials.section-heading', ['eyebrow' => 'Collection', 'title' => $collection->name, 'intro' => $collection->description, 'link' => $collection->url(), 'linkLabel' => 'View collection'])
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $productCols($collection->products->take(3)->count()) }}">
                     @foreach ($collection->products->take(3) as $product)
                         <x-storefront.product-card :product="$product" />
                     @endforeach
@@ -176,15 +192,9 @@
 
     {{-- Bundles --}}
     @if ($bundles->isNotEmpty())
-        <section class="section border-t border-zinc-200 bg-zinc-50/60">
+        <section class="section border-t border-line/80 bg-white/50">
             <div class="container-page">
-                <div class="flex items-end justify-between gap-6">
-                    <div>
-                        <p class="eyebrow">Bundles</p>
-                        <h2 class="mt-2 section-title">Get more for less</h2>
-                    </div>
-                    <a href="{{ route('storefront.bundles.index') }}" class="link hidden shrink-0 text-sm sm:inline">All bundles →</a>
-                </div>
+                @include('storefront.partials.section-heading', ['eyebrow' => 'Bundles', 'title' => 'Get more for less', 'link' => route('storefront.bundles.index'), 'linkLabel' => 'All bundles'])
                 <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($bundles as $bundle)
                         <x-storefront.bundle-card :bundle="$bundle" />
@@ -194,50 +204,75 @@
         </section>
     @endif
 
-    {{-- Why LamLab --}}
-    <section class="section border-t border-zinc-200">
-        <div class="container-page grid gap-12 lg:grid-cols-12">
+    {{-- Studio introduction --}}
+    <section class="section border-t border-line/80">
+        <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="lg:col-span-5">
                 <p class="eyebrow">{{ $homepage->why_title }}</p>
-                <h2 class="mt-2 section-title">{{ $homepage->why_intro }}</h2>
+                <h2 class="section-title mt-3">{{ $homepage->why_intro }}</h2>
+                <a href="{{ in_array('about', $publishedPages, true) ? url('/about') : route('storefront.contact') }}" class="btn-secondary mt-8">
+                    {{ in_array('about', $publishedPages, true) ? 'About the studio' : 'Get in touch' }}
+                </a>
             </div>
-            <div class="grid gap-8 sm:grid-cols-2 lg:col-span-7">
-                @foreach ($homepage->why_items as $item)
-                    <div>
-                        <h3 class="font-semibold text-ink">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-sm leading-6 text-zinc-600">{{ $item['body'] }}</p>
+            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+                @foreach (array_merge($homepage->why_items, [
+                    ['title' => $homepage->quality_title, 'body' => $homepage->quality_body],
+                    ['title' => $homepage->support_title, 'body' => $homepage->support_body],
+                ]) as $item)
+                    <div class="surface-flat p-6">
+                        <span class="font-display text-sm font-medium text-brand-600">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3 class="mt-3 font-semibold text-ink">{{ $item['title'] }}</h3>
+                        <p class="mt-2 text-sm leading-6 text-muted">{{ $item['body'] }}</p>
                     </div>
                 @endforeach
-                <div>
-                    <h3 class="font-semibold text-ink">{{ $homepage->quality_title }}</h3>
-                    <p class="mt-2 text-sm leading-6 text-zinc-600">{{ $homepage->quality_body }}</p>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-ink">{{ $homepage->support_title }}</h3>
-                    <p class="mt-2 text-sm leading-6 text-zinc-600">{{ $homepage->support_body }} <a href="{{ route('storefront.contact') }}" class="link">Contact us</a></p>
-                </div>
             </div>
+        </div>
+    </section>
+
+    {{-- How buying works (factual) --}}
+    <section class="section border-t border-line/80 bg-white/50">
+        <div class="container-page">
+            @include('storefront.partials.section-heading', ['eyebrow' => 'Buying from LamLab', 'title' => 'Simple, secure and instant'])
+            <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ([
+                    ['eye', 'Preview first', 'Read what’s included, check the requirements and open the live preview where available.'],
+                    ['lock', 'Pay securely', 'Checkout is handled by Gumroad. We never see or store your card details.'],
+                    ['download', 'Download instantly', 'Your files are available as soon as Gumroad confirms the payment.'],
+                    ['refresh', 'Keep it current', 'Your library keeps downloads, documentation, license keys and updates together.'],
+                ] as [$icon, $title, $body])
+                    <li class="surface p-6">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white shadow-soft">
+                            <x-storefront.icon :name="$icon" class="h-5 w-5" />
+                        </span>
+                        <h3 class="mt-5 font-semibold text-ink"><span class="sr-only">Step {{ $loop->iteration }}: </span>{{ $title }}</h3>
+                        <p class="mt-2 text-sm leading-6 text-muted">{{ $body }}</p>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </section>
 
     {{-- Testimonials (only genuine, published ones) --}}
     @if ($testimonials->isNotEmpty())
-        <section class="section border-t border-zinc-200 bg-zinc-50/60">
+        <section class="section border-t border-line/80">
             <div class="container-page">
-                <p class="eyebrow">Customers</p>
-                <h2 class="mt-2 section-title">What customers say</h2>
+                @include('storefront.partials.section-heading', ['eyebrow' => 'Customers', 'title' => 'What customers say'])
                 <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($testimonials as $testimonial)
-                        <figure class="card flex flex-col p-6">
-                            <blockquote class="flex-1 text-[15px] leading-7 text-zinc-700">“{{ $testimonial->quote }}”</blockquote>
-                            <figcaption class="mt-5 border-t border-zinc-100 pt-4 text-sm">
-                                <span class="font-semibold text-ink">{{ $testimonial->name }}</span>
-                                @if ($testimonial->role || $testimonial->company)
-                                    <span class="block text-zinc-500">{{ collect([$testimonial->role, $testimonial->company])->filter()->implode(', ') }}</span>
-                                @endif
-                                @if ($testimonial->product)
-                                    <a href="{{ $testimonial->product->url() }}" class="mt-1 block text-zinc-500 hover:text-ink">on {{ $testimonial->product->name }}</a>
-                                @endif
+                        <figure class="surface flex flex-col p-7">
+                            <span class="font-display text-5xl leading-none text-brand-300" aria-hidden="true">“</span>
+                            <blockquote class="mt-2 flex-1 text-[15.5px] leading-7 text-ink-soft">{{ $testimonial->quote }}</blockquote>
+                            <figcaption class="mt-6 flex items-center gap-3 border-t border-line-soft pt-5 text-sm">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-canvas font-semibold text-ink">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($testimonial->name, 0, 1)) }}</span>
+                                <span>
+                                    <span class="block font-semibold text-ink">{{ $testimonial->name }}</span>
+                                    @if ($testimonial->role || $testimonial->company)
+                                        <span class="block text-muted">{{ collect([$testimonial->role, $testimonial->company])->filter()->implode(', ') }}</span>
+                                    @endif
+                                    @if ($testimonial->product)
+                                        <a href="{{ $testimonial->product->url() }}" class="mt-0.5 block text-muted hover:text-ink">on {{ $testimonial->product->name }}</a>
+                                    @endif
+                                </span>
                             </figcaption>
                         </figure>
                     @endforeach
@@ -248,11 +283,16 @@
 
     {{-- Newsletter --}}
     @if ($homepage->show_newsletter && $integrations->newsletter_enabled)
-        <section class="section border-t border-zinc-200" id="newsletter-home">
+        <section class="section border-t border-line/80" id="newsletter-home">
             <div class="container-page">
-                <div class="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12">
-                    <div class="max-w-xl">
-                        @include('storefront.partials.newsletter-form', ['source' => 'homepage'])
+                <div class="surface grid gap-8 p-8 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+                    <div>
+                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700"><x-storefront.icon name="mail" class="h-6 w-6" /></span>
+                        <h2 class="section-title mt-6">{{ $integrations->newsletter_title }}</h2>
+                        <p class="lead mt-3">{{ $integrations->newsletter_body }}</p>
+                    </div>
+                    <div class="lg:justify-self-end lg:w-full lg:max-w-md">
+                        @include('storefront.partials.newsletter-form', ['source' => 'homepage', 'compact' => true, 'hideHeading' => true])
                     </div>
                 </div>
             </div>
@@ -260,13 +300,21 @@
     @endif
 
     {{-- Call to action --}}
-    <section class="border-t border-zinc-200 bg-ink">
-        <div class="container-page flex flex-col items-start gap-6 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-                <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{{ $homepage->cta_title }}</h2>
-                <p class="mt-3 text-zinc-300">{{ $homepage->cta_body }}</p>
+    <section class="pb-16 sm:pb-24">
+        <div class="container-page">
+            <div class="relative overflow-hidden rounded-[2rem] bg-ink px-8 py-14 sm:px-14 sm:py-16">
+                <div class="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
+                <div class="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+                    <div class="max-w-xl">
+                        <h2 class="display text-3xl leading-tight text-white sm:text-4xl">{{ $homepage->cta_title }}</h2>
+                        <p class="mt-3 text-base leading-7 text-canvas/70">{{ $homepage->cta_body }}</p>
+                    </div>
+                    <a href="{{ $homepage->cta_url ?: route('storefront.products.index') }}" class="btn btn-lg shrink-0 bg-white text-ink hover:bg-canvas">
+                        {{ $homepage->cta_label }}
+                        <x-storefront.icon name="arrow-right" class="h-4 w-4" stroke="2" />
+                    </a>
+                </div>
             </div>
-            <a href="{{ $homepage->cta_url ?: route('storefront.products.index') }}" class="btn btn-lg shrink-0 bg-white text-ink hover:bg-zinc-100">{{ $homepage->cta_label }}</a>
         </div>
     </section>
 @endsection

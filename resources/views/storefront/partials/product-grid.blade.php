@@ -1,32 +1,29 @@
-{{-- Shared product grid with sorting. Expects $products (paginator), $sorts, $sort. --}}
-<div class="flex flex-wrap items-center justify-between gap-4">
-    <p class="text-sm text-zinc-500">
+{{-- Shared product grid with sort chips. Expects $products (paginator), $sorts, $sort. --}}
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-muted" aria-live="polite">
         @if ($products->total() > 0)
-            Showing {{ $products->firstItem() }}–{{ $products->lastItem() }} of {{ $products->total() }} {{ \Illuminate\Support\Str::plural('product', $products->total()) }}
+            <span class="font-medium text-ink">{{ $products->total() }}</span> {{ \Illuminate\Support\Str::plural('product', $products->total()) }}
+            @if ($products->lastPage() > 1)
+                <span class="text-muted-soft">· showing {{ $products->firstItem() }}–{{ $products->lastItem() }}</span>
+            @endif
         @endif
     </p>
     @if ($products->total() > 1)
-        <form method="GET" class="flex items-center gap-2">
-            @foreach (request()->except(['sort', 'page']) as $key => $value)
-                @if (is_string($value))
-                    <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-                @endif
-            @endforeach
-            <label for="sort" class="text-sm text-zinc-500">Sort by</label>
-            <select id="sort" name="sort" class="input w-auto py-2 pr-9" onchange="this.form.submit()">
+        <div class="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="Sort products">
+            <div class="flex w-max gap-2">
                 @foreach ($sorts as $value => $label)
-                    <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                    <a href="{{ request()->fullUrlWithQuery(['sort' => $value === 'relevance' ? null : $value, 'page' => null]) }}"
+                        @class(['chip whitespace-nowrap', 'chip-active' => $sort === $value]) @if ($sort === $value) aria-current="true" @endif>{{ $label }}</a>
                 @endforeach
-            </select>
-            <noscript><button class="btn-secondary">Apply</button></noscript>
-        </form>
+            </div>
+        </div>
     @endif
 </div>
 
 @if ($products->isNotEmpty())
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 {{ $columns ?? 'xl:grid-cols-3' }}">
         @foreach ($products as $product)
-            <x-storefront.product-card :product="$product" heading-level="h2" />
+            <x-storefront.product-card :product="$product" heading-level="h2" :eager="$loop->index < 3" />
         @endforeach
     </div>
     @include('storefront.partials.pagination', ['paginator' => $products])

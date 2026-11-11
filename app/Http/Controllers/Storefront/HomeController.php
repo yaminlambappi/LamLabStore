@@ -43,7 +43,7 @@ class HomeController extends Controller
             ->get()
             ->filter(fn ($collection) => $collection->products->isNotEmpty());
 
-        $bundles = Bundle::published()->with(['media', 'products' => fn ($q) => $q->published()])->orderByDesc('is_featured')->orderBy('sort_order')->limit(3)->get();
+        $bundles = Bundle::published()->with(['media', 'products' => fn ($q) => $q->published()->with('media')])->orderByDesc('is_featured')->orderBy('sort_order')->limit(3)->get();
 
         $testimonials = $homepage->show_testimonials
             ? Testimonial::published()->with('product:id,name,slug')->orderBy('sort_order')->limit(6)->get()

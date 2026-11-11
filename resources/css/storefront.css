@@ -6,19 +6,34 @@
     html {
         @apply scroll-smooth antialiased;
         text-rendering: optimizeLegibility;
+        -webkit-tap-highlight-color: transparent;
     }
 
     body {
-        @apply bg-white text-zinc-700;
-        font-feature-settings: 'cv11', 'ss01';
+        @apply bg-canvas text-ink-soft;
+        font-feature-settings: 'cv11', 'ss01', 'ss03';
     }
 
     h1, h2, h3, h4 {
-        @apply text-ink tracking-tight;
+        @apply text-ink;
+    }
+
+    /* Single-column grids must not grow wider than the viewport on small screens;
+       responsive grid-cols-* utilities still override this. */
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    ::selection {
+        @apply bg-brand-100 text-ink;
     }
 
     :focus-visible {
-        @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+        @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-canvas;
+    }
+
+    [x-cloak] {
+        display: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -29,6 +44,7 @@
         *, *::before, *::after {
             transition-duration: 0.01ms !important;
             animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
         }
     }
 }
@@ -38,32 +54,18 @@
         @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
     }
 
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
-    }
-
-    .btn-primary {
-        @apply btn bg-ink text-white hover:bg-ink-soft;
-    }
-
-    .btn-accent {
-        @apply btn bg-brand-600 text-white hover:bg-brand-700;
-    }
-
-    .btn-secondary {
-        @apply btn border border-zinc-300 bg-white text-ink hover:border-zinc-400 hover:bg-zinc-50;
-    }
-
-    .btn-ghost {
-        @apply btn text-zinc-700 hover:bg-zinc-100 hover:text-ink;
-    }
-
-    .btn-lg {
-        @apply px-5 py-3 text-base;
+    /* Typography */
+    .display {
+        @apply font-display font-medium tracking-tight text-ink;
+        font-variation-settings: 'opsz' 96, 'SOFT' 50;
     }
 
     .eyebrow {
-        @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-700;
+        @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-700;
+    }
+
+    .caption {
+        @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-soft;
     }
 
     .section {
@@ -71,32 +73,141 @@
     }
 
     .section-title {
-        @apply text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+        @apply display text-[1.75rem] leading-tight sm:text-4xl;
     }
 
-    .card {
-        @apply rounded-2xl border border-zinc-200 bg-white;
+    .lead {
+        @apply text-base leading-7 text-muted sm:text-lg sm:leading-8;
     }
 
+    .link {
+        @apply font-medium text-brand-700 underline decoration-brand-200 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-500;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex min-h-[2.75rem] select-none items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition duration-200 ease-soft active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    .btn-accent {
+        @apply btn bg-brand-600 text-white shadow-soft hover:bg-brand-700;
+    }
+
+    .btn-primary {
+        @apply btn bg-ink text-white shadow-soft hover:bg-ink-soft;
+    }
+
+    .btn-secondary {
+        @apply btn border border-line-strong bg-white text-ink hover:border-ink/30 hover:bg-canvas-soft;
+    }
+
+    .btn-ghost {
+        @apply btn text-ink-soft hover:bg-white hover:text-ink;
+    }
+
+    .btn-lg {
+        @apply min-h-[3.25rem] px-6 text-[15px];
+    }
+
+    .btn-sm {
+        @apply min-h-[2.25rem] rounded-lg px-3.5 text-[13px];
+    }
+
+    .btn-icon {
+        @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition duration-200 ease-soft active:scale-95;
+    }
+
+    /* Surfaces */
+    .surface {
+        @apply rounded-card bg-white shadow-card ring-1 ring-line/70;
+    }
+
+    .surface-flat {
+        @apply rounded-card bg-white ring-1 ring-line;
+    }
+
+    .card-hover {
+        @apply transition duration-300 ease-soft hover:-translate-y-0.5 hover:shadow-card-hover focus-within:-translate-y-0.5 focus-within:shadow-card-hover;
+    }
+
+    .media-frame {
+        @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-100 via-brand-50 to-canvas;
+    }
+
+    /* Form controls */
     .input {
-        @apply block w-full rounded-lg border-zinc-300 bg-white text-sm text-ink shadow-sm placeholder:text-zinc-400 focus:border-brand-500 focus:ring-brand-500;
+        @apply block min-h-[2.875rem] w-full rounded-xl border-line-strong bg-white px-4 text-[15px] text-ink shadow-soft transition placeholder:text-muted-soft focus:border-brand-500 focus:ring-4 focus:ring-brand-100;
+    }
+
+    .input[aria-invalid='true'] {
+        @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+    }
+
+    select.input {
+        @apply pr-10;
     }
 
     .label {
         @apply mb-1.5 block text-sm font-medium text-ink;
     }
 
-    .badge {
-        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    .field-error {
+        @apply mt-1.5 flex items-center gap-1.5 text-sm text-red-700;
     }
 
-    .link {
-        @apply font-medium text-brand-700 underline-offset-4 hover:underline;
+    .search-pill {
+        @apply flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 shadow-card ring-1 ring-line/70 transition focus-within:ring-2 focus-within:ring-brand-300;
+    }
+
+    .search-pill input {
+        @apply min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] text-ink placeholder:text-muted-soft focus:ring-0;
+    }
+
+    .search-pill button {
+        @apply inline-flex min-h-[2.5rem] shrink-0 items-center gap-2 rounded-full bg-brand-600 px-5 text-sm font-semibold text-white transition hover:bg-brand-700 active:scale-[0.98];
+    }
+
+    /* Pill chips (filters, tags). Checked state via a visually hidden radio/checkbox. */
+    .chip {
+        @apply inline-flex min-h-[2.25rem] cursor-pointer select-none items-center gap-1.5 rounded-full border border-line-strong bg-white px-3.5 text-[13px] font-medium text-ink-soft transition hover:border-brand-300 hover:text-ink;
+    }
+
+    .chip-active,
+    input:checked + .chip {
+        @apply border-brand-600 bg-brand-600 text-white hover:border-brand-700 hover:text-white;
+    }
+
+    input:focus-visible + .chip {
+        @apply ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+    }
+
+    .tag {
+        @apply inline-flex items-center rounded-full bg-canvas px-2.5 py-1 text-xs font-medium text-muted;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .notice {
+        @apply flex items-start gap-3 rounded-2xl px-4 py-3 text-sm;
+    }
+
+    .notice-success {
+        @apply notice bg-emerald-50 text-emerald-900 ring-1 ring-emerald-200;
+    }
+
+    .notice-error {
+        @apply notice bg-red-50 text-red-900 ring-1 ring-red-200;
+    }
+
+    .notice-info {
+        @apply notice bg-brand-50 text-brand-900 ring-1 ring-brand-100;
     }
 
     /* Rendered Markdown (admin-authored, HTML-stripped). */
     .prose-lamlab {
-        @apply max-w-none text-[15px] leading-7 text-zinc-700;
+        @apply max-w-none text-[15.5px] leading-7 text-ink-soft;
     }
 
     .prose-lamlab > * + * {
@@ -104,7 +215,7 @@
     }
 
     .prose-lamlab h2 {
-        @apply mt-10 text-xl font-semibold text-ink;
+        @apply mt-10 font-display text-2xl font-medium tracking-tight text-ink;
     }
 
     .prose-lamlab h3 {
@@ -116,7 +227,7 @@
     }
 
     .prose-lamlab a {
-        @apply font-medium text-brand-700 underline underline-offset-4;
+        @apply link;
     }
 
     .prose-lamlab strong {
@@ -124,23 +235,23 @@
     }
 
     .prose-lamlab ul {
-        @apply list-disc space-y-1.5 pl-5;
+        @apply list-disc space-y-1.5 pl-5 marker:text-brand-500;
     }
 
     .prose-lamlab ol {
-        @apply list-decimal space-y-1.5 pl-5;
+        @apply list-decimal space-y-1.5 pl-5 marker:text-muted;
     }
 
     .prose-lamlab blockquote {
-        @apply rounded-r-lg border-l-4 border-brand-200 bg-brand-50/50 px-4 py-3 text-zinc-700;
+        @apply rounded-2xl bg-white px-5 py-4 text-ink-soft ring-1 ring-line;
     }
 
     .prose-lamlab code {
-        @apply rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] text-ink;
+        @apply rounded-md bg-canvas-deep px-1.5 py-0.5 font-mono text-[13px] text-ink;
     }
 
     .prose-lamlab pre {
-        @apply overflow-x-auto rounded-xl bg-ink p-4 text-[13px] leading-6 text-zinc-100;
+        @apply overflow-x-auto rounded-2xl bg-ink p-5 text-[13px] leading-6 text-canvas;
     }
 
     .prose-lamlab pre code {
@@ -148,18 +259,19 @@
     }
 
     .prose-lamlab table {
-        @apply w-full border-collapse text-sm;
+        @apply block w-full overflow-x-auto text-sm sm:table;
     }
 
-    .prose-lamlab th, .prose-lamlab td {
-        @apply border-b border-zinc-200 px-3 py-2 text-left;
+    .prose-lamlab th,
+    .prose-lamlab td {
+        @apply border-b border-line px-3 py-2 text-left;
     }
 
     .prose-lamlab hr {
-        @apply my-8 border-zinc-200;
+        @apply my-8 border-line;
     }
 
     .prose-lamlab img {
-        @apply rounded-xl border border-zinc-200;
+        @apply rounded-2xl ring-1 ring-line;
     }
 }

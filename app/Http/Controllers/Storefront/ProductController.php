@@ -70,7 +70,7 @@ class ProductController extends Controller
             'media',
             'versions' => fn ($q) => $q->limit(5),
             'related' => fn ($q) => $q->published()->with(['media', 'categories:id,name,slug']),
-            'bundles' => fn ($q) => $q->published()->with(['media', 'products' => fn ($p) => $p->published()]),
+            'bundles' => fn ($q) => $q->published()->with(['media', 'products' => fn ($p) => $p->published()->with('media')]),
         ])->firstOrFail();
 
         $preview = ! $product->isPublished();

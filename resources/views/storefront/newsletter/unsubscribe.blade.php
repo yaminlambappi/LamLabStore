@@ -1,12 +1,11 @@
 @extends('storefront.layouts.app', ['private' => true])
 
 @section('content')
-    <div class="container-page max-w-xl py-20 text-center">
-        <h1 class="text-3xl font-semibold tracking-tight">Unsubscribe from the newsletter?</h1>
-        <p class="mt-4 text-zinc-600">{{ $subscriber->email }} will stop receiving product updates. Purchase and support emails are not affected.</p>
-        <form method="POST" action="{{ route('storefront.newsletter.unsubscribe.confirm', $subscriber->token) }}" class="mt-8">
+    <x-storefront.status-card heading="Unsubscribe from the newsletter?" icon="mail" tone="muted"
+        :body="$subscriber->email . ' will stop receiving product updates. Purchase and support emails are not affected.'">
+        <form method="POST" action="{{ route('storefront.newsletter.unsubscribe.confirm', $subscriber->token) }}" class="mt-8" data-loading-form>
             @csrf
-            <button class="btn-primary">Unsubscribe</button>
+            <button class="btn-primary" data-loading-text="Unsubscribing…">Unsubscribe</button>
         </form>
-    </div>
+    </x-storefront.status-card>
 @endsection

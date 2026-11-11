@@ -1,32 +1,48 @@
 @extends('storefront.layouts.app')
 
 @section('content')
-    <section class="border-b border-zinc-200 bg-zinc-50/60">
-        <div class="container-page max-w-3xl py-10 sm:py-14">
-            @include('storefront.partials.breadcrumbs')
-            <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Frequently asked questions</h1>
-            <p class="mt-3 text-lg text-zinc-600">Can't find what you're looking for? <a href="{{ route('storefront.contact') }}" class="link">Contact us</a>.</p>
-        </div>
-    </section>
+    <x-storefront.page-header title="Frequently asked questions" eyebrow="Help" :seo="$seo" :narrow="true">
+        Can't find what you're looking for? <a href="{{ route('storefront.contact') }}" class="link">Contact us</a> and a person will reply.
+    </x-storefront.page-header>
 
     <div class="container-page max-w-3xl py-12">
-        @forelse ($groups as $group)
-            <section class="{{ $loop->first ? '' : 'mt-12' }}">
-                <h2 class="text-lg font-semibold">{{ $group['label'] }}</h2>
-                <div class="mt-4 divide-y divide-zinc-200 rounded-2xl border border-zinc-200">
+        @if ($groups->count() > 1)
+            <nav class="mb-10 flex flex-wrap gap-2" aria-label="FAQ topics">
+                @foreach ($groups as $key => $group)
+                    <a href="#faq-group-{{ $key }}" class="chip">{{ $group['label'] }}</a>
+                @endforeach
+            </nav>
+        @endif
+
+        @forelse ($groups as $key => $group)
+            <section id="faq-group-{{ $key }}" class="scroll-mt-28 {{ $loop->first ? '' : 'mt-12' }}">
+                <h2 class="caption">{{ $group['label'] }}</h2>
+                <div class="surface mt-4 divide-y divide-line-soft">
                     @foreach ($group['items'] as $faq)
-                        <details class="group p-5" id="faq-{{ $faq->id }}">
+                        <details class="group px-6 py-5" id="faq-{{ $faq->id }}">
                             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink">
                                 {{ $faq->question }}
-                                <svg class="h-5 w-5 shrink-0 text-zinc-400 transition-transform group-open:rotate-45" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-canvas text-ink-soft transition group-open:rotate-180 group-open:bg-brand-50 group-open:text-brand-700"><x-storefront.icon name="chevron-down" class="h-4 w-4" stroke="2" /></span>
                             </summary>
-                            <div class="prose-lamlab mt-3">{{ \App\Support\Markdown::render($faq->answer) }}</div>
+                            <div class="prose-lamlab mt-3 pr-10">{{ \App\Support\Markdown::render($faq->answer) }}</div>
                         </details>
                     @endforeach
                 </div>
             </section>
         @empty
-            <p class="text-zinc-600">No questions have been published yet. <a href="{{ route('storefront.contact') }}" class="link">Ask us directly</a>.</p>
+            <x-storefront.empty-state icon="chat" title="No questions published yet" body="Ask us directly and we'll help.">
+                <a href="{{ route('storefront.contact') }}" class="btn-secondary">Contact us</a>
+            </x-storefront.empty-state>
         @endforelse
+
+        @if ($groups->isNotEmpty())
+            <div class="surface mt-14 flex flex-col gap-5 p-7 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold text-ink">Still have a question?</h2>
+                    <p class="mt-1 text-sm text-muted">Include your order reference if it's about a purchase.</p>
+                </div>
+                <a href="{{ route('storefront.contact') }}" class="btn-accent shrink-0">Contact us</a>
+            </div>
+        @endif
     </div>
 @endsection
