@@ -32,3 +32,21 @@ if (! function_exists('date_to_milisecond')) {
         return strtotime($date) * 1000;
     }
 }
+
+if (! function_exists('store_currency')) {
+    function store_currency(): string
+    {
+        try {
+            return app(\App\Settings\GeneralSettings::class)->currency ?: 'USD';
+        } catch (\Throwable) {
+            return 'USD';
+        }
+    }
+}
+
+if (! function_exists('money')) {
+    function money(?int $cents, ?string $currency = null): string
+    {
+        return \App\Support\Money::format($cents, $currency ?? store_currency());
+    }
+}

@@ -18,12 +18,13 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             MenuSeeder::class,
             PermissionSeeder::class,
+            ContentSeeder::class,
         ]);
 
         $admin = User::updateOrCreate(['userid' => 'superadmin'], [
             'name' => 'Super Admin',
-            'email' => env('SUPERADMIN_EMAIL', 'admin@example.com'),
-            'password' => env('SUPERADMIN_PASSWORD', 'password'),
+            'email' => config('app.superadmin.email'),
+            'password' => config('app.superadmin.password'),
             'is_active' => 1,
             'is_superuser' => 1,
             'can_access_admin_panel' => 1,

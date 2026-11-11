@@ -1,0 +1,4 @@
+# Laravel scheduler for LamLab. Install with: sudo cp deploy/cron/lamlab /etc/cron.d/lamlab
+# Runs: scheduled publishing (5 min), Gumroad reconciliation (hourly, when GUMROAD_ACCESS_TOKEN is set),
+# queue/activity-log pruning (daily/weekly).
+* * * * * www-data cd /var/www/lamlab/current && /usr/bin/php artisan schedule:run >> /dev/null 2>&1

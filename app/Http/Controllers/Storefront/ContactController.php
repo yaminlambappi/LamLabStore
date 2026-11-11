@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers\Storefront;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Storefront\ContactRequest;
+use App\Mail\ContactEnquiryAcknowledgementMail;
+use App\Mail\ContactEnquiryReceivedMail;
+use App\Models\ContactEnquiry;
+use App\Models\Customer;
+use App\Services\CustomerMailer;
+use App\Settings\GeneralSettings;
+use App\Support\Seo;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+
+class ContactController extends Controller
+{
+    public function show()
+    {
+        $seo = Seo::make('Contact', 'Questions about a product, licensing or a purchase? Get in touch with LamLab.')
+            ->canonical(route('storefront.contact'))
+            ->breadcrumbs([['Home', route('storefront.home')], ['Contact', route('storefront.contact')]]);
+
+        return view('storefront.contact', [
+            'seo' => $seo,
+            'types' => ContactEnquiry::TYPES,
+            'formToken' => encrypt((string) time()),
+        ]);
+    }
+
+    public function store(ContactRequest $request, CustomerMailer $mailer, GeneralSettings $settings): RedirectResponse
+    {
+        $success = redirect()->route('storefront.contact')->with('status', 'Thanks — your message has been sent. We\'ll reply by email.');
+
+        // Pretend success to bots so they get no signal.
+        if ($request->looksAutomated()) {
+            return $success;
+        }
+
+        $email = Customer::normalizeEmail($request->input('email'));
+        $spam = $request->looksLikeSpam();
+
+        $enquiry = ContactEnquiry::create([
+            'customer_id' => Customer::where('email', $email)->value('id'),
+            'name' => $request->input('name'),
+            'email' => $email,
+            'type' => $request->input('type'),
+            'subject' => $request->input('subject'),
+            'order_reference' => $request->input('order_reference'),
+            'message' => $request->input('message'),
+            'status' => $spam ? 'spam' : 'new',
+            'ip_address' => $request->ip(),
+            'user_agent' => Str::limit((string) $request->userAgent(), 490, ''),
+        ]);
+
+        if ($spam) {
+            return $success;
+        }
+
+        try {
+            if ($to = $settings->notificationAddress()) {
+                Mail::to($to)->queue(new ContactEnquiryReceivedMail($enquiry));
+            }
+            $mailer->send($email, new ContactEnquiryAcknowledgementMail($enquiry), 'enquiry_acknowledgement', $enquiry->customer, $enquiry);
+        } catch (\Throwable $e) {
+            // The enquiry is saved and visible in the admin even if notifications fail.
+            Log::error('Contact enquiry notifications failed', ['enquiry' => $enquiry->id, 'error' => $e->getMessage()]);
+        }
+
+        return $success;
+    }
+}

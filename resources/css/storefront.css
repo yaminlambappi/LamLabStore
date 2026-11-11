@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        @apply scroll-smooth antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-white text-zinc-700;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    h1, h2, h3, h4 {
+        @apply text-ink tracking-tight;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *, *::before, *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply btn bg-ink text-white hover:bg-ink-soft;
+    }
+
+    .btn-accent {
+        @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .btn-secondary {
+        @apply btn border border-zinc-300 bg-white text-ink hover:border-zinc-400 hover:bg-zinc-50;
+    }
+
+    .btn-ghost {
+        @apply btn text-zinc-700 hover:bg-zinc-100 hover:text-ink;
+    }
+
+    .btn-lg {
+        @apply px-5 py-3 text-base;
+    }
+
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.14em] text-brand-700;
+    }
+
+    .section {
+        @apply py-16 sm:py-24;
+    }
+
+    .section-title {
+        @apply text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+    }
+
+    .card {
+        @apply rounded-2xl border border-zinc-200 bg-white;
+    }
+
+    .input {
+        @apply block w-full rounded-lg border-zinc-300 bg-white text-sm text-ink shadow-sm placeholder:text-zinc-400 focus:border-brand-500 focus:ring-brand-500;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+
+    .link {
+        @apply font-medium text-brand-700 underline-offset-4 hover:underline;
+    }
+
+    /* Rendered Markdown (admin-authored, HTML-stripped). */
+    .prose-lamlab {
+        @apply max-w-none text-[15px] leading-7 text-zinc-700;
+    }
+
+    .prose-lamlab > * + * {
+        @apply mt-4;
+    }
+
+    .prose-lamlab h2 {
+        @apply mt-10 text-xl font-semibold text-ink;
+    }
+
+    .prose-lamlab h3 {
+        @apply mt-8 text-lg font-semibold text-ink;
+    }
+
+    .prose-lamlab h4 {
+        @apply mt-6 font-semibold text-ink;
+    }
+
+    .prose-lamlab a {
+        @apply font-medium text-brand-700 underline underline-offset-4;
+    }
+
+    .prose-lamlab strong {
+        @apply font-semibold text-ink;
+    }
+
+    .prose-lamlab ul {
+        @apply list-disc space-y-1.5 pl-5;
+    }
+
+    .prose-lamlab ol {
+        @apply list-decimal space-y-1.5 pl-5;
+    }
+
+    .prose-lamlab blockquote {
+        @apply rounded-r-lg border-l-4 border-brand-200 bg-brand-50/50 px-4 py-3 text-zinc-700;
+    }
+
+    .prose-lamlab code {
+        @apply rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] text-ink;
+    }
+
+    .prose-lamlab pre {
+        @apply overflow-x-auto rounded-xl bg-ink p-4 text-[13px] leading-6 text-zinc-100;
+    }
+
+    .prose-lamlab pre code {
+        @apply bg-transparent p-0 text-inherit;
+    }
+
+    .prose-lamlab table {
+        @apply w-full border-collapse text-sm;
+    }
+
+    .prose-lamlab th, .prose-lamlab td {
+        @apply border-b border-zinc-200 px-3 py-2 text-left;
+    }
+
+    .prose-lamlab hr {
+        @apply my-8 border-zinc-200;
+    }
+
+    .prose-lamlab img {
+        @apply rounded-xl border border-zinc-200;
+    }
+}

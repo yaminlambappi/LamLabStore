@@ -14,7 +14,7 @@ class PermissionSyncService
     /**
      * Controller namespaces (relative to App\Http\Controllers) that never need a permission row.
      */
-    private const EXCLUDED_PREFIXES = ['Auth', 'AdminConsole', 'Api', 'Dashboard'];
+    private const EXCLUDED_PREFIXES = ['Auth', 'AdminConsole', 'Api', 'Dashboard', 'Storefront', 'Webhooks'];
 
     /**
      * Create a permission for every routed controller action that doesn't have one yet.

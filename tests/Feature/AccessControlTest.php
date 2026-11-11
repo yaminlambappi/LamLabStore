@@ -28,23 +28,23 @@ test('seeder creates roles, menus, permissions and the superadmin', function () 
 test('superuser can access users and admin console', function () {
     $admin = User::where('userid', 'superadmin')->first();
 
-    $this->actingAs($admin)->get('/dashboard')->assertOk();
-    $this->actingAs($admin)->get('/users')->assertOk();
-    $this->actingAs($admin)->get('/admin-console/menus')->assertOk();
+    $this->actingAs($admin)->get('/admin/dashboard')->assertOk();
+    $this->actingAs($admin)->get('/admin/users')->assertOk();
+    $this->actingAs($admin)->get('/admin/console/menus')->assertOk();
 });
 
 test('role permissions control access to pages', function () {
     [$user, $role] = userWithRole('user');
 
-    $this->actingAs($user)->withSession(['role' => $role])->get('/dashboard')->assertOk();
-    $this->actingAs($user)->withSession(['role' => $role])->get('/users')->assertStatus(401);
+    $this->actingAs($user)->withSession(['role' => $role])->get('/admin/dashboard')->assertOk();
+    $this->actingAs($user)->withSession(['role' => $role])->get('/admin/users')->assertStatus(401);
 
     $admin = User::where('userid', 'superadmin')->first();
-    $this->actingAs($admin)->put("/admin-console/user-roles/{$role->id}/update-permissions", [
+    $this->actingAs($admin)->put("/admin/console/user-roles/{$role->id}/update-permissions", [
         'role_permissions' => [Permission::where('name', 'UserController@index')->value('id')],
     ]);
 
-    $this->actingAs($user)->withSession(['role' => $role])->get('/users')->assertOk();
+    $this->actingAs($user)->withSession(['role' => $role])->get('/admin/users')->assertOk();
 });
 
 test('non admin roles cannot open the admin console', function () {
@@ -52,13 +52,13 @@ test('non admin roles cannot open the admin console', function () {
     $role->permissions()->attach(Permission::pluck('id'));
     $role->refresh();
 
-    $this->actingAs($user)->withSession(['role' => $role])->get('/admin-console/menus')->assertStatus(401);
+    $this->actingAs($user)->withSession(['role' => $role])->get('/admin/console/menus')->assertStatus(401);
 });
 
 test('admin can create a user with the default password', function () {
     $admin = User::where('userid', 'superadmin')->first();
 
-    $this->actingAs($admin)->post('/users', [
+    $this->actingAs($admin)->post('/admin/users', [
         'name' => 'Jane Doe',
         'designation' => 'Engineer',
         'userid' => 'jane01',
@@ -67,7 +67,7 @@ test('admin can create a user with the default password', function () {
         'dob' => '1995-01-01',
         'email' => 'jane@example.com',
         'gender' => 2,
-    ])->assertRedirect('/users');
+    ])->assertRedirect('/admin/users');
 
     $user = User::where('userid', 'jane01')->firstOrFail();
     expect(Hash::check(config('app.user_default_password'), $user->password))->toBeTrue()

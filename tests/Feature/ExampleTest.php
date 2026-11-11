@@ -1,9 +1,15 @@
 <?php
 
-it('redirects the home page to the dashboard', function () {
-    $this->get('/')->assertRedirect('/dashboard');
+it('serves the storefront at the site root', function () {
+    $this->get('/')->assertOk()->assertSee('LamLab');
 });
 
-it('redirects guests from the dashboard to the login page', function () {
-    $this->get('/dashboard')->assertRedirect('/login');
+it('redirects guests from the admin dashboard to the login page', function () {
+    $this->get('/admin/dashboard')->assertRedirect('/login');
+});
+
+it('redirects legacy admin URLs to their new location', function () {
+    $this->get('/dashboard')->assertRedirect('/admin/dashboard');
+    $this->get('/users/create')->assertRedirect('/admin/users/create');
+    $this->get('/admin-console/menus')->assertRedirect('/admin/console/menus');
 });

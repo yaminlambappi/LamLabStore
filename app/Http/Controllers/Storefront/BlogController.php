@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers\Storefront;
+
+use App\Http\Controllers\Controller;
+use App\Models\Post;
+use App\Support\Markdown;
+use App\Support\Seo;
+
+class BlogController extends Controller
+{
+    public function index()
+    {
+        $posts = Post::published()->with(['media', 'author:id,name'])->latest('published_at')->paginate(9);
+
+        $seo = Seo::make('Resources', 'Guides, release notes and articles from LamLab.')
+            ->canonical(route('storefront.blog.index'))
+            ->noindex($posts->currentPage() > 1)
+            ->breadcrumbs([['Home', route('storefront.home')], ['Resources', route('storefront.blog.index')]]);
+
+        return view('storefront.blog.index', compact('posts', 'seo'));
+    }
+
+    public function show(string $slug)
+    {
+        $post = Post::where('slug', $slug)->with(['media', 'author:id,name'])->firstOrFail();
+        $preview = ! $post->isPublished();
+        abort_if($preview && ! auth('web')->check(), 404);
+
+        $cover = $post->getFirstMedia('cover');
+        $description = $post->meta_description ?: ($post->excerpt ?: Markdown::plain($post->body));
+
+        $seo = Seo::make($post->meta_title ?: $post->title, $description)
+            ->canonical($post->url())
+            ->image($cover ? ($cover->hasGeneratedConversion('og') ? $cover->getUrl('og') : $cover->getUrl()) : null)
+            ->type('article')
+            ->noindex($preview)
+            ->breadcrumbs([['Home', route('storefront.home')], ['Resources', route('storefront.blog.index')], [$post->title, $post->url()]])
+            ->schema(array_filter([
+                '@type' => 'Article',
+                'headline' => $post->title,
+                'description' => Markdown::plain($description, 300),
+                'image' => $cover?->getUrl(),
+                'datePublished' => $post->published_at?->toIso8601String(),
+                'dateModified' => $post->updated_at?->toIso8601String(),
+                'author' => $post->author ? ['@type' => 'Person', 'name' => $post->author->name] : ['@type' => 'Organization', 'name' => config('app.name')],
+                'publisher' => ['@type' => 'Organization', 'name' => config('app.name'), 'logo' => ['@type' => 'ImageObject', 'url' => asset('img/logo.svg')]],
+                'mainEntityOfPage' => $post->url(),
+            ]));
+
+        $related = Post::published()->whereKeyNot($post->id)->with('media')->latest('published_at')->limit(3)->get();
+
+        return view('storefront.blog.show', compact('post', 'seo', 'related', 'preview'));
+    }
+}

@@ -17,6 +17,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Product Asset Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk used for paid, downloadable product files. Use "assets" (local,
+    | private) or "gcs_private" (Google Cloud Storage) in production.
+    |
+    */
+
+    'assets_disk' => env('ASSETS_DISK', 'assets'),
+
+    // Lifetime of signed download URLs issued for cloud disks.
+    'download_url_ttl' => (int) env('DOWNLOAD_URL_TTL_MINUTES', 5),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -43,6 +58,37 @@ return [
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
             'throw' => false,
+        ],
+
+        // Paid product files (ZIPs, PDFs). Never publicly reachable; served via authorized downloads only.
+        'assets' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/assets'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
+        // Google Cloud Storage bucket for public media (product images, covers).
+        'gcs' => [
+            'driver' => 'gcs',
+            'project_id' => env('GCS_PROJECT_ID'),
+            'key_file_path' => env('GCS_KEY_FILE'),
+            'bucket' => env('GCS_PUBLIC_BUCKET'),
+            'path_prefix' => env('GCS_PUBLIC_PATH_PREFIX', ''),
+            'url' => env('GCS_PUBLIC_URL'),
+            'visibility' => 'public',
+            'throw' => true,
+        ],
+
+        // Google Cloud Storage bucket for paid product files. Must not grant public access.
+        'gcs_private' => [
+            'driver' => 'gcs',
+            'project_id' => env('GCS_PROJECT_ID'),
+            'key_file_path' => env('GCS_KEY_FILE'),
+            'bucket' => env('GCS_PRIVATE_BUCKET'),
+            'path_prefix' => env('GCS_PRIVATE_PATH_PREFIX', ''),
+            'visibility' => 'private',
+            'throw' => true,
         ],
 
         's3' => [

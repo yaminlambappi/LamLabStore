@@ -135,4 +135,27 @@ return [
 
     'user_default_password' => env('USER_DEFAULT_PASSWORD', '12345678'),
 
+    // Initial staff superuser created by `php artisan db:seed`.
+    'superadmin' => [
+        'email' => env('SUPERADMIN_EMAIL', 'admin@example.com'),
+        'password' => env('SUPERADMIN_PASSWORD', 'password'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Production Hardening
+    |--------------------------------------------------------------------------
+    |
+    | force_https: generate https:// URLs (set when TLS terminates at a proxy).
+    | trusted_proxies: comma-separated proxy IPs/CIDRs, or "*" when the app is
+    | only reachable through your load balancer / Cloudflare.
+    |
+    */
+
+    'force_https' => (bool) env('FORCE_HTTPS', false),
+
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    'hsts' => (bool) env('SECURITY_HSTS', false),
+
 ];

@@ -1,5 +1,6 @@
-@extends('errors::minimal')
+@extends('errors.storefront')
 
-@section('title', __('Service Unavailable'))
+@section('title', 'Back soon')
 @section('code', '503')
-@section('message', __('Service Unavailable'))
+@section('heading', 'We’ll be right back')
+@section('message', 'We’re making improvements. Please check back in a few minutes.')
