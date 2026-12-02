@@ -4,7 +4,7 @@ import forms from '@tailwindcss/forms';
 /**
  * Storefront design system. The admin panel uses Metronic and does not load this CSS.
  *
- * Palette: warm neutrals (canvas, line, muted) with a single calm cyan accent.
+ * Palette: warm neutrals (canvas, line, muted) with a single violet accent.
  *
  * @type {import('tailwindcss').Config}
  */
@@ -13,6 +13,8 @@ export default {
         './resources/views/storefront/**/*.blade.php',
         './resources/views/components/storefront/**/*.blade.php',
         './resources/views/errors/storefront.blade.php',
+        './resources/views/auth/*.blade.php',
+        './resources/views/layouts/guest.blade.php',
         './resources/js/storefront.js',
     ],
 
@@ -20,42 +22,42 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Inter', ...defaultTheme.fontFamily.sans],
-                display: ['Fraunces', 'Georgia', ...defaultTheme.fontFamily.serif],
+                display: ['Inter', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 ink: {
-                    DEFAULT: '#1e1c19',
-                    soft: '#3a3631',
+                    DEFAULT: '#19191d',
+                    soft: '#39383e',
                 },
                 muted: {
-                    DEFAULT: '#6b645b',
-                    soft: '#948c82',
+                    DEFAULT: '#626169',
+                    soft: '#65646c',
                 },
                 canvas: {
-                    DEFAULT: '#f7f4ef',
-                    soft: '#fbf9f6',
-                    deep: '#efe9e1',
+                    DEFAULT: '#f8f8f4',
+                    soft: '#fcfbf8',
+                    deep: '#ecece7',
                 },
                 line: {
-                    DEFAULT: '#e8e1d7',
-                    soft: '#f0ebe4',
-                    strong: '#d8cfc3',
+                    DEFAULT: '#d8d8d0',
+                    soft: '#e9e9e4',
+                    strong: '#bdbdb7',
                 },
                 brand: {
-                    50: '#eef8fc',
-                    100: '#d8eff8',
-                    200: '#b2ddf0',
-                    300: '#7fc5e5',
-                    400: '#44a9d5',
-                    500: '#1f91c1',
-                    600: '#137ba7',
-                    700: '#106487',
-                    800: '#12526e',
-                    900: '#11455c',
+                    50: '#f8f5ff',
+                    100: '#efe9ff',
+                    200: '#dfcfff',
+                    300: '#bda6f8',
+                    400: '#a284ee',
+                    500: '#865ce0',
+                    600: '#7142cd',
+                    700: '#6535b8',
+                    800: '#502c94',
+                    900: '#3b226a',
                 },
             },
             borderRadius: {
-                card: '1.375rem',
+                card: '0.25rem',
             },
             boxShadow: {
                 card: '0 1px 2px rgba(30, 28, 25, 0.04), 0 10px 28px -14px rgba(30, 28, 25, 0.14)',

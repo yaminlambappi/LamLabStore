@@ -1,46 +1,64 @@
 @extends('storefront.layouts.app')
 
+@section('tone', 'ink')
+@section('room', 'article')
+
 @section('content')
     @if ($preview)
-        <div class="border-b border-amber-200 bg-amber-50 text-amber-900"><div class="container-page flex items-center gap-2 py-2.5 text-sm"><x-storefront.icon name="eye" class="h-4 w-4" /> Preview — this post is not published.</div></div>
+        <div class="draft-banner"><div class="container-page">Draft — this post is not published.</div></div>
     @endif
 
-    <article>
-        <header class="container-page max-w-3xl pt-8 sm:pt-10">
-            @include('storefront.partials.breadcrumbs')
-            <p class="caption mt-10">
-                @if ($post->published_at)<time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time> · @endif
-                {{ $post->readingMinutes() }} min read
-                @if ($post->author) · {{ $post->author->name }} @endif
-            </p>
-            <h1 class="display mt-4 text-4xl leading-[1.1] sm:text-[3.25rem]">{{ $post->title }}</h1>
-            @if ($post->excerpt)
-                <p class="lead mt-5">{{ $post->excerpt }}</p>
-            @endif
-        </header>
+    <article class="journal-story">
+        <section class="scene room-open room-ink" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="10 0.06 1.3 0" data-scene-tone="1 0.4" aria-labelledby="article-title">
+            <div class="container-page room-open-grid">
+                @include('storefront.partials.breadcrumbs')
+                <p class="eyebrow">
+                    @if ($post->published_at)<time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time> · @endif
+                    {{ $post->readingMinutes() }} min read
+                    @if ($post->author) · {{ $post->author->name }} @endif
+                </p>
+                <h1 id="article-title" class="room-title is-narrow">{{ $post->title }}</h1>
+                @if ($post->excerpt)
+                    <p class="room-lead">{{ $post->excerpt }}</p>
+                @endif
+            </div>
+            <div class="room-measure" aria-hidden="true"><x-storefront.signature :text="$post->title" /></div>
+        </section>
 
         @if ($cover = $post->getFirstMedia('cover'))
-            <div class="container-page mt-10 max-w-5xl">
-                <div class="surface p-3">
-                    <img src="{{ $cover->hasGeneratedConversion('large') ? $cover->getUrl('large') : $cover->getUrl() }}" alt="" class="aspect-[16/9] w-full rounded-2xl object-cover" width="1600" height="900">
+            <section class="scene" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 10 2 0" data-scene-tone="0.25 0">
+                <div class="container-page mt-10 max-w-5xl">
+                    <figure class="specimen-frame" data-resolve>
+                        <img src="{{ $cover->hasGeneratedConversion('large') ? $cover->getUrl('large') : $cover->getUrl() }}" alt="" width="1600" height="900">
+                        <x-storefront.quadtree :seed="$post->slug" />
+                        <figcaption><span>Cover</span><span>{{ $post->readingMinutes() }} min read</span></figcaption>
+                    </figure>
                 </div>
-            </div>
+            </section>
+        @else
+            <section class="scene" data-palette="paper" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="7 0.04 0.9 0" data-scene-tone="0.4 0">
+                <div class="container-page mt-8 max-w-5xl">
+                    <canvas class="article-field" data-contour="{{ $post->slug }}" data-contour-levels="-0.9 -0.3 0.3 0.9" data-contour-period="140" aria-hidden="true"></canvas>
+                </div>
+            </section>
         @endif
 
-        <div class="container-page max-w-3xl py-12">
-            <div class="prose-lamlab text-[17px] leading-8">{{ \App\Support\Markdown::render($post->body) }}</div>
-            <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-                <a href="{{ route('storefront.blog.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink"><x-storefront.icon name="arrow-left" class="h-4 w-4" /> All resources</a>
-                <a href="{{ route('storefront.products.index') }}" class="btn-secondary btn-sm">Browse products</a>
-            </div>
-        </div>
+        <section class="scene reading-room" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 12 2 0" data-scene-tone="0.28 0">
+            <x-storefront.reading-body :markdown="$post->body">
+                <div class="reading-close">
+                    <a href="{{ route('storefront.blog.index') }}" class="text-link">Journal index</a>
+                    <a href="{{ route('storefront.services.index') }}" class="text-link">View services</a>
+                </div>
+            </x-storefront.reading-body>
+        </section>
     </article>
 
     @if ($related->isNotEmpty())
-        <section class="section border-t border-line/80 bg-white/50">
+        <section class="scene journal-home" data-palette="paper" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="8 0.04 1 0" data-scene-tone="0.5 0" aria-labelledby="related-heading">
             <div class="container-page">
-                @include('storefront.partials.section-heading', ['title' => 'More resources'])
-                <div class="mt-10 grid gap-6 md:grid-cols-3">
+                <p class="eyebrow">Journal</p>
+                <h2 id="related-heading" class="chapter-title">Further reading</h2>
+                <div class="journal-index">
                     @foreach ($related as $item)
                         <x-storefront.post-card :post="$item" heading-level="h3" />
                     @endforeach

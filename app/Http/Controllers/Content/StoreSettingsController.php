@@ -33,10 +33,6 @@ class StoreSettingsController extends Controller
             'tab' => in_array(request('tab'), StoreSettingsRequest::GROUPS, true) ? request('tab') : 'general',
             'socialNetworks' => StoreSettingsRequest::SOCIAL_NETWORKS,
             'environment' => [
-                'Gumroad access token' => filled(config('services.gumroad.access_token')),
-                'Gumroad webhook token' => filled(config('services.gumroad.webhook_token')),
-                'Gumroad ping signing secret' => filled(config('services.gumroad.signing_secret')),
-                'Gumroad seller ID' => filled(config('services.gumroad.seller_id')),
                 'Private file storage: ' . config('filesystems.assets_disk') => true,
                 'Media storage: ' . config('media-library.disk_name') => true,
                 'Mail driver: ' . config('mail.default') => config('mail.default') !== 'log',

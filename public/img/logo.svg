@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="LamLab">
-  <rect width="64" height="64" rx="14" fill="#0B0D12"/>
-  <path d="M20 16h7v25h17v7H20z" fill="#FFFFFF"/>
-  <circle cx="42" cy="22" r="6" fill="#6366F1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LamLab">
+  <rect width="64" height="64" rx="9" fill="#19191d"/>
+  <path d="M14 16h8v28h28v8H14z" fill="#fff"/>
+  <path d="M29 13h8v17h14v8H29z" fill="#bba0f6"/>
 </svg>

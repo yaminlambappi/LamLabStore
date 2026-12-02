@@ -3,37 +3,37 @@
 @section('title', 'Login')
 
 @section('content')
-    <form class="form w-100" action="{{ route('login') }}" method="POST">
+    <form method="POST" action="{{ route('login') }}">
         @csrf
-        <div class="text-center mb-11">
-            <h1 class="text-gray-900 fw-bolder mb-3">Sign In</h1>
-            <div class="text-gray-500 fw-semibold fs-6">Please login with your User ID & Password</div>
-        </div>
+        <h1>Sign in</h1>
+        <p class="lead">Use your user ID and password.</p>
 
         @if (session('status'))
-            <div class="alert alert-success">{{ session('status') }}</div>
+            <div class="alert" role="status">{{ session('status') }}</div>
         @endif
-        <x-alert />
+        @if ($errors->any())
+            <p class="alert alert-danger" role="alert">Check the highlighted fields.</p>
+        @endif
 
-        <div class="fv-row mb-8">
-            <input type="text" placeholder="User ID" name="userid" value="{{ old('userid') }}" autocomplete="username"
-                class="form-control bg-transparent" required autofocus />
+        <div class="fv-row">
+            <label class="caption" for="userid">User ID</label>
+            <input type="text" id="userid" name="userid" value="{{ old('userid') }}" autocomplete="username" class="input" required autofocus @error('userid') aria-invalid="true" aria-describedby="userid-error" @enderror>
+            @error('userid')<p id="userid-error" class="field-error">{{ $message }}</p>@enderror
         </div>
-        <div class="fv-row mb-3">
-            <input type="password" placeholder="Password" name="password" autocomplete="current-password"
-                class="form-control bg-transparent" required />
+        <div class="fv-row">
+            <label class="caption" for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" class="input" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+            @error('password')<p id="password-error" class="field-error">{{ $message }}</p>@enderror
         </div>
 
-        <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
-            <label class="form-check form-check-custom form-check-solid form-check-sm">
-                <input class="form-check-input" type="checkbox" name="remember" value="1" />
-                <span class="form-check-label text-gray-700">Remember me</span>
+        <div class="access-row">
+            <label class="access-check">
+                <input type="checkbox" name="remember" value="1">
+                Remember me
             </label>
-            <a href="{{ route('password.request') }}" class="link-primary">Forgot Password?</a>
+            <a href="{{ route('password.request') }}" class="text-link">Forgot password?</a>
         </div>
 
-        <div class="d-grid mb-10">
-            <button type="submit" class="btn btn-primary">Sign In</button>
-        </div>
+        <button type="submit" class="btn-primary">Sign in</button>
     </form>
 @endsection

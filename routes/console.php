@@ -12,11 +12,6 @@ Artisan::command('permissions:sync', function (PermissionSyncService $permission
 
 Schedule::command('catalog:publish-scheduled')->everyFiveMinutes()->withoutOverlapping();
 
-Schedule::command('gumroad:reconcile --days=3')
-    ->hourly()
-    ->withoutOverlapping()
-    ->when(fn () => filled(config('services.gumroad.access_token')));
-
 Schedule::command('queue:prune-failed --hours=720')->daily();
 Schedule::command('queue:prune-batches --hours=168')->daily();
 Schedule::command('sanctum:prune-expired --hours=48')->daily();

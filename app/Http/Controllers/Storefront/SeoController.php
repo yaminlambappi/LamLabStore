@@ -3,12 +3,10 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
-use App\Models\Bundle;
-use App\Models\Category;
 use App\Models\Page;
+use App\Models\PortfolioProject;
 use App\Models\Post;
-use App\Models\Product;
-use App\Models\ProductCollection;
+use App\Models\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -19,10 +17,11 @@ class SeoController extends Controller
         $xml = Cache::remember('storefront:sitemap', now()->addHour(), function () {
             $urls = collect([
                 ['loc' => route('storefront.home'), 'priority' => '1.0'],
-                ['loc' => route('storefront.products.index'), 'priority' => '0.9'],
-                ['loc' => route('storefront.bundles.index'), 'priority' => '0.7'],
                 ['loc' => route('storefront.faq'), 'priority' => '0.5'],
                 ['loc' => route('storefront.contact'), 'priority' => '0.4'],
+                ['loc' => route('storefront.services.index'), 'priority' => '0.8'],
+                ['loc' => route('storefront.portfolio'), 'priority' => '0.7'],
+                ['loc' => route('storefront.inquiry'), 'priority' => '0.6'],
             ]);
 
             if (Post::published()->exists()) {
@@ -35,12 +34,10 @@ class SeoController extends Controller
                 'priority' => $priority,
             ]));
 
-            $add(Product::published()->get(['id', 'slug', 'updated_at']), '0.9');
-            $add(Bundle::published()->get(['id', 'slug', 'updated_at']), '0.8');
-            $add(Category::active()->whereHas('products', Product::publishedConstraint())->get(['id', 'slug', 'updated_at']), '0.7');
-            $add(ProductCollection::published()->get(['id', 'slug', 'updated_at']), '0.6');
             $add(Page::published()->get(['id', 'slug', 'updated_at']), '0.4');
             $add(Post::published()->get(['id', 'slug', 'updated_at']), '0.6');
+            $add(Service::published()->get(['id', 'slug', 'updated_at']), '0.8');
+            $add(PortfolioProject::published()->get(['id', 'slug', 'updated_at']), '0.7');
 
             return view('storefront.sitemap', ['urls' => $urls])->render();
         });

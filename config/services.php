@@ -24,21 +24,6 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-    'gumroad' => [
-        // Personal access token (scope: view_sales) used to read sales back from the API.
-        'access_token' => env('GUMROAD_ACCESS_TOKEN'),
-        // Your Gumroad seller ID; pings for any other seller are rejected.
-        'seller_id' => env('GUMROAD_SELLER_ID'),
-        // Secret path segment of the webhook URL: /webhooks/gumroad/{token}
-        'webhook_token' => env('GUMROAD_WEBHOOK_TOKEN'),
-        // Ping signing secret from Gumroad settings (X-Gumroad-Signature header).
-        'signing_secret' => env('GUMROAD_SIGNING_SECRET'),
-        // Maximum accepted clock skew for signed pings, in seconds.
-        'signature_tolerance' => (int) env('GUMROAD_SIGNATURE_TOLERANCE', 300),
-        'api_url' => env('GUMROAD_API_URL', 'https://api.gumroad.com/v2'),
-        'timeout' => (int) env('GUMROAD_API_TIMEOUT', 10),
-    ],
-
     'sms' => [
         'reve' => [
             'url' => env('SMS_REVE_URL'),

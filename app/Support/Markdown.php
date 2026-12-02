@@ -34,6 +34,24 @@ class Markdown
         return new HtmlString($html);
     }
 
+    /** Add stable targets to the h2 elements emitted by the Markdown renderer. */
+    public static function indexed(?string $markdown): array
+    {
+        $headings = [];
+        $html = preg_replace_callback('~<h2>(.*?)</h2>~s', function ($match) use (&$headings) {
+            $label = trim(html_entity_decode(strip_tags($match[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if ($label === '') {
+                return $match[0];
+            }
+            $id = 'reading-section-' . (count($headings) + 1);
+            $headings[$id] = $label;
+
+            return '<h2 id="' . $id . '">' . $match[1] . '</h2>';
+        }, static::render($markdown)->toHtml());
+
+        return ['html' => new HtmlString($html), 'headings' => $headings];
+    }
+
     public static function plain(?string $markdown, int $limit = 160): string
     {
         $text = trim(preg_replace('/\s+/', ' ', strip_tags((string) static::render($markdown))));

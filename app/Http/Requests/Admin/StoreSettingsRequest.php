@@ -104,7 +104,6 @@ class StoreSettingsRequest extends FormRequest
             'integrations' => [
                 'ga4_measurement_id' => ['nullable', 'string', 'max:20', 'regex:/^G-[A-Z0-9]{4,12}$/'],
                 'plausible_domain' => ['nullable', 'string', 'max:120', 'regex:/^[a-z0-9.\-]+$/i'],
-                'gumroad_store_url' => ['nullable', 'url:https', 'max:300'],
                 'newsletter_enabled' => ['boolean'],
                 'newsletter_title' => ['required', 'string', 'max:120'],
                 'newsletter_body' => ['required', 'string', 'max:300'],

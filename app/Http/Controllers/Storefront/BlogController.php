@@ -6,19 +6,24 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Support\Markdown;
 use App\Support\Seo;
+use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $posts = Post::published()->with(['media', 'author:id,name'])->latest('published_at')->paginate(9);
+        $search = trim($request->string('q')->limit(150, '')->toString());
+        $posts = Post::published()->with(['media', 'author:id,name'])
+            ->when($search !== '', fn ($query) => $query->where(fn ($match) => $match
+                ->whereLike('title', '%' . $search . '%')->orWhereLike('excerpt', '%' . $search . '%')))
+            ->latest('published_at')->paginate(9)->withQueryString();
 
-        $seo = Seo::make('Resources', 'Guides, release notes and articles from LamLab.')
+        $seo = Seo::make('Journal', 'Guides, release notes and articles from LamLab.')
             ->canonical(route('storefront.blog.index'))
-            ->noindex($posts->currentPage() > 1)
-            ->breadcrumbs([['Home', route('storefront.home')], ['Resources', route('storefront.blog.index')]]);
+            ->noindex($posts->currentPage() > 1 || $search !== '')
+            ->breadcrumbs([['Home', route('storefront.home')], ['Journal', route('storefront.blog.index')]]);
 
-        return view('storefront.blog.index', compact('posts', 'seo'));
+        return view('storefront.blog.index', compact('posts', 'seo', 'search'));
     }
 
     public function show(string $slug)
@@ -35,7 +40,7 @@ class BlogController extends Controller
             ->image($cover ? ($cover->hasGeneratedConversion('og') ? $cover->getUrl('og') : $cover->getUrl()) : null)
             ->type('article')
             ->noindex($preview)
-            ->breadcrumbs([['Home', route('storefront.home')], ['Resources', route('storefront.blog.index')], [$post->title, $post->url()]])
+            ->breadcrumbs([['Home', route('storefront.home')], ['Journal', route('storefront.blog.index')], [$post->title, $post->url()]])
             ->schema(array_filter([
                 '@type' => 'Article',
                 'headline' => $post->title,

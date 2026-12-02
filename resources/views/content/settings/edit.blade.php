@@ -64,7 +64,7 @@
                                     <div class="col-md-4 mb-5">
                                         <label class="form-label" for="notification_email">Admin notifications to</label>
                                         <input type="email" name="notification_email" id="notification_email" class="form-control" value="{{ old('notification_email', $general->notification_email) }}">
-                                        <div class="form-text">New orders, refunds and enquiries.</div>
+                                        <div class="form-text">New project inquiries and contact messages.</div>
                                     </div>
                                     <div class="col-md-4 mb-5">
                                         <label class="form-label" for="phone">Phone</label>
@@ -77,7 +77,7 @@
                                     <div class="col-md-4 mb-5">
                                         <label class="form-label" for="currency">Currency</label>
                                         <select name="currency" id="currency" class="form-select"><option value="USD">USD — US dollar</option></select>
-                                        <div class="form-text">Gumroad reports all amounts in USD.</div>
+                                        <div class="form-text">Used for project quotes. Amounts on the site are shown in US dollars.</div>
                                     </div>
                                     <div class="col-md-8 mb-5">
                                         <label class="form-label required" for="tax_note">Tax note</label>
@@ -220,8 +220,6 @@
                                     <div class="col-md-6 mb-5"><label class="form-label" for="plausible_domain">Plausible domain</label><input type="text" name="plausible_domain" id="plausible_domain" class="form-control" value="{{ old('plausible_domain', $integrations->plausible_domain) }}" placeholder="lamlab.me">@include('admin.partials.field-error', ['name' => 'plausible_domain'])</div>
                                 </div>
                                 <div class="form-text mb-5">Analytics scripts are loaded on public pages only — never in the admin or customer library.</div>
-                                <h4 class="mb-4">Gumroad</h4>
-                                <div class="mb-5"><label class="form-label" for="gumroad_store_url">Public Gumroad store URL</label><input type="url" name="gumroad_store_url" id="gumroad_store_url" class="form-control" value="{{ old('gumroad_store_url', $integrations->gumroad_store_url) }}" placeholder="https://lamlab.gumroad.com"><div class="form-text">API tokens and webhook secrets are configured in the server environment — see the <a href="{{ route('gumroad.index') }}">Gumroad page</a>.</div></div>
                                 <h4 class="mb-4">Newsletter</h4>
                                 <div class="row">
                                     <div class="col-md-12 mb-5"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="newsletter_enabled" value="1" id="newsletter_enabled" @checked(old('newsletter_enabled', $integrations->newsletter_enabled))><label class="form-check-label" for="newsletter_enabled">Accept newsletter sign-ups</label></div></div>

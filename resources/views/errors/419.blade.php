@@ -1,4 +1,4 @@
-@extends('errors::minimal')
+@extends('errors.storefront')
 
 @section('title', __('Page Expired'))
 @section('code', '419')

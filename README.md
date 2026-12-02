@@ -1,6 +1,6 @@
 # LamLab
 
-LamLab ([lamlab.me](https://lamlab.me)) is a digital-product storefront and commerce back office built on Laravel 12. Payments run through Gumroad, and the admin panel uses Metronic.
+LamLab ([lamlab.me](https://lamlab.me)) is a software development studio site and engineer portfolio built on Laravel 12. The admin panel uses Metronic.
 
 ## What's included
 
@@ -19,15 +19,6 @@ LamLab ([lamlab.me](https://lamlab.me)) is a digital-product storefront and comm
 - **Content:** pages, FAQs, blog posts, testimonials (only genuine ones can be published), and store settings (brand, homepage, SEO, analytics, newsletter).
 - **Dashboard:** gross, refunds and net revenue, orders, customers, sales trend, product performance and conversion, discount usage and referrers, with date filters. It also shows a launch checklist and alerts.
 - **Existing features:** user management, roles, permissions and menus (Admin Console), activity log and Sanctum API.
-
-## Gumroad integration
-
-Orders are created only from Gumroad notifications, never from browser redirects:
-- Notifications are authenticated by a secret URL token and, when present, the `X-Gumroad-Signature` HMAC.
-- Each sale is read back from the Gumroad Sales API when `GUMROAD_ACCESS_TOKEN` is set.
-- Processing is idempotent per sale and event, handles refunds and disputes (including out-of-order delivery), and reconciles hourly.
-
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#5-gumroad) for setup.
 
 ## Local development
 

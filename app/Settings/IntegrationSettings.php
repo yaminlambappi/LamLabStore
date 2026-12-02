@@ -13,9 +13,6 @@ class IntegrationSettings extends Settings
 
     public ?string $plausible_domain;
 
-    /** Public Gumroad storefront URL, e.g. https://lamlab.gumroad.com */
-    public ?string $gumroad_store_url;
-
     public bool $newsletter_enabled;
 
     public string $newsletter_title;

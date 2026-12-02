@@ -3,34 +3,33 @@
         $current = $paginator->currentPage();
         $last = $paginator->lastPage();
         $pages = collect(range(1, $last))->filter(fn ($p) => $p === 1 || $p === $last || abs($p - $current) <= 1)->values();
-        $pill = 'inline-flex h-10 min-w-[2.5rem] items-center justify-center rounded-full px-3 text-sm font-medium transition';
     @endphp
-    <nav class="mt-14 flex items-center justify-between gap-3" aria-label="Pagination">
+    <nav class="page-register" aria-label="Pagination">
         @if ($paginator->onFirstPage())
-            <span class="btn-secondary btn-sm rounded-full opacity-50" aria-disabled="true"><x-storefront.icon name="arrow-left" class="h-4 w-4" /> <span class="hidden sm:inline">Previous</span></span>
+            <span class="page-step" aria-disabled="true">Previous</span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" class="btn-secondary btn-sm rounded-full" rel="prev"><x-storefront.icon name="arrow-left" class="h-4 w-4" /> <span class="hidden sm:inline">Previous</span></a>
+            <a href="{{ $paginator->previousPageUrl() }}" class="page-step" rel="prev">Previous</a>
         @endif
 
-        <ol class="flex items-center gap-1">
+        <ol>
             @foreach ($pages as $index => $page)
                 @if ($index > 0 && $page - $pages[$index - 1] > 1)
-                    <li class="px-1 text-muted-soft" aria-hidden="true">…</li>
+                    <li aria-hidden="true">…</li>
                 @endif
                 <li>
                     @if ($page === $current)
-                        <span class="{{ $pill }} bg-ink text-white" aria-current="page">{{ $page }}</span>
+                        <span aria-current="page">{{ str_pad((string) $page, 2, '0', STR_PAD_LEFT) }}</span>
                     @else
-                        <a href="{{ $paginator->url($page) }}" class="{{ $pill }} text-ink-soft hover:bg-white hover:text-ink" aria-label="Page {{ $page }}">{{ $page }}</a>
+                        <a href="{{ $paginator->url($page) }}" aria-label="Page {{ $page }}">{{ str_pad((string) $page, 2, '0', STR_PAD_LEFT) }}</a>
                     @endif
                 </li>
             @endforeach
         </ol>
 
         @if ($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" class="btn-secondary btn-sm rounded-full" rel="next"><span class="hidden sm:inline">Next</span> <x-storefront.icon name="arrow-right" class="h-4 w-4" /></a>
+            <a href="{{ $paginator->nextPageUrl() }}" class="page-step" rel="next">Next</a>
         @else
-            <span class="btn-secondary btn-sm rounded-full opacity-50" aria-disabled="true"><span class="hidden sm:inline">Next</span> <x-storefront.icon name="arrow-right" class="h-4 w-4" /></span>
+            <span class="page-step" aria-disabled="true">Next</span>
         @endif
     </nav>
 @endif

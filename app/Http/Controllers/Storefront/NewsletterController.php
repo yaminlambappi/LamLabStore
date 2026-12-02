@@ -53,7 +53,7 @@ class NewsletterController extends Controller
 
         return view('storefront.newsletter.result', [
             'heading' => 'You\'re subscribed',
-            'body' => 'Thanks for confirming. We\'ll only email you about new products and meaningful updates.',
+            'body' => 'Thanks for confirming. Studio notes will only cover new work and meaningful updates.',
             'subscriber' => $subscriber,
             'seo' => Seo::make('Subscription confirmed')->noindex(),
         ]);
@@ -76,7 +76,7 @@ class NewsletterController extends Controller
 
         return view('storefront.newsletter.result', [
             'heading' => 'You\'ve been unsubscribed',
-            'body' => 'You won\'t receive newsletter emails from us any more. Purchase and support emails are not affected.',
+            'body' => 'You won\'t receive studio notes from us any more. Project and support emails are not affected.',
             'subscriber' => $subscriber,
             'seo' => Seo::make('Unsubscribed')->noindex(),
         ]);

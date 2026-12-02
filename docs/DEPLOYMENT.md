@@ -11,12 +11,10 @@ Browser ──HTTPS──▶ Cloudflare (proxy, DNS) ──HTTPS (Full strict)�
                        Cloud Storage: public media bucket ◀──────────┤
                        Cloud Storage: private product files ◀────────┤
                        Queue worker (Supervisor) + cron scheduler ───┘
-Gumroad ──HTTPS POST──▶ /webhooks/gumroad/{token}
 ```
 
-- **Payments:** Gumroad handles checkout. LamLab never takes payment details. Orders are created only from verified Gumroad notifications, never from browser redirects.
-- **Files:** product ZIPs and PDFs live in a private bucket (or a private local disk). Downloads are authorised per customer and served through short-lived signed URLs.
-- **Queue:** emails and Gumroad webhook processing run on the queue. Without a running worker, nothing is delivered.
+- **Work:** the public site presents services, a portfolio, and a project inquiry form. LamLab does not take card payments.
+- **Queue:** notification emails run on the queue. Without a running worker, mail waits until a worker starts.
 
 ## 2. Server requirements
 
@@ -92,39 +90,12 @@ Secrets live only in `/var/www/lamlab/shared/.env`, never in git or the database
 | `GCS_KEY_FILE` | path to a service-account key, or empty to use the VM's attached service account |
 | `GCS_PUBLIC_BUCKET`, `GCS_PUBLIC_URL` | public media bucket and its URL (e.g. `https://storage.googleapis.com/<bucket>`) |
 | `GCS_PRIVATE_BUCKET` | private product-file bucket |
-| `DOWNLOAD_URL_TTL_MINUTES` | lifetime of signed download URLs (default 5) |
-| `GUMROAD_WEBHOOK_TOKEN` | long random string, e.g. `openssl rand -hex 32` |
-| `GUMROAD_SIGNING_SECRET` | from Gumroad → Settings → Advanced, after enabling ping signing |
-| `GUMROAD_ACCESS_TOKEN` | Gumroad application access token with the `view_sales` scope |
-| `GUMROAD_SELLER_ID` | your Gumroad seller ID (shown by **Test API connection** on the Gumroad admin page) |
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | used only by the first `db:seed`; use a strong password |
 | `USER_DEFAULT_PASSWORD` | temporary password for staff accounts created in the admin; change from the default |
 
 Store settings that aren't secret (brand, contact details, SEO, analytics IDs, homepage content) are edited in **Admin → Content → Store settings**.
 
-## 5. Gumroad
-
-1. **Products:** create each product (and bundle) on Gumroad with the same price as in LamLab. Gumroad charges the price set on Gumroad.
-2. **Mapping:** in **Admin → Sales → Gumroad**, enter each item's Gumroad product ID and product URL. With `GUMROAD_ACCESS_TOKEN` set, the IDs and URLs are suggested automatically.
-3. **Ping:** in Gumroad → Settings → Advanced, set the **Ping endpoint** to the webhook URL shown on the Gumroad admin page (`https://lamlab.me/webhooks/gumroad/<GUMROAD_WEBHOOK_TOKEN>`), enable **ping signing** and copy the secret into `GUMROAD_SIGNING_SECRET`.
-4. **Refunds and disputes:** subscribe the same URL to the refund resources. These notifications are not signed by Gumroad. LamLab authenticates them with the URL token and reads each sale back from the API.
-   ```bash
-   for r in refund dispute dispute_won; do
-     curl https://api.gumroad.com/v2/resource_subscriptions \
-       -d access_token="$GUMROAD_ACCESS_TOKEN" -d resource_name=$r \
-       -d post_url="https://lamlab.me/webhooks/gumroad/$GUMROAD_WEBHOOK_TOKEN" -X PUT
-   done
-   ```
-5. **Discount codes:** create each code in **Admin → Sales → Discount codes**, and an identical code in Gumroad (Checkout → Discounts). LamLab validates codes and sends buyers to `…/l/<permalink>/<CODE>?wanted=true`, and Gumroad applies the discount.
-6. **Test:** use **Send test ping** in Gumroad. The event appears in **Admin → Sales → Webhook events**, and test purchases are recorded with a *Test* badge and excluded from revenue reports.
-
-How LamLab processes notifications:
-- Every request must carry the secret URL token. Signed pings must also pass HMAC-SHA256 verification with a 5-minute timestamp tolerance.
-- Events are stored once per `sale_id` + `resource_name`. Duplicate deliveries are counted and acknowledged, and only a failed attempt is re-queued.
-- When `GUMROAD_ACCESS_TOKEN` is set, each sale is read back from `GET /v2/sales/:id` and that data is treated as the truth. An hourly `gumroad:reconcile` job also catches pings Gumroad dropped after exhausting its retries.
-- Unmapped products are still recorded and flagged as **needs attention**. Saving the mapping links those orders automatically.
-
-## 6. Google Cloud Storage
+## 5. Google Cloud Storage
 
 1. Create two buckets with **uniform bucket-level access**:
    - **Public media**, e.g. `lamlab-media`. Grant `allUsers` the *Storage Object Viewer* role, or put it behind Cloud CDN and set `GCS_PUBLIC_URL` to the CDN URL.
@@ -134,13 +105,13 @@ How LamLab processes notifications:
 
 Files already uploaded to local disks are not moved automatically. Upload them again from the product admin, or copy them with `gsutil` and keep the stored paths.
 
-## 7. Queue worker and scheduler
+## 6. Queue worker and scheduler
 
 - **Worker:** `deploy/supervisor/lamlab-worker.conf` runs two `queue:work` processes. Jobs retry with backoff, and permanently failed jobs are listed by `php artisan queue:failed` and can be retried with `php artisan queue:retry all`.
 - **Scheduler:** `deploy/cron/lamlab` runs `schedule:run` every minute. It handles scheduled publishing (every 5 minutes), Gumroad reconciliation (hourly), and queue and log pruning.
 - **After every deploy:** `php artisan queue:restart` (the deploy script does this).
 
-## 8. Deploying updates and rolling back
+## 7. Deploying updates and rolling back
 
 ```bash
 REPO_URL=git@github.com:<you>/lamlab.git /var/www/lamlab/current/deploy/scripts/deploy.sh <tag-or-branch>
@@ -153,14 +124,14 @@ To roll back:
 2. Reload PHP-FPM and run `php artisan queue:restart`.
 3. Migrations are forward-only. If the bad release changed the schema, restore the database from a backup taken before the deploy instead of running `migrate:rollback` on live data.
 
-## 9. Backups
+## 8. Backups
 
 - **Database:** enable Cloud SQL automated daily backups with point-in-time recovery, and take an on-demand backup before each deploy that includes migrations.
 - **Files:** object versioning on both buckets. If you use local disks, back up `/var/www/lamlab/shared/storage/app` daily.
 - **Secrets:** keep an offline copy of the production `.env`, especially `APP_KEY`. License keys are encrypted with it and can't be read without it.
 - Test a restore regularly.
 
-## 10. Health checks and monitoring
+## 9. Health checks and monitoring
 
 | Check | How |
 |---|---|
@@ -171,7 +142,7 @@ To roll back:
 | Gumroad delivery | dashboard alerts for failed or rejected webhook events and unmapped orders |
 | Errors | `storage/logs/laravel-*.log`, or the log viewer at `/log-viewer` (superusers only) |
 
-## 11. Security checklist
+## 10. Security checklist
 
 - [ ] `APP_DEBUG=false` and `APP_ENV=production`.
 - [ ] Cloudflare SSL/TLS mode is **Full (strict)** with an origin certificate, and "Always Use HTTPS" is on.
@@ -182,7 +153,7 @@ To roll back:
 - [ ] The log viewer (`/log-viewer`) and API docs (`/docs/api`) return `403` for non-superusers. This is enforced by gates.
 - [ ] Legal pages have been reviewed and published.
 
-## 12. Post-deploy verification
+## 11. Post-deploy verification
 
 1. `https://lamlab.me/` and a product page load, and `view-source` shows a canonical URL and Product JSON-LD.
 2. `https://lamlab.me/sitemap.xml` lists the published products, and `https://lamlab.me/robots.txt` disallows `/admin` and `/account`.

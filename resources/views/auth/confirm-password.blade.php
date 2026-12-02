@@ -3,22 +3,21 @@
 @section('title', 'Confirm Password')
 
 @section('content')
-    <form class="form w-100" action="{{ route('password.confirm') }}" method="POST">
+    <form method="POST" action="{{ route('password.confirm') }}">
         @csrf
-        <div class="text-center mb-10">
-            <h1 class="text-gray-900 fw-bolder mb-3">Confirm Password</h1>
-            <div class="text-gray-500 fw-semibold fs-6">This is a secure area. Please confirm your password to continue.</div>
+        <h1>Confirm password</h1>
+        <p class="lead">This is a secure area. Confirm your password to continue.</p>
+
+        @if ($errors->any())
+            <p class="alert alert-danger" role="alert">Check the highlighted fields.</p>
+        @endif
+
+        <div class="fv-row">
+            <label class="caption" for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" class="input" required autofocus @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+            @error('password')<p id="password-error" class="field-error">{{ $message }}</p>@enderror
         </div>
 
-        <x-alert />
-
-        <div class="fv-row mb-8">
-            <input type="password" placeholder="Password" name="password" autocomplete="current-password"
-                class="form-control bg-transparent" required autofocus />
-        </div>
-
-        <div class="d-grid">
-            <button type="submit" class="btn btn-primary">Confirm</button>
-        </div>
+        <button type="submit" class="btn-primary">Confirm</button>
     </form>
 @endsection

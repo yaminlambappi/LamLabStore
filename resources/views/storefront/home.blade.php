@@ -1,320 +1,261 @@
 @extends('storefront.layouts.app')
 
-@php
-    $primaryUrl = $homepage->hero_primary_url ?: route('storefront.products.index');
-    $secondaryUrl = $homepage->hero_secondary_url ?: route('storefront.bundles.index');
-    $showcase = $featured->isNotEmpty() ? $featured : $latest;
-    $heroCard = $showcase->first();
-    $heroRows = $showcase->slice(1, 2);
-    $latestOnly = $latest->reject(fn ($p) => $featured->contains('id', $p->id))->take(3);
-    $hasCatalog = $featured->isNotEmpty() || $latest->isNotEmpty();
-    $propIcons = ['sparkles', 'book', 'bolt', 'shield', 'refresh', 'grid'];
-    // Column counts that avoid a lone card on the last row.
-    $productCols = fn (int $count) => match (true) {
-        $count % 4 === 0 && $count % 3 !== 0 => 'xl:grid-cols-4',
-        default => 'lg:grid-cols-3',
-    };
-    $categoryCols = fn (int $count) => match (true) {
-        $count <= 2 => 'lg:grid-cols-2',
-        $count === 3, $count === 6, $count === 9 => 'lg:grid-cols-3',
-        $count === 5 => 'lg:grid-cols-3 xl:grid-cols-5',
-        default => 'lg:grid-cols-4',
-    };
-@endphp
+@section('tone', 'ink')
+@section('room', 'studio')
 
 @section('content')
-    {{-- Hero --}}
-    <section class="relative overflow-hidden">
-        <div class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-100/50 blur-3xl" aria-hidden="true"></div>
-        <div class="container-page relative grid grid-cols-1 items-center gap-14 pb-16 pt-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
-            <div class="min-w-0 lg:col-span-7">
-                <p class="eyebrow rounded-full bg-white px-3.5 py-1.5 shadow-soft ring-1 ring-line/70">
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
-                    {{ $homepage->hero_eyebrow }}
-                </p>
-                <h1 class="display mt-7 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]">{{ $homepage->hero_title }}</h1>
-                <p class="lead mt-6 max-w-xl">{{ $homepage->hero_subtitle }}</p>
-                <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <a href="{{ $primaryUrl }}" class="btn-accent btn-lg">
-                        {{ $homepage->hero_primary_label }}
-                        <x-storefront.icon name="arrow-right" class="h-4 w-4" stroke="2" />
-                    </a>
-                    <a href="{{ $secondaryUrl }}" class="btn-secondary btn-lg">{{ $homepage->hero_secondary_label }}</a>
+    @php
+        $headline = trim($studio->hero_title ?? $store->brand_name);
+        $words = preg_split('/\s+/u', $headline);
+        $ending = count($words) > 3 ? implode(' ', array_splice($words, -2)) : '';
+        $lines = [implode(' ', $words)];
+        if (count($words) > 3) {
+            $best = 1;
+            $bestGap = PHP_INT_MAX;
+            for ($i = 1; $i < count($words); $i++) {
+                $gap = abs(mb_strlen(implode(' ', array_slice($words, 0, $i))) - mb_strlen(implode(' ', array_slice($words, $i))));
+                if ($gap < $bestGap) {
+                    $bestGap = $gap;
+                    $best = $i;
+                }
+            }
+            $lines = [implode(' ', array_slice($words, 0, $best)), implode(' ', array_slice($words, $best))];
+        }
+        $chapter = 1;
+    @endphp
+
+    {{-- 01 · Origin. The knot, woven through the headline. --}}
+    <section class="scene origin" data-palette="ink" data-scene="knot" data-scene-place="-0.08 0.02 0.78 0" data-scene-place-sm="0.12 0.18 0.58 0"
+        data-scene-turn="0.42 -0.62 0.18 0.05" data-scene-shape="3 5 3.2 0.38" data-scene-front="0.22" data-scene-front-sm="off" aria-labelledby="studio-title">
+        <i class="stage-anchor origin-anchor" data-anchor aria-hidden="true"></i>
+        <img class="stage-poster origin-poster" src="{{ asset('img/threads/knot-ink.svg') }}" alt="" width="1200" height="1200" decoding="async">
+        <x-storefront.plate number="01" title="Knot T(3,5)" :lines="['64 threads, 3 twists', 'p = 3, q = 5']" class="origin-plate" />
+        <div class="origin-copy">
+            <p class="eyebrow">{{ $studio->hero_eyebrow ?? 'Independent software studio' }}</p>
+            <h1 id="studio-title" class="origin-title" aria-label="{{ $headline }}">
+                @foreach ($lines as $line)
+                    <span class="origin-line">{{ $line }}</span>
+                @endforeach
+                @if ($ending)<span class="origin-line"><em>{{ $ending }}</em></span>@endif
+            </h1>
+        </div>
+        <div class="origin-foot">
+            <div class="origin-brief">
+                <p>{{ $studio->hero_body ?? $store->tagline }}</p>
+                <div class="origin-actions">
+                    <a class="transmit" href="{{ route('storefront.inquiry') }}"><span>{{ $studio->cta_label ?? 'Start a project' }}</span><i aria-hidden="true"></i></a>
+                    <a class="text-link" href="{{ route('storefront.portfolio') }}">Engineer portfolio</a>
                 </div>
-                <ul class="mt-10 grid gap-3 text-sm text-ink-soft sm:flex sm:flex-wrap sm:gap-x-6">
-                    @foreach ([['lock', 'Secure checkout by Gumroad'], ['bolt', 'Instant digital delivery'], ['book', 'Documentation included']] as [$icon, $point])
-                        <li class="flex items-center gap-2">
-                            <x-storefront.icon :name="$icon" class="h-[1.125rem] w-[1.125rem] text-brand-600" />
-                            {{ $point }}
+            </div>
+            <div class="origin-states" role="group" aria-label="Knot states" data-stage-controls hidden>
+                <span class="mono">State</span>
+                <button type="button" data-stage-state="woven" data-stage-label="Woven" aria-pressed="true"><i>01</i> Woven</button>
+                <button type="button" data-stage-state="exposed" data-stage-label="Exposed" aria-pressed="false"><i>02</i> Exposed</button>
+                <button type="button" data-stage-state="dissolved" data-stage-label="Dissolving" aria-pressed="false"><i>03</i> Dissolving</button>
+            </div>
+        </div>
+        <div class="origin-strip">
+            <x-storefront.signature :text="$headline" />
+            <a href="#studio-index" class="mono">Explore the studio <span aria-hidden="true">↓</span></a>
+        </div>
+    </section>
+    <div id="studio-index" tabindex="-1"></div>
+
+    @if (($studio->show_services ?? true) && $services->isNotEmpty())
+        {{-- 02 · The knot unravels into a bus; each lane terminates in a service. --}}
+        <section class="scene works" data-palette="paper" data-scene="bus" data-scene-shape="-1.02 -0.82 4 10" data-scene-shape-sm="-1.02 -0.88 3 8" data-scene-tone="0.38 0.45" aria-labelledby="services-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                <header class="works-head">
+                    <p class="eyebrow">Services</p>
+                    <h2 id="services-heading" class="works-title">What we build<span class="accent-stop">.</span></h2>
+                    <p class="works-note">Each lane is one service. Hover a line to trace it.</p>
+                    <a href="{{ route('storefront.services.index') }}" class="text-link">All services</a>
+                </header>
+                <ol class="lane-list">
+                    @foreach ($services as $service)
+                        <li>@include('storefront.partials.service-row', ['index' => $loop->iteration])</li>
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+    @endif
+
+    @if (($studio->show_projects ?? true) && $portfolioProjects->isNotEmpty())
+        <section class="scene exhibition" data-palette="ink" data-scene="spine" data-scene-shape="0.94 22 5 0" aria-labelledby="work-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                <p class="eyebrow">Selected work</p>
+                <h2 id="work-heading" class="chapter-title">Featured projects</h2>
+                <div class="exhibit-list">
+                    @foreach ($portfolioProjects as $project)
+                        @include('storefront.partials.project-exhibit')
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if (($studio->show_skills ?? true) && $skills->isNotEmpty())
+        {{-- A register of the tools in active use, typeset like a specimen sheet. --}}
+        <section class="scene register" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 18 3 0" data-scene-shape-sm="-0.92 10 2 0" data-scene-tone="0.34 0" aria-labelledby="stack-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                <header class="register-head">
+                    <p class="eyebrow">Technology</p>
+                    <h2 id="stack-heading" class="chapter-title">Expertise in active use</h2>
+                </header>
+                <div class="register-body">
+                <dl class="register-list">
+                    @foreach ($skills as $category => $items)
+                        <div>
+                            <dt><span class="mono">{{ sprintf('%02d', $loop->iteration) }}</span>{{ $category }}</dt>
+                            <dd>
+                                @foreach ($items as $skill)
+                                    <span>{{ $skill->name }}</span>
+                                @endforeach
+                            </dd>
+                        </div>
+                    @endforeach
+                </dl>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($studio?->intro)
+        {{-- The threads stand up as a ruled tower behind the studio statement. --}}
+        <section class="scene statement" data-palette="ink" data-scene="ruled" data-scene-place="0 0 0.62 0" data-scene-place-sm="0 0 0.44 0"
+            data-scene-turn="0.25 0.2 0.05 0.06" data-scene-shape="3 1.9 0.42 1.42" aria-labelledby="statement-heading">
+            <i class="stage-anchor statement-anchor" data-anchor aria-hidden="true"></i>
+            <img class="stage-poster statement-poster" src="{{ asset('img/threads/ruled-ink.svg') }}" alt="" width="900" height="1200" loading="lazy" decoding="async">
+            <div class="container-page statement-grid">
+                <h2 id="statement-heading" class="eyebrow">The studio</h2>
+                <p class="statement-text">{{ $studio->intro }}</p>
+                <x-storefront.plate number="02" title="Ruled tower" :lines="['Three hyperboloid sections', 'Two families of straight generators']" class="statement-plate" />
+            </div>
+        </section>
+    @endif
+
+    @if ($studio && count($studio->why_items ?? []))
+        {{-- A vertical cable cinched at each reason. --}}
+        <section class="scene reasons" data-palette="paper" data-scene="pinch" data-scene-shape="1 56 0 0" data-scene-shape-sm="1 36 0 0" data-scene-tone="0.4 0.35" aria-labelledby="why-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                <header class="reasons-head">
+                    <p class="eyebrow">Reasons</p>
+                    <h2 id="why-heading" class="chapter-title">Why work with {{ $store->brand_name }}</h2>
+                </header>
+                <ol class="reason-list">
+                    @foreach ($studio->why_items as $item)
+                        <li>
+                            <span class="reason-node" data-anchor aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+                            <h3>{{ $item['title'] }}</h3>
+                            <p>{{ $item['body'] }}</p>
                         </li>
                     @endforeach
-                </ul>
-
-                @if ($categories->isNotEmpty())
-                    <div class="mt-10 flex flex-wrap items-center gap-2">
-                        <span class="mr-1 text-sm text-muted">Explore</span>
-                        @foreach ($categories->take(6) as $category)
-                            <a href="{{ $category->url() }}" class="chip">{{ $category->name }}</a>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
-
-            <div class="min-w-0 lg:col-span-5">
-                @if ($heroCard)
-                    <div class="relative mx-auto max-w-md lg:ml-auto lg:mr-0">
-                        <x-storefront.product-card :product="$heroCard" :eager="true" />
-                        @if ($heroRows->isNotEmpty())
-                            <div class="mt-4 space-y-3 sm:-ml-10 lg:-ml-16">
-                                @foreach ($heroRows as $product)
-                                    <x-storefront.product-row :product="$product" />
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                @elseif (! empty($homepage->value_props))
-                    <div class="surface mx-auto max-w-md space-y-2 p-3 lg:ml-auto lg:mr-0">
-                        @foreach ($homepage->value_props as $prop)
-                            <div class="flex items-start gap-4 rounded-2xl p-4 {{ $loop->first ? 'bg-canvas' : '' }}">
-                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                                    <x-storefront.icon :name="$propIcons[$loop->index % count($propIcons)]" class="h-5 w-5" />
-                                </span>
-                                <div>
-                                    <p class="font-semibold text-ink">{{ $prop['title'] }}</p>
-                                    <p class="mt-1 text-sm leading-6 text-muted">{{ $prop['body'] }}</p>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
-        </div>
-    </section>
-
-    {{-- Value propositions --}}
-    @if ($hasCatalog && ! empty($homepage->value_props))
-        <section class="border-y border-line/80 bg-white/60">
-            <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-                @foreach ($homepage->value_props as $prop)
-                    <div class="flex gap-4">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                            <x-storefront.icon :name="$propIcons[$loop->index % count($propIcons)]" class="h-5 w-5" />
-                        </span>
-                        <div>
-                            <h2 class="text-[15px] font-semibold text-ink">{{ $prop['title'] }}</h2>
-                            <p class="mt-1.5 text-sm leading-6 text-muted">{{ $prop['body'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
+                </ol>
             </div>
         </section>
     @endif
 
-    @if (! $hasCatalog)
-        <section class="section border-t border-line/80">
-            <div class="container-page max-w-2xl text-center">
-                <p class="eyebrow">Coming soon</p>
-                <h2 class="section-title mt-3">Our first products are almost ready</h2>
-                <p class="lead mt-4">We're putting the finishing touches on the catalogue. Subscribe below to hear when products launch.</p>
-            </div>
-        </section>
-    @endif
-
-    {{-- Featured products --}}
-    @if ($featured->isNotEmpty())
-        <section class="section">
+    @if ($studio && count($studio->process_steps ?? []))
+        {{-- The same cable runs sideways through each stage of an engagement. --}}
+        <section class="scene method" data-palette="ink" data-scene="pinch" data-scene-shape="0 120 0 0" data-scene-shape-sm="1 56 0 0" data-scene-tone="1 0.8" aria-labelledby="process-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
             <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'Featured', 'title' => 'Start with our flagship products', 'link' => route('storefront.products.index'), 'linkLabel' => 'View all products'])
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $productCols($featured->count()) }}">
-                    @foreach ($featured as $product)
-                        <x-storefront.product-card :product="$product" />
+                <header class="method-head">
+                    <p class="eyebrow">Method</p>
+                    <h2 id="process-heading" class="chapter-title">How an engagement runs</h2>
+                </header>
+                <ol class="method-track">
+                    @foreach ($studio->process_steps as $step)
+                        <li>
+                            <span class="method-node" data-anchor aria-hidden="true"></span>
+                            <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
+                            <h3>{{ $step['title'] }}</h3>
+                            <p>{{ $step['body'] }}</p>
+                        </li>
                     @endforeach
+                </ol>
+            </div>
+        </section>
+    @endif
+
+    @if (($studio->show_founder ?? true) && $profile)
+        <section class="scene founder" data-palette="paper" data-scene="spine" data-scene-shape="0.92 22 4 0" data-scene-shape-sm="0.9 12 3 0" data-scene-tone="0.45 0" aria-labelledby="founder-heading">
+            <div class="container-page founder-grid">
+                <figure class="founder-plate" data-resolve>
+                    <i class="stage-anchor founder-anchor" data-anchor aria-hidden="true"></i>
+                    @if ($profile->photoUrl())
+                        <img src="{{ $profile->photoUrl() }}" alt="Portrait of {{ $profile->name }}" width="640" height="800" loading="lazy">
+                    @else
+                        <canvas class="founder-field" data-contour="{{ $profile->name }}" aria-hidden="true"></canvas>
+                    @endif
+                    <x-storefront.quadtree :seed="$profile->name" />
+                    <i class="crop crop-tl" aria-hidden="true"></i><i class="crop crop-br" aria-hidden="true"></i>
+                    <figcaption><span>Portrait</span><span>The engineer</span></figcaption>
+                </figure>
+                <div class="founder-copy">
+                    <p class="eyebrow">The engineer</p>
+                    <h2 id="founder-heading" class="founder-name">{{ $profile->name }}</h2>
+                    @if ($profile->title)<p class="founder-role">{{ $profile->title }}</p>@endif
+                    <p class="founder-intro">{{ $profile->introduction }}</p>
+                    <a href="{{ route('storefront.portfolio') }}" class="text-link">Open the portfolio</a>
                 </div>
             </div>
         </section>
     @endif
 
-    {{-- Categories --}}
-    @if ($categories->isNotEmpty())
-        <section class="section border-t border-line/80 bg-white/50">
-            <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'Categories', 'title' => 'Find what you’re building'])
-                <div class="mt-10 grid gap-4 sm:grid-cols-2 {{ $categoryCols($categories->count()) }}">
-                    @foreach ($categories as $category)
-                        <x-storefront.category-card :category="$category" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Best sellers --}}
-    @if ($bestSellers->isNotEmpty())
-        <section class="section">
-            <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'Popular', 'title' => 'Best sellers'])
-                <div class="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    @foreach ($bestSellers as $product)
-                        <x-storefront.product-row :product="$product" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Recently published --}}
-    @if ($latestOnly->isNotEmpty())
-        <section class="section border-t border-line/80">
-            <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'New', 'title' => 'Recently published', 'link' => route('storefront.products.index', ['sort' => 'newest']), 'linkLabel' => 'See what’s new'])
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $productCols($latestOnly->count()) }}">
-                    @foreach ($latestOnly as $product)
-                        <x-storefront.product-card :product="$product" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Curated collections --}}
-    @foreach ($collections as $collection)
-        <section class="section border-t border-line/80">
-            <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'Collection', 'title' => $collection->name, 'intro' => $collection->description, 'link' => $collection->url(), 'linkLabel' => 'View collection'])
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 {{ $productCols($collection->products->take(3)->count()) }}">
-                    @foreach ($collection->products->take(3) as $product)
-                        <x-storefront.product-card :product="$product" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endforeach
-
-    {{-- Bundles --}}
-    @if ($bundles->isNotEmpty())
-        <section class="section border-t border-line/80 bg-white/50">
-            <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'Bundles', 'title' => 'Get more for less', 'link' => route('storefront.bundles.index'), 'linkLabel' => 'All bundles'])
-                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($bundles as $bundle)
-                        <x-storefront.bundle-card :bundle="$bundle" />
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Studio introduction --}}
-    <section class="section border-t border-line/80">
-        <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div class="lg:col-span-5">
-                <p class="eyebrow">{{ $homepage->why_title }}</p>
-                <h2 class="section-title mt-3">{{ $homepage->why_intro }}</h2>
-                <a href="{{ in_array('about', $publishedPages, true) ? url('/about') : route('storefront.contact') }}" class="btn-secondary mt-8">
-                    {{ in_array('about', $publishedPages, true) ? 'About the studio' : 'Get in touch' }}
-                </a>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-                @foreach (array_merge($homepage->why_items, [
-                    ['title' => $homepage->quality_title, 'body' => $homepage->quality_body],
-                    ['title' => $homepage->support_title, 'body' => $homepage->support_body],
-                ]) as $item)
-                    <div class="surface-flat p-6">
-                        <span class="font-display text-sm font-medium text-brand-600">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3 class="mt-3 font-semibold text-ink">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-sm leading-6 text-muted">{{ $item['body'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- How buying works (factual) --}}
-    <section class="section border-t border-line/80 bg-white/50">
-        <div class="container-page">
-            @include('storefront.partials.section-heading', ['eyebrow' => 'Buying from LamLab', 'title' => 'Simple, secure and instant'])
-            <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ([
-                    ['eye', 'Preview first', 'Read what’s included, check the requirements and open the live preview where available.'],
-                    ['lock', 'Pay securely', 'Checkout is handled by Gumroad. We never see or store your card details.'],
-                    ['download', 'Download instantly', 'Your files are available as soon as Gumroad confirms the payment.'],
-                    ['refresh', 'Keep it current', 'Your library keeps downloads, documentation, license keys and updates together.'],
-                ] as [$icon, $title, $body])
-                    <li class="surface p-6">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white shadow-soft">
-                            <x-storefront.icon :name="$icon" class="h-5 w-5" />
-                        </span>
-                        <h3 class="mt-5 font-semibold text-ink"><span class="sr-only">Step {{ $loop->iteration }}: </span>{{ $title }}</h3>
-                        <p class="mt-2 text-sm leading-6 text-muted">{{ $body }}</p>
-                    </li>
-                @endforeach
-            </ol>
-        </div>
-    </section>
-
-    {{-- Testimonials (only genuine, published ones) --}}
     @if ($testimonials->isNotEmpty())
-        <section class="section border-t border-line/80">
+        <section class="scene correspondence" data-palette="paper" data-scene="spine" data-scene-shape="0.94 22 4 0" aria-labelledby="notes-heading">
             <div class="container-page">
-                @include('storefront.partials.section-heading', ['eyebrow' => 'Customers', 'title' => 'What customers say'])
-                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <p class="eyebrow">Correspondence</p>
+                <h2 id="notes-heading" class="chapter-title">From published notes</h2>
+                <div class="proof-list">
                     @foreach ($testimonials as $testimonial)
-                        <figure class="surface flex flex-col p-7">
-                            <span class="font-display text-5xl leading-none text-brand-300" aria-hidden="true">“</span>
-                            <blockquote class="mt-2 flex-1 text-[15.5px] leading-7 text-ink-soft">{{ $testimonial->quote }}</blockquote>
-                            <figcaption class="mt-6 flex items-center gap-3 border-t border-line-soft pt-5 text-sm">
-                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-canvas font-semibold text-ink">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($testimonial->name, 0, 1)) }}</span>
-                                <span>
-                                    <span class="block font-semibold text-ink">{{ $testimonial->name }}</span>
-                                    @if ($testimonial->role || $testimonial->company)
-                                        <span class="block text-muted">{{ collect([$testimonial->role, $testimonial->company])->filter()->implode(', ') }}</span>
-                                    @endif
-                                    @if ($testimonial->product)
-                                        <a href="{{ $testimonial->product->url() }}" class="mt-0.5 block text-muted hover:text-ink">on {{ $testimonial->product->name }}</a>
-                                    @endif
-                                </span>
-                            </figcaption>
-                        </figure>
+                        <blockquote class="proof">
+                            <p>{{ $testimonial->quote }}</p>
+                            <footer>
+                                <span>{{ $testimonial->name }}</span>
+                                @if ($testimonial->role)<span>{{ $testimonial->role }}</span>@endif
+                            </footer>
+                        </blockquote>
                     @endforeach
                 </div>
             </div>
         </section>
     @endif
 
-    {{-- Newsletter --}}
-    @if ($homepage->show_newsletter && $integrations->newsletter_enabled)
-        <section class="section border-t border-line/80" id="newsletter-home">
+    @if (($studio->show_insights ?? true) && $posts->isNotEmpty())
+        <section class="scene journal-home" data-palette="paper" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="9 0.05 1.4 0" data-scene-shape-sm="7 0.04 0.9 0" data-scene-tone="0.7 0" aria-labelledby="insights-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
             <div class="container-page">
-                <div class="surface grid gap-8 p-8 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-                    <div>
-                        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700"><x-storefront.icon name="mail" class="h-6 w-6" /></span>
-                        <h2 class="section-title mt-6">{{ $integrations->newsletter_title }}</h2>
-                        <p class="lead mt-3">{{ $integrations->newsletter_body }}</p>
-                    </div>
-                    <div class="lg:justify-self-end lg:w-full lg:max-w-md">
-                        @include('storefront.partials.newsletter-form', ['source' => 'homepage', 'compact' => true, 'hideHeading' => true])
-                    </div>
+                <header class="journal-home-head">
+                    <p class="eyebrow">Journal</p>
+                    <h2 id="insights-heading" class="chapter-title">Latest writing</h2>
+                    <i class="stage-anchor journal-anchor" data-anchor aria-hidden="true"></i>
+                    <a class="text-link" href="{{ route('storefront.blog.index') }}">Journal index</a>
+                </header>
+                <div class="journal-index">
+                    @foreach ($posts as $post)
+                        <x-storefront.post-card :post="$post" heading-level="h3" />
+                    @endforeach
                 </div>
             </div>
         </section>
     @endif
 
-    {{-- Call to action --}}
-    <section class="pb-16 sm:pb-24">
-        <div class="container-page">
-            <div class="relative overflow-hidden rounded-[2rem] bg-ink px-8 py-14 sm:px-14 sm:py-16">
-                <div class="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
-                <div class="relative flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
-                    <div class="max-w-xl">
-                        <h2 class="display text-3xl leading-tight text-white sm:text-4xl">{{ $homepage->cta_title }}</h2>
-                        <p class="mt-3 text-base leading-7 text-canvas/70">{{ $homepage->cta_body }}</p>
-                    </div>
-                    <a href="{{ $homepage->cta_url ?: route('storefront.products.index') }}" class="btn btn-lg shrink-0 bg-white text-ink hover:bg-canvas">
-                        {{ $homepage->cta_label }}
-                        <x-storefront.icon name="arrow-right" class="h-4 w-4" stroke="2" />
-                    </a>
-                </div>
+    {{-- The bundle resolves into a single signal: the invitation. --}}
+    <section class="scene close" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="12 0.09 1.6 0.86" data-scene-shape-sm="10 0.06 1 0.86" data-scene-tone="1 0.6" aria-labelledby="close-heading">
+        <div class="container-page close-grid">
+            <p class="eyebrow">Invitation</p>
+            <h2 id="close-heading" class="close-title">{{ $studio->cta_title ?? 'Start a project' }}</h2>
+            <div class="close-brief">
+                @if ($studio->cta_body ?? null)<p>{{ $studio->cta_body }}</p>@endif
+                <a href="{{ route('storefront.inquiry') }}" class="transmit transmit-light"><span>{{ $studio->cta_label ?? 'Start a project' }}</span><i aria-hidden="true"></i></a>
             </div>
         </div>
+        <i class="stage-anchor close-anchor" data-anchor aria-hidden="true"></i>
     </section>
 @endsection

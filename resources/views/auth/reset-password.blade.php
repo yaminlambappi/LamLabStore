@@ -3,31 +3,31 @@
 @section('title', 'Reset Password')
 
 @section('content')
-    <form class="form w-100" action="{{ route('password.store') }}" method="POST">
+    <form method="POST" action="{{ route('password.store') }}">
         @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
+        <h1>New password</h1>
+        <p class="lead">Choose a password for this studio account.</p>
 
-        <div class="text-center mb-10">
-            <h1 class="text-gray-900 fw-bolder mb-3">Set New Password</h1>
+        @if ($errors->any())
+            <p class="alert alert-danger" role="alert">Check the highlighted fields.</p>
+        @endif
+
+        <div class="fv-row">
+            <label class="caption" for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email', $request->email) }}" autocomplete="username" class="input" required autofocus @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+            @error('email')<p id="email-error" class="field-error">{{ $message }}</p>@enderror
+        </div>
+        <div class="fv-row">
+            <label class="caption" for="password">New password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" class="input" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+            @error('password')<p id="password-error" class="field-error">{{ $message }}</p>@enderror
+        </div>
+        <div class="fv-row">
+            <label class="caption" for="password_confirmation">Confirm password</label>
+            <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password" class="input" required>
         </div>
 
-        <x-alert />
-
-        <div class="fv-row mb-8">
-            <input type="email" placeholder="Email" name="email" value="{{ old('email', $request->email) }}"
-                autocomplete="username" class="form-control bg-transparent" required autofocus />
-        </div>
-        <div class="fv-row mb-8">
-            <input type="password" placeholder="New Password" name="password" autocomplete="new-password"
-                class="form-control bg-transparent" required />
-        </div>
-        <div class="fv-row mb-8">
-            <input type="password" placeholder="Confirm Password" name="password_confirmation" autocomplete="new-password"
-                class="form-control bg-transparent" required />
-        </div>
-
-        <div class="d-grid">
-            <button type="submit" class="btn btn-primary">Reset Password</button>
-        </div>
+        <button type="submit" class="btn-primary">Reset password</button>
     </form>
 @endsection

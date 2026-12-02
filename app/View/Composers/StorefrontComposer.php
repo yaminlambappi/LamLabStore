@@ -2,15 +2,12 @@
 
 namespace App\View\Composers;
 
-use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
-use App\Models\Product;
 use App\Settings\GeneralSettings;
 use App\Settings\IntegrationSettings;
 use App\Settings\SeoSettings;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
@@ -30,9 +27,6 @@ class StorefrontComposer
         $store = app(GeneralSettings::class);
 
         $nav = Cache::remember('storefront:nav', now()->addHour(), fn () => [
-            'categories' => Category::active()->whereNull('parent_id')->ordered()
-                ->whereHas('products', Product::publishedConstraint())
-                ->limit(8)->get(['id', 'name', 'slug'])->map(fn ($c) => ['name' => $c->name, 'url' => $c->url()])->all(),
             'has_posts' => Post::published()->exists(),
         ]);
 
@@ -52,11 +46,11 @@ class StorefrontComposer
             'store' => $store,
             'seoDefaults' => app(SeoSettings::class),
             'integrations' => app(IntegrationSettings::class),
-            'navCategories' => $nav['categories'],
+            'navCategories' => [],
             'navHasPosts' => $nav['has_posts'],
             'footerPages' => $pages['groups'],
             'publishedPages' => $pages['slugs'],
-            'logoUrl' => $store->logo_path ? Storage::disk('public')->url($store->logo_path) : asset('img/logo.svg'),
+            'logoUrl' => $store->logo_path ? route('storefront.mark', hash('sha256', $store->logo_path)) : asset('img/logo.svg'),
         ];
     }
 }
