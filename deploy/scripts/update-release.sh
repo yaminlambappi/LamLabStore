@@ -36,7 +36,6 @@ git config --local pull.rebase false
 git config --local core.hooksPath deploy/hooks
 
 if [[ "$release" -ef "$root/current" ]]; then
-    sudo systemctl reload "php$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')-fpm"
-    sudo -u www-data php artisan queue:restart
+    bash deploy/scripts/reload-runtime.sh
 fi
 echo "LamLab release $(git rev-parse --short HEAD) ready."
