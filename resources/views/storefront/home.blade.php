@@ -26,7 +26,7 @@
 
     {{-- 01 · Origin. The knot, woven through the headline. --}}
     <section class="scene origin" data-palette="ink" data-scene="knot" data-scene-place="-0.08 0.02 0.78 0" data-scene-place-sm="0.12 0.18 0.58 0"
-        data-scene-turn="0.42 -0.62 0.18 0.05" data-scene-shape="3 5 3.2 0.38" data-scene-front="0.22" data-scene-front-sm="off" aria-labelledby="studio-title">
+        data-scene-turn="0.42 -0.62 0.18 0.05" data-scene-shape="3 5 3.2 0.38" aria-labelledby="studio-title">
         <i class="stage-anchor origin-anchor" data-anchor aria-hidden="true"></i>
         <img class="stage-poster origin-poster" src="{{ asset('img/threads/knot-ink.svg') }}" alt="" width="1200" height="1200" decoding="async">
         <x-storefront.plate number="01" title="Knot T(3,5)" :lines="['64 threads, 3 twists', 'p = 3, q = 5']" class="origin-plate" />

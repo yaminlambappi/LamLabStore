@@ -1,39 +1,17 @@
 // Storefront interactions. Everything degrades gracefully without JavaScript.
 import {mountDirector} from './director.js';
 import {mountContours, mountResolve} from './graphics.js';
+import {mountArrivals} from './arrive.js';
 
 const onReady = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 
-function mountCinema() {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const scenes = [...document.querySelectorAll('.scene')];
-    if (!scenes.length) return;
-
-    document.documentElement.classList.add('cinema-ready');
-    if (reduced.matches) {
-        scenes.forEach((el) => el.classList.add('scene-seen'));
-        return;
-    }
-
-    const io = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('scene-seen');
-            io.unobserve(entry.target);
-        }
-    }, {rootMargin: '0px 0px -12% 0px', threshold: 0.12});
-
-    scenes.forEach((el, index) => {
-        if (index === 0 || el.getBoundingClientRect().top < innerHeight * 0.85) {
-            el.classList.add('scene-seen');
-            return;
-        }
-        io.observe(el);
-    });
-}
-
 onReady(() => {
-    mountCinema();
+    try {
+        mountArrivals();
+    } catch (error) {
+        document.documentElement.classList.remove('js');
+        console.error(error);
+    }
 
     // Navigation: a full-height index on small screens.
     const navToggle = document.querySelector('[data-nav-toggle]');

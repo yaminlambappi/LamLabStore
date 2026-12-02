@@ -276,15 +276,15 @@ void main() {
         vec4 b = u_bands[i];
         if (y >= b.x && y < b.y) ink = b.z;
     }
-    vec3 inkLine = mix(vec3(0.60, 0.48, 0.96), vec3(0.97, 0.94, 0.89), v_k);
-    vec3 paperLine = mix(vec3(0.09, 0.075, 0.12), vec3(0.37, 0.21, 0.64), v_k);
+    vec3 inkLine = mix(vec3(0.788, 0.933, 0.098), vec3(0.894, 0.910, 0.855), v_k);
+    vec3 paperLine = mix(vec3(0.788, 0.933, 0.098), vec3(0.894, 0.910, 0.855), v_k);
     vec3 color = mix(paperLine, inkLine, ink);
     float fade = mix(0.22, 1.0, smoothstep(-1.4, 1.3, v_depth));
     float a = v_alpha * fade * mix(0.3, 0.4, ink) * (1.0 + v_glow * 1.35);
     if (u_pointPass > 0.5) {
         vec2 c = gl_PointCoord - 0.5;
         if (dot(c, c) > 0.25) discard;
-        color = mix(vec3(0.38, 0.2, 0.72), vec3(1.0, 0.97, 0.92), ink);
+        color = mix(vec3(0.788, 0.933, 0.098), vec3(0.93, 0.95, 0.88), ink);
         a = v_alpha * (0.8 + 0.2 * v_glow);
     }
     a = clamp(a, 0.0, 1.0);

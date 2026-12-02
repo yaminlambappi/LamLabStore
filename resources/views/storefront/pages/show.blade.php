@@ -31,7 +31,7 @@
         @endif
     </x-storefront.page-header>
 
-    <section class="scene reading-room" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 14 2 0" data-scene-tone="0.28 0" aria-label="Page body">
+    <section class="scene reading-room" data-palette="paper" data-scene="spine" data-scene-shape="-1.08 8 1.5 0" data-scene-tone="0.16 0" aria-label="Page body">
         <x-storefront.reading-body :markdown="$page->body">
             @if ($page->slug === 'support')
                 <nav class="way-index" aria-label="Support">
@@ -48,14 +48,19 @@
                     @endforeach
                 </nav>
             @endif
-
-            @if ($isAbout)
-                <aside class="reading-invite" data-palette="ink">
-                    <h2>Start a project</h2>
-                    <p>Tell us what you need built. You will get a written scope and a price.</p>
-                    <a href="{{ route('storefront.inquiry') }}" class="transmit transmit-light"><span>Start a project</span><i aria-hidden="true"></i></a>
-                </aside>
-            @endif
         </x-storefront.reading-body>
     </section>
+
+    @if ($isAbout)
+        <section class="scene close" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="11 0.08 1.4 0.86" data-scene-tone="1 0.5" aria-labelledby="about-close">
+            <div class="container-page close-grid">
+                <p class="eyebrow">Invitation</p>
+                <h2 id="about-close" class="close-title">Start a project</h2>
+                <div class="close-brief">
+                    <p>Tell us what you need built. You will get a written scope and a price.</p>
+                    <a href="{{ route('storefront.inquiry') }}" class="transmit transmit-light"><span>Start a project</span><i aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </section>
+    @endif
 @endsection

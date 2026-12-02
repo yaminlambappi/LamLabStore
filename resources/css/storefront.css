@@ -15,6 +15,13 @@
     font-display: swap;
 }
 @font-face {
+    font-family: 'Archivo Black';
+    src: url('../fonts/archivo-black.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
     font-family: 'Instrument Serif';
     src: url('../fonts/instrument-serif-regular.woff2') format('woff2');
     font-weight: 400;
@@ -99,9 +106,13 @@
         border-bottom: 1px solid var(--rule-strong, #a39b90);
         border-radius: 0;
         background: transparent;
-        color: var(--text, #2a2530);
+        color: var(--cream, #e4e8da);
         font: 400 1.05rem/1.5 var(--sans);
         transition: border-color .25s, box-shadow .25s;
+    }
+
+    .input::placeholder {
+        color: var(--muted, #a3ab96);
     }
 
     .input:focus {
@@ -145,9 +156,9 @@
     }
 
     .notice-success {
-        background: #efe9f7;
-        color: #2a2033;
-        border-left: 2px solid var(--violet, #5b34a8);
+        background: #2a3318;
+        color: var(--cream, #e4e8da);
+        border-left: 2px solid var(--lime, #c9ee19);
     }
 
     .notice-error {
@@ -157,9 +168,9 @@
     }
 
     .notice-info {
-        background: #f3efe6;
-        color: #2c2830;
-        border-left: 2px solid #716179;
+        background: var(--ink-2, #1c2016);
+        color: var(--cream, #e4e8da);
+        border-left: 2px solid var(--lime, #c9ee19);
     }
 
     .chip {
@@ -195,14 +206,15 @@
     }
 
     .btn-primary, .btn-accent {
-        background: var(--ink, #0e0c11);
-        border-color: var(--ink, #0e0c11);
-        color: var(--cream, #f5f0e6);
+        background: var(--lime, #c9ee19);
+        border-color: var(--lime, #c9ee19);
+        color: var(--ink-2, #1c2016);
     }
 
     .btn-primary:hover, .btn-accent:hover {
-        background: var(--violet, #5b34a8);
-        border-color: var(--violet, #5b34a8);
+        background: var(--cream, #e4e8da);
+        border-color: var(--cream, #e4e8da);
+        color: var(--ink-2, #1c2016);
     }
 
     .btn-secondary {
@@ -211,9 +223,9 @@
     }
 
     .btn-secondary:hover {
-        background: var(--ink, #0e0c11);
-        border-color: var(--ink, #0e0c11);
-        color: var(--cream, #f5f0e6);
+        background: var(--lime, #c9ee19);
+        border-color: var(--lime, #c9ee19);
+        color: var(--ink-2, #1c2016);
     }
 
     .btn:disabled, .btn-primary:disabled, .btn-secondary:disabled, .btn-accent:disabled {
