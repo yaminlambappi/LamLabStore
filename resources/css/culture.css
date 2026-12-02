@@ -819,7 +819,7 @@ body:has(.studio-announcement) {
 .origin {
     display: grid;
     grid-template-rows: 1fr auto auto;
-    min-height: calc(100svh - var(--header-h) - var(--announce-h, 0px));
+    min-height: calc(80svh - var(--header-h) - var(--announce-h, 0px));
     padding-inline: var(--gutter);
 }
 .origin-anchor {
@@ -850,7 +850,7 @@ body:has(.studio-announcement) {
     align-self: end;
     min-width: 0;
     max-width: 100%;
-    padding-top: 5rem;
+    padding-top: 2.5rem;
 }
 .origin-title {
     margin-top: 1.3rem;
@@ -893,37 +893,6 @@ body:has(.studio-announcement) {
     align-items: center;
     gap: 1.4rem;
     margin-top: 1.5rem;
-}
-.origin-states {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: .25rem;
-}
-.origin-states[hidden] {
-    display: none;
-}
-.origin-states .mono {
-    margin-right: .6rem;
-    color: var(--muted-ink);
-}
-.origin-states button {
-    min-height: 2.75rem;
-    padding: 0 .7rem;
-    border-bottom: 1px solid transparent;
-    color: var(--muted-ink);
-    font-size: .85rem;
-    transition: color .25s, border-color .25s;
-}
-.origin-states button i {
-    font: normal 500 .6rem/1 var(--mono);
-    color: var(--lilac);
-    margin-right: .25rem;
-}
-.origin-states button:hover,
-.origin-states button[aria-pressed='true'] {
-    color: var(--cream);
-    border-bottom-color: var(--lilac);
 }
 .origin-strip {
     display: flex;
@@ -1720,7 +1689,7 @@ html.js .article-field {
         top: 1rem;
     }
     .origin-copy {
-        padding-top: 52vw;
+        padding-top: clamp(3rem, 24vw, 7rem);
     }
     .origin-title {
         font-size: clamp(1.7rem, 9vw, 2.6rem);
@@ -1732,10 +1701,6 @@ html.js .article-field {
     .origin-foot {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.2rem;
-    }
-    .origin-states {
-        justify-self: start;
-        flex-wrap: wrap;
     }
     .origin-strip {
         gap: 1rem;

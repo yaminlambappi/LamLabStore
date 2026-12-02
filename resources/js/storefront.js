@@ -78,11 +78,7 @@ onReady(() => {
     mountContours();
     mountResolve();
 
-    const director = mountDirector();
-    if (director) {
-        document.querySelectorAll('[data-stage-controls]').forEach((controls) => { controls.hidden = false; });
-        return;
-    }
+    if (mountDirector()) return;
 
     // Without the stage, the header still follows the ground beneath it.
     const header = document.querySelector('.studio-header');

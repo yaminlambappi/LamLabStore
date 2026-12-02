@@ -225,6 +225,22 @@ export function mountDirector() {
     let last = 0;
     let slow = 0;
 
+    const knotSceneIndex = scenes.findIndex((scene) => scene.el.hasAttribute('data-cycle-knot'));
+    const knotStates = ['woven', 'exposed', 'dissolved'];
+    let currentKnotState = 'woven';
+    let remainingKnotStates = ['exposed', 'dissolved'];
+    let knotElapsed = 0;
+
+    function advanceKnot(scene) {
+        if (!remainingKnotStates.length) remainingKnotStates = [...knotStates];
+        const choices = remainingKnotStates.filter((state) => state !== currentKnotState);
+        currentKnotState = choices[Math.floor(Math.random() * choices.length)];
+        remainingKnotStates.splice(remainingKnotStates.indexOf(currentKnotState), 1);
+        scene.explode ??= scene.place[3];
+        scene.explodeTarget = currentKnotState === 'exposed' ? 0.9 : currentKnotState === 'dissolved' ? 0.25 : 0;
+        scene.dissolveTarget = currentKnotState === 'dissolved' ? 0.62 : 0;
+    }
+
     const tweening = () => scenes.some((s) => (s.explodeTarget != null && Math.abs((s.explode ?? 0) - s.explodeTarget) > 0.002)
         || Math.abs(s.dissolve - s.dissolveTarget) > 0.002
         || (s.convergeTarget != null && Math.abs((s.converge ?? 0) - s.convergeTarget) > 0.002));
@@ -256,6 +272,14 @@ export function mountDirector() {
         const vh = back.clientHeight || innerHeight;
         for (const s of scenes) s.rect = s.el.getBoundingClientRect();
         let [A, B, m] = choose(innerHeight);
+        const knot = scenes[knotSceneIndex];
+        if (motionOn && knot && knot === (m < 0.5 ? A : B)) {
+            knotElapsed += dt;
+            if (knotElapsed >= 4000) {
+                advanceKnot(knot);
+                knotElapsed = 0;
+            }
+        }
         if (reduced.matches) m = m < 0.5 ? 0 : 1;
         let a = resolve(A, vw, vh);
         let b = B === A ? a : resolve(B, vw, vh);
@@ -346,26 +370,6 @@ export function mountDirector() {
         });
     }
     bindAnchors();
-
-    document.querySelectorAll('[data-stage-state]').forEach((button) => {
-        const scene = scenes.find((s) => s.el.contains(button));
-        if (!scene) return;
-        const group = [...scene.el.querySelectorAll('[data-stage-state]')];
-        button.addEventListener('click', () => {
-            const value = button.dataset.stageState;
-            scene.explodeTarget = value === 'exposed' ? 0.9 : value === 'dissolved' ? 0.25 : 0;
-            if (scene.explode == null) scene.explode = scene.place[3];
-            scene.dissolveTarget = value === 'dissolved' ? 0.62 : 0;
-            group.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-            const name = scene.el.querySelector('[data-stage-name]');
-            if (name) name.textContent = button.dataset.stageLabel || value;
-            if (reduced.matches) {
-                scene.explode = scene.explodeTarget;
-                scene.dissolve = scene.dissolveTarget;
-            }
-            invalidate();
-        });
-    });
 
     document.querySelectorAll('[data-scene-converge]').forEach((el) => {
         const scene = scenes.find((s) => s.el === el) || scenes.find((s) => s.el.contains(el));

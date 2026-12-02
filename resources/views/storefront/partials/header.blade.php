@@ -21,7 +21,6 @@
         <div class="header-tools">
             <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause motion" hidden>
                 <span class="motion-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <span class="motion-label" data-motion-label>Motion on</span>
             </button>
             <a class="transmit transmit-sm header-cta" href="{{ route('storefront.inquiry') }}"><span>Start a project</span><i aria-hidden="true"></i></a>
             <button type="button" class="nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">

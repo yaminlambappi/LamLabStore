@@ -25,11 +25,10 @@
     @endphp
 
     {{-- 01 · Origin. The knot, woven through the headline. --}}
-    <section class="scene origin" data-palette="ink" data-scene="knot" data-scene-place="-0.08 0.02 0.78 0" data-scene-place-sm="0.12 0.18 0.58 0"
+    <section class="scene origin" data-cycle-knot data-palette="ink" data-scene="knot" data-scene-place="-0.08 0.02 0.78 0" data-scene-place-sm="0.12 0.18 0.58 0"
         data-scene-turn="0.42 -0.62 0.18 0.05" data-scene-shape="3 5 3.2 0.38" aria-labelledby="studio-title">
         <i class="stage-anchor origin-anchor" data-anchor aria-hidden="true"></i>
         <img class="stage-poster origin-poster" src="{{ asset('img/threads/knot-ink.svg') }}" alt="" width="1200" height="1200" decoding="async">
-        <x-storefront.plate number="01" title="Knot T(3,5)" :lines="['64 threads, 3 twists', 'p = 3, q = 5']" class="origin-plate" />
         <div class="origin-copy">
             <p class="eyebrow">{{ $studio->hero_eyebrow ?? 'Independent software studio' }}</p>
             <h1 id="studio-title" class="origin-title" aria-label="{{ $headline }}">
@@ -46,12 +45,6 @@
                     <a class="transmit" href="{{ route('storefront.inquiry') }}"><span>{{ $studio->cta_label ?? 'Start a project' }}</span><i aria-hidden="true"></i></a>
                     <a class="text-link" href="{{ route('storefront.portfolio') }}">Engineer portfolio</a>
                 </div>
-            </div>
-            <div class="origin-states" role="group" aria-label="Knot states" data-stage-controls hidden>
-                <span class="mono">State</span>
-                <button type="button" data-stage-state="woven" data-stage-label="Woven" aria-pressed="true"><i>01</i> Woven</button>
-                <button type="button" data-stage-state="exposed" data-stage-label="Exposed" aria-pressed="false"><i>02</i> Exposed</button>
-                <button type="button" data-stage-state="dissolved" data-stage-label="Dissolving" aria-pressed="false"><i>03</i> Dissolving</button>
             </div>
         </div>
         <div class="origin-strip">
