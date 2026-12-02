@@ -6,6 +6,9 @@
             <span class="text-muted fw-semibold me-1">{{ date('Y') }}&copy;</span>
             <span class="text-gray-800">{{ config('app.name') }}</span>
         </div>
+        @unless (app()->environment('production'))
+            <span class="text-muted small">{{ ucfirst(app()->environment()) }} environment</span>
+        @endunless
         <!--end::Copyright-->
     </div>
     <!--end::Footer container-->

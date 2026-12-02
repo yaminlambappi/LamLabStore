@@ -1,6 +1,6 @@
 <div id="kt_app_sidebar" class="app-sidebar flex-column" data-kt-drawer="true" data-kt-drawer-name="app-sidebar"
-    data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="225px"
-    data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_app_sidebar_mobile_toggle">
+    data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="min(280px, 86vw)"
+    style="--sidebar-art: url('{{ asset('img/threads/knot-ink.svg') }}')" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_app_sidebar_mobile_toggle">
     <!--begin::Logo-->
     <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
         <!--begin::Logo image-->
@@ -13,15 +13,7 @@
         </a>
         <!--end::Logo image-->
         <!--begin::Sidebar toggle-->
-        <!--begin::Minimized sidebar setup:
-            if (isset($_COOKIE["sidebar_minimize_state"]) && $_COOKIE["sidebar_minimize_state"] === "on") {
-                1. "src/js/layout/sidebar.js" adds "sidebar_minimize_state" cookie value to save the sidebar minimize state.
-                2. Set data-kt-app-sidebar-minimize="on" attribute for body tag.
-                3. Set data-kt-toggle-state="active" attribute to the toggle element with "kt_app_sidebar_toggle" id.
-                4. Add "active" class to to sidebar toggle element with "kt_app_sidebar_toggle" id.
-            }
-        -->
-        <div id="kt_app_sidebar_toggle"
+        <button type="button" aria-label="Toggle compact navigation" id="kt_app_sidebar_toggle"
             class="app-sidebar-toggle btn btn-icon btn-shadow btn-sm btn-color-muted btn-active-color-primary h-30px w-30px position-absolute top-50 start-100 translate-middle rotate"
             data-kt-toggle="true" data-kt-toggle-state="active" data-kt-toggle-target="body"
             data-kt-toggle-name="app-sidebar-minimize">
@@ -29,7 +21,7 @@
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-        </div>
+        </button>
         <!--end::Sidebar toggle-->
     </div>
     <!--end::Logo-->
@@ -45,67 +37,51 @@
                 data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px"
                 data-kt-scroll-save-state="true">
                 <!--begin::Menu-->
-                <div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="#kt_app_sidebar_menu"
+                <nav aria-label="Administration" class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="kt_app_sidebar_menu"
                     data-kt-menu="true" data-kt-menu-expand="false">
 
-                    {{-- Icons Link --}}
-                    {{-- https://preview.keenthemes.com/html/metronic/docs/icons/keenicons --}}
+                    @php
+                        $routeName = request()->route()?->getName();
+                        $currentGroup = $menus->first(fn ($menu) => $routeName && ($menu->route_name === $routeName || $menu->sub_menus->contains('route_name', $routeName)));
+                        $mainSlug = $currentGroup ? Str::slug($currentGroup->title, '_') : Str::slug($mm ?? '', '_');
+                        $currentChild = $currentGroup?->sub_menus->firstWhere('route_name', $routeName);
+                        $subSlug = $currentGroup ? Str::slug($currentChild?->title ?? '', '_') : Str::slug($sm ?? '', '_');
+                        session(['mm' => $mainSlug, 'sm' => $subSlug]);
+                    @endphp
                     @foreach ($menus as $menu)
                         @php
-                            $menu_url = '#';
-                            $menu_dropdown_class = '';
-                            if ($menu->route_name && Route::has($menu->route_name)) {
-                                $menu_url = route($menu->route_name);
-                            } else {
-                                $menu_url = $menu->menu_url ? url($menu->menu_url) : '#';
-                            }
-
-                            if ($menu->sub_menus->count() > 0) {
-                                $menu_url = '#';
-                                $menu_dropdown_class = 'nav-main-link-submenu';
-                            }
-
-                            $main_menu = isset($mm) ? $mm : request()->mm ?? '';
-                            $sub_menu = isset($sm) ? $sm : request()->sm ?? '';
-
-                            $main_menu = $main_menu ? \Str::of($main_menu)->slug('_') : '';
-                            $sub_menu = $sub_menu ? \Str::of($sub_menu)->slug('_') : '';
-
-                            session(['mm' => $main_menu, 'sm' => $sub_menu]);
-                        @endphp
-
-                        @php
-                            $mm_title_slug = \Str::of($menu->title)->slug('_');
-                            $mm_url = $menu_url . ($menu_url != '#' ? '?mm=' . $mm_title_slug : '');
+                            $mm_title_slug = Str::slug($menu->title, '_');
+                            $menu_url = $menu->route_name && Route::has($menu->route_name) ? route($menu->route_name) : ($menu->menu_url ? url($menu->menu_url) : '#');
+                            $mm_url = $menu_url . ($menu_url !== '#' ? '?mm=' . $mm_title_slug : '');
+                            $selected = $mainSlug === $mm_title_slug;
                         @endphp
                         <!--begin:Menu item-->
                         <div class="menu-item
-                            {{ isset($main_menu) && $main_menu == $mm_title_slug ? 'here show' : '' }}
+                            {{ $selected ? 'here show' : '' }}
                             {{ $menu->sub_menus->count() ? 'menu-accordion' : '' }}"
                             data-kt-menu-trigger="{{ $menu->sub_menus->count() ? 'click' : '' }}">
                             <!--begin:Menu link-->
                             @if ($menu->sub_menus->count() == 0)
-                                <a class="menu-link" href="{{ $mm_url }}">
+                                <a class="menu-link" aria-label="{{ $menu->title }}" @if ($selected) aria-current="page" @endif href="{{ $mm_url }}">
                                     <span class="menu-icon">
                                         <i class="ki-outline ki-{{ $menu->menu_icon ?? 'element-11' }} fs-2"></i>
                                     </span>
                                     <span class="menu-title">{{ $menu->title }}</span>
                                 </a>
                             @else
-                                <span class="menu-link">
+                                <button type="button" aria-label="{{ $menu->title }}" aria-expanded="{{ $selected ? 'true' : 'false' }}" aria-controls="nav-children-{{ $menu->id }}" class="menu-link">
                                     <span class="menu-icon">
                                         <i class="ki-outline ki-{{ $menu->menu_icon ?? 'element-11' }} fs-2"></i>
                                     </span>
                                     <span class="menu-title">{{ $menu->title }}</span>
                                     <span class="menu-arrow"></span>
-                                </span>
+                                </button>
 
                                 <!--begin:Menu sub-->
-                                <div class="menu-sub menu-sub-accordion">
+                                <div id="nav-children-{{ $menu->id }}" class="menu-sub menu-sub-accordion">
                                     @foreach ($menu->sub_menus as $child_menu)
                                     @php
-                                        $mm_title_slug = \Str::of($menu->title)->slug('_');
-                                        $sm_title_slug = \Str::of($child_menu->title)->slug('_');
+                                        $sm_title_slug = Str::slug($child_menu->title, '_');
                                         $title_slug = "mm={$mm_title_slug}&sm={$sm_title_slug}";
                                         $sm_url = $child_menu->route_name && Route::has($child_menu->route_name) ? route($child_menu->route_name) : ($child_menu->menu_url ? url($child_menu->menu_url) : '#');
                                         $sm_url .= $sm_url != '#' ? "?{$title_slug}" : '';
@@ -113,8 +89,8 @@
                                     <!--begin:Menu item-->
                                     <div class="menu-item">
                                         <!--begin:Menu link-->
-                                        <a class="menu-link {{ isset($sub_menu) && $sub_menu == $sm_title_slug ? 'active' : '' }}"
-                                            href="{{ $sm_url }}">
+                                        <a class="menu-link {{ $selected && $subSlug === $sm_title_slug ? 'active' : '' }}"
+                                            @if ($selected && $subSlug === $sm_title_slug) aria-current="page" @endif href="{{ $sm_url }}">
                                             <span class="menu-bullet">
                                                 <span class="bullet bullet-dot"></span>
                                             </span>
@@ -132,7 +108,7 @@
                         </div>
                         <!--end:Menu item-->
                     @endforeach
-                </div>
+                </nav>
                 <!--end::Menu-->
             </div>
             <!--end::Scroll wrapper-->
@@ -158,3 +134,16 @@
         <!--end::Footer-->
     @endif
 </div>
+
+@push('scripts')
+<script>
+    // Metronic manages accordion clicks and can close a sibling when a group opens.
+    document.querySelectorAll('#kt_app_sidebar_menu .menu-accordion').forEach((group) => {
+        const trigger = group.querySelector('button[aria-expanded]');
+        if (!trigger) return;
+        new MutationObserver(() => {
+            trigger.setAttribute('aria-expanded', String(group.classList.contains('show')));
+        }).observe(group, {attributes: true, attributeFilter: ['class']});
+    });
+</script>
+@endpush

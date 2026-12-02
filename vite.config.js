@@ -9,6 +9,7 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/css/app.css',
+                'resources/css/access.css',
                 'resources/js/app.js',
                 'resources/css/storefront.css',
                 'resources/css/culture.css',

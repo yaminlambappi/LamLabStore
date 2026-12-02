@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html data-bs-theme="dark" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
@@ -13,9 +13,6 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset("img/favicon.ico") }}" />
-    <!--begin::Fonts(mandatory for all pages)-->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
-    <!--end::Fonts-->
     <!--begin::Vendor Stylesheets(used for this page only)-->
     @stack('vendor_styles')
     @yield('datatable_styles')
@@ -43,28 +40,6 @@
       data-kt-app-sidebar-enabled="true" data-kt-app-sidebar-fixed="true" data-kt-app-sidebar-hoverable="true"
       data-kt-app-sidebar-push-header="true" data-kt-app-sidebar-push-toolbar="true"
       data-kt-app-sidebar-push-footer="true" data-kt-app-toolbar-enabled="true" class="app-default">
-<!--begin::Theme mode setup on page load-->
-<script>
-    var defaultThemeMode = "light";
-    var themeMode;
-    if (document.documentElement) {
-        if (document.documentElement.hasAttribute("data-bs-theme-mode")) {
-            themeMode = document.documentElement.getAttribute("data-bs-theme-mode");
-        } else {
-            if (localStorage.getItem("data-bs-theme") !== null) {
-                themeMode = localStorage.getItem("data-bs-theme");
-            } else {
-                themeMode = defaultThemeMode;
-            }
-        }
-        if (themeMode === "system") {
-            themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }
-        document.documentElement.setAttribute("data-bs-theme", themeMode);
-    }
-</script>
-<!--end::Theme mode setup on page load-->
-
 <div id="loader"></div>
 
 <!--begin::App-->
@@ -92,13 +67,15 @@
                         @php
                             $last_item = end($breadcrumb);
                         @endphp
-                        <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+                        <div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6 {{ request()->routeIs('dashboard') ? 'studio-overview' : '' }}"
+                             @if (request()->routeIs('dashboard')) style="--overview-art: url('{{ asset('img/threads/ruled-ink.svg') }}')" @endif>
                             <!--begin::Toolbar container-->
                             <div id="kt_app_toolbar_container"
                                  class="app-container container-fluid d-flex flex-stack">
                                 <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                                     <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
                                         {{ $last_item['title'] }}</h1>
+                                    @if (count($breadcrumb) > 1)
                                     <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
                                         @foreach ($breadcrumb as $index => $b_item)
                                             <li class="breadcrumb-item">
@@ -113,6 +90,7 @@
                                             @endif
                                         @endforeach
                                     </ul>
+                                    @endif
                                 </div>
 
                                 <div class="">
@@ -149,15 +127,7 @@
 </div>
 <!--end::App-->
 
-@if (App::environment() !== 'production')
-    <div id="testflag"
-         style="position: fixed; top: 0px; right: 0px;
-                        width: 305px; height: 305px;
-                        background: url({{ asset('img/test-mode.png') }}) no-repeat 65% 65%;
-                        z-index: 10000; pointer-events: none;
-                        opacity: 0.3; filter: alpha(opacity=30);">
-    </div>
-@endif
+
 
 <!--begin::Scrolltop-->
 <div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">

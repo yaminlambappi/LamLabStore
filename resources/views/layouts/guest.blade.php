@@ -6,14 +6,19 @@
     <meta name="robots" content="noindex">
     <title>@yield('title') | {{ config('app.name') }}</title>
     <link rel="icon" href="{{ asset('img/logo.svg') }}" type="image/svg+xml">
-    @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/js/storefront.js'])
+    @vite('resources/css/access.css')
 </head>
-<body>
-    <header class="container-page access-header"><a class="wordmark" href="{{ url('/') }}"><img src="{{ asset('img/logo.svg') }}" alt="" width="36" height="36">{{ config('app.name') }}</a><span class="register-scale" aria-hidden="true"></span></header>
-    <main class="container-page access-layout">
-        <x-storefront.line-print mode="routing" :seed="request()->route()->getName()" dark />
+<body class="studio-access">
+    <header class="access-header">
+        <a class="access-brand" href="{{ url('/') }}"><img src="{{ asset('img/logo.svg') }}" alt="" width="36" height="36">{{ config('app.name') }}</a>
+        <a class="access-back" href="{{ url('/') }}">View storefront</a>
+    </header>
+    <main class="access-layout">
+        <div class="access-art" aria-hidden="true">
+            <img src="{{ asset('img/threads/knot-ink.svg') }}" alt="" width="1200" height="1200">
+        </div>
         <div class="access-form">
-            <p class="eyebrow">Studio administration</p>
+            <p class="access-kicker">Studio administration</p>
             @yield('content')
         </div>
     </main>

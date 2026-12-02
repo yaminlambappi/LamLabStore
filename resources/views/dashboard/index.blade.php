@@ -15,10 +15,10 @@
             ['label' => 'New enquiries', 'value' => $stats['new_enquiries'], 'url' => route('enquiries.index', ['status' => 'new'])],
         ] as $card)
             <div class="col-sm-6 col-xl-3">
-                <a href="{{ $card['url'] }}" class="card h-100 text-decoration-none">
+                <a href="{{ $card['url'] }}" class="card studio-metric h-100 text-decoration-none">
                     <div class="card-body py-5">
                         <div class="text-muted fw-semibold fs-7 mb-2">{{ $card['label'] }}</div>
-                        <div class="fs-2 fw-bold text-gray-900">{{ number_format($card['value']) }}</div>
+                        <div class="metric-value">{{ number_format($card['value']) }}</div>
                     </div>
                 </a>
             </div>
@@ -27,7 +27,7 @@
 
     <div class="card">
         <div class="card-header"><h3 class="card-title">Recent project leads</h3></div>
-        <div class="card-body pt-2">
+        <div class="card-body pt-2 table-responsive">
             <table class="table align-middle mb-0">
                 <thead><tr class="text-muted fw-semibold"><th>Name</th><th>Service</th><th>Status</th><th>Received</th></tr></thead>
                 <tbody>
