@@ -21,3 +21,5 @@ yarn-error.log
 /docker/logs
 /docker-mysql
 /docker-redis
+
+/.shared-storage

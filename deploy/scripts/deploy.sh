@@ -19,28 +19,14 @@ echo "→ Cloning $REF into $RELEASE"
 git clone --depth 1 --branch "$REF" "$REPO_URL" "$RELEASE"
 cd "$RELEASE"
 
-echo "→ Linking shared .env and storage"
 ln -s "$APP_ROOT/shared/.env" .env
-rm -rf storage
-ln -s "$APP_ROOT/shared/storage" storage
-
-echo "→ Installing dependencies and building assets"
-composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
-npm ci
-npm run build
-rm -rf node_modules
-
-echo "→ Migrating (forward-only; review migrations before deploying)"
-php artisan migrate --force
-
-echo "→ Caching configuration, routes, views and events"
-php artisan storage:link --force
-php artisan optimize
+bash deploy/scripts/update-release.sh
 
 echo "→ Switching release"
-ln -sfn "$RELEASE" "$APP_ROOT/current"
-sudo systemctl reload php8.3-fpm
-php artisan queue:restart
+ln -s "$RELEASE" "$RELEASE.next"
+mv -Tf "$RELEASE.next" "$APP_ROOT/current"
+sudo systemctl reload "php$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')-fpm"
+sudo -u www-data php artisan queue:restart
 
 echo "→ Keeping the five most recent releases"
 ls -1dt "$APP_ROOT"/releases/* | tail -n +6 | xargs -r rm -rf

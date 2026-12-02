@@ -35,7 +35,8 @@ Browser ──HTTPS──▶ Cloudflare (proxy, DNS) ──HTTPS (Full strict)�
 # Directory layout used by deploy/scripts/deploy.sh
 sudo mkdir -p /var/www/lamlab/{releases,shared}
 sudo mkdir -p /var/www/lamlab/shared/storage/{app/public,app/private/assets,framework/{cache/data,sessions,views},logs}
-sudo chown -R www-data:www-data /var/www/lamlab
+sudo chown -R "$(id -un)":www-data /var/www/lamlab
+sudo chmod -R g+rwX /var/www/lamlab/shared/storage
 cp .env.example /var/www/lamlab/shared/.env   # then edit, see section 4
 
 # First release
@@ -112,6 +113,17 @@ Files already uploaded to local disks are not moved automatically. Upload them a
 - **After every deploy:** `php artisan queue:restart` (the deploy script does this).
 
 ## 7. Deploying updates and rolling back
+
+For routine updates on the VM:
+
+```bash
+cd /var/www/lamlab/current
+git pull
+```
+
+The production checkout uses fast-forward pulls. Its post-merge hook installs locked dependencies, builds assets, runs migrations, refreshes Laravel caches, reloads PHP-FPM and restarts queue workers. Laravel uses the shared storage directory through the release's `.shared-storage` link. Run pulls as the deployment user with sudo access. An already-current pull does not run Git hooks. If the hook reports a failure, retry with `bash deploy/scripts/update-release.sh` in the current release.
+
+In-place pulls update the active release. To retain a pre-update checkout for rollback, deploy into a new release:
 
 ```bash
 REPO_URL=git@github.com:<you>/lamlab.git /var/www/lamlab/current/deploy/scripts/deploy.sh <tag-or-branch>

@@ -40,7 +40,13 @@ class AppServiceProvider extends ServiceProvider
     {
         // One instance per request so shared storefront data is built once for all partials.
         $this->app->scoped(StorefrontComposer::class);
+    }
 
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
         Response::macro('success', function (array|object|null $data = null, string $message = 'Success', int|string $code = 200) {
             if (is_array($data) || is_object($data)) {
                 $data = empty($data) ? null : $data;
@@ -73,13 +79,6 @@ class AppServiceProvider extends ServiceProvider
                 'errors' => $errors,
             ], intval($code));
         });
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
-    public function boot(): void
-    {
         Model::preventLazyLoading(! app()->isProduction());
         Model::preventSilentlyDiscardingAttributes(! app()->isProduction());
         Model::preventAccessingMissingAttributes(! app()->isProduction());
