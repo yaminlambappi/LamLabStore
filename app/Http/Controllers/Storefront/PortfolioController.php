@@ -22,7 +22,7 @@ class PortfolioController extends Controller
         $education = Education::published()->get();
         $projects = PortfolioProject::published()->orderBy('sort_order')->get();
 
-        $seo = Seo::make($profile->seo_title ?: $profile->name, $profile->seo_description ?: $profile->introduction)
+        $seo = Seo::make($profile->seo_title ?: $profile->name, $profile->seo_description ?: $profile->publicIntroduction())
             ->canonical(route('storefront.portfolio'))
             ->image($profile->photoUrl())
             ->type('profile')

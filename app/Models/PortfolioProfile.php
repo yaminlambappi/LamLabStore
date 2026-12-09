@@ -33,11 +33,11 @@ class PortfolioProfile extends Model
     {
         $line = config('storefront_launch.engineer_availability_line');
 
-        return filled($line) ? str_replace(
+        return trim(str_replace(
             'Experience, education, and project details are added here only when they are ready to be published.',
-            $line,
-            $this->introduction,
-        ) : $this->introduction;
+            $line ?? '',
+            $this->introduction ?? '',
+        ));
     }
 
     public function photoUrl(): ?string

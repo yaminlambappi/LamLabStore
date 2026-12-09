@@ -24,7 +24,7 @@
         </section>
     @else
         <div class="container-page journal-room">
-            <x-storefront.empty-state icon="layers" title="Sample videos are coming soon">
+            <x-storefront.empty-state icon="layers" title="Free 10-second sample on request" body="Choose an offer to request a sample for your project.">
                 <a class="text-link" href="{{ route('storefront.offers.index') }}">Browse offers</a>
             </x-storefront.empty-state>
         </div>
