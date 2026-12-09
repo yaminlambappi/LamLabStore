@@ -25,6 +25,7 @@ class MenuSeeder extends Seeder
             'roles' => ['admin'],
             'children' => [
                 'Homepage' => ['route_name' => 'studio-settings.edit', 'menu_order' => 1],
+                'Offers' => ['route_name' => 'offers.index', 'menu_order' => 2],
                 'Services' => ['route_name' => 'services.index', 'menu_order' => 2],
                 'Service categories' => ['route_name' => 'service-categories.index', 'menu_order' => 3],
                 'Project leads' => ['route_name' => 'project-leads.index', 'menu_order' => 4],

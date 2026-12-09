@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             MenuSeeder::class,
             PermissionSeeder::class,
             ContentSeeder::class,
+            StudioOfferSeeder::class,
         ]);
 
         $admin = User::updateOrCreate(['userid' => 'superadmin'], [

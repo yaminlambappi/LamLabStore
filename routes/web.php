@@ -29,6 +29,7 @@ Route::prefix('admin')->middleware(['auth', 'noindex'])->group(function () {
         Route::resource('pages', Content\PageController::class)->except('show');
         Route::get('studio-settings', [Agency\StudioSettingController::class, 'edit'])->name('studio-settings.edit');
         Route::put('studio-settings', [Agency\StudioSettingController::class, 'update'])->name('studio-settings.update');
+        Route::resource('offers', Agency\StudioOfferController::class)->except('show');
         Route::resource('service-categories', Agency\ServiceCategoryController::class)->except('show');
         Route::resource('services', Agency\ServiceController::class)->except('show');
         Route::resource('project-leads', Agency\ProjectLeadController::class)->only(['index', 'show', 'update']);
