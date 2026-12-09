@@ -26,11 +26,21 @@
                     <p>{{ session('status') }}</p>
                 </div>
             @else
-                <form method="POST" action="{{ route('storefront.inquiry.store') }}" class="brief-form transmit-field" data-loading-form>
+                <form method="POST" action="{{ route('storefront.inquiry.store') }}" class="brief-form" data-loading-form>
                     @csrf
                     <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                     <input type="hidden" name="form_token" value="{{ $formToken }}">
                     <div class="brief-grid">
+                        <div>
+                            <label class="eyebrow" for="offer">Offer</label>
+                            <select id="offer" name="offer" @error('offer') aria-invalid="true" aria-describedby="offer-error" @enderror class="input">
+                                <option value="">Not sure yet</option>
+                                @foreach ($packages as $slug => $package)
+                                    <option value="{{ $slug }}" @selected(old('offer', request()->query('offer')) === $slug)>{{ \App\Support\OfferCatalog::name($package) }}</option>
+                                @endforeach
+                            </select>
+                            @error('offer')<p class="field-error" id="offer-error">{{ $message }}</p>@enderror
+                        </div>
                         <div>
                             <label class="eyebrow" for="name">Name <span aria-hidden="true">*</span></label>
                             <input id="name" name="name" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror value="{{ old('name') }}" required class="input" autocomplete="name">
@@ -76,16 +86,6 @@
                                 @endforeach
                             </select>
                             @error('timeline')<p class="field-error" id="timeline-error">{{ $message }}</p>@enderror
-                        </div>
-                        <div>
-                            <label class="eyebrow" for="offer">Offer</label>
-                            <select id="offer" name="offer" @error('offer') aria-invalid="true" aria-describedby="offer-error" @enderror class="input">
-                                <option value="">Not sure yet</option>
-                                @foreach ($packages as $slug => $package)
-                                    <option value="{{ $slug }}" @selected(old('offer', request()->query('offer')) === $slug)>{{ \App\Support\OfferCatalog::name($package) }}</option>
-                                @endforeach
-                            </select>
-                            @error('offer')<p class="field-error" id="offer-error">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label class="eyebrow" for="deadline">Deadline <span class="normal-case tracking-normal">(optional)</span></label>
