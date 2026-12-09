@@ -18,6 +18,10 @@ class ProjectLead extends Model
 
     public const BUDGETS = [
         'under_5k' => 'Under $5,000',
+        'under_250' => 'Under $250',
+        '250_499' => '$250 – $499',
+        '500_1499' => '$500 – $1,499',
+        '1500_4999' => '$1,500 – $4,999',
         '5k_15k' => '$5,000 – $15,000',
         '15k_40k' => '$15,000 – $40,000',
         '40k_plus' => '$40,000 or more',
@@ -33,6 +37,7 @@ class ProjectLead extends Model
 
     protected $fillable = [
         'name', 'email', 'company', 'service_id', 'service_name', 'description', 'budget', 'timeline',
+        'offer_slug', 'offer_name', 'deadline', 'reference_url',
         'status', 'notes', 'ip_address', 'user_agent',
     ];
 

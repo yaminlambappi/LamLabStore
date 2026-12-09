@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Storefront\ProjectInquiryRequest;
+use App\Mail\ProjectLeadAcknowledgementMail;
 use App\Mail\ProjectLeadReceivedMail;
 use App\Models\ProjectLead;
 use App\Models\Service;
-use App\Settings\GeneralSettings;
+use App\Support\OfferCatalog;
 use App\Support\Seo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
@@ -25,11 +26,12 @@ class ProjectInquiryController extends Controller
         return view('storefront.inquiry', [
             'seo' => $seo,
             'services' => Service::published()->orderBy('sort_order')->get(),
+            'packages' => config('offers.packages'),
             'formToken' => encrypt((string) time()),
         ]);
     }
 
-    public function store(ProjectInquiryRequest $request, GeneralSettings $settings): RedirectResponse
+    public function store(ProjectInquiryRequest $request): RedirectResponse
     {
         $success = redirect()->route('storefront.inquiry')->with('status', 'Thank you. Your inquiry has been received, and you will get a reply by email.');
 
@@ -38,6 +40,8 @@ class ProjectInquiryController extends Controller
         }
 
         $service = Service::published()->find($request->input('service_id'));
+        $offerSlug = $request->validated('offer');
+        $package = config('offers.packages')[$offerSlug] ?? null;
         $spam = $request->looksLikeSpam();
 
         $lead = ProjectLead::create([
@@ -49,6 +53,10 @@ class ProjectInquiryController extends Controller
             'description' => $request->input('description'),
             'budget' => $request->input('budget'),
             'timeline' => $request->input('timeline'),
+            'offer_slug' => $offerSlug,
+            'offer_name' => $package ? OfferCatalog::name($package) : null,
+            'deadline' => $request->validated('deadline'),
+            'reference_url' => $request->validated('reference_url'),
             'status' => $spam ? 'spam' : 'new',
             'ip_address' => $request->ip(),
             'user_agent' => Str::limit((string) $request->userAgent(), 490, ''),
@@ -58,12 +66,21 @@ class ProjectInquiryController extends Controller
             return $success;
         }
 
-        try {
-            if ($to = $settings->notificationAddress()) {
-                Mail::to($to)->queue(new ProjectLeadReceivedMail($lead));
+        $messages = [
+            [config('storefront_launch.project_inquiries_to'), new ProjectLeadReceivedMail($lead)],
+            [$lead->email, new ProjectLeadAcknowledgementMail],
+        ];
+
+        foreach ($messages as [$recipient, $message]) {
+            try {
+                Mail::to($recipient)->queue($message);
+            } catch (\Throwable $e) {
+                Log::error('Project inquiry email could not be queued', [
+                    'lead' => $lead->id,
+                    'mailable' => $message::class,
+                    'error' => $e->getMessage(),
+                ]);
             }
-        } catch (\Throwable $e) {
-            Log::error('Project lead notification failed', ['lead' => $lead->id, 'error' => $e->getMessage()]);
         }
 
         return $success;

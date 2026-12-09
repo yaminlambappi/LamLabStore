@@ -57,10 +57,11 @@
                             @error('service_id')<p class="field-error" id="service_id-error">{{ $message }}</p>@enderror
                         </div>
                         <div>
-                            <label class="eyebrow" for="budget">Budget <span class="normal-case tracking-normal">(optional)</span></label>
+                            <label class="eyebrow" for="budget">Budget range <span class="normal-case tracking-normal">(optional)</span></label>
                             <select id="budget" name="budget" @error('budget') aria-invalid="true" aria-describedby="budget-error" @enderror class="input">
                                 <option value="">Prefer not to say</option>
                                 @foreach (\App\Models\ProjectLead::BUDGETS as $value => $label)
+                                    @continue($value === 'under_5k' && old('budget') !== $value)
                                     <option value="{{ $value }}" @selected(old('budget') === $value)>{{ $label }}</option>
                                 @endforeach
                             </select>
@@ -75,6 +76,26 @@
                                 @endforeach
                             </select>
                             @error('timeline')<p class="field-error" id="timeline-error">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="eyebrow" for="offer">Offer</label>
+                            <select id="offer" name="offer" @error('offer') aria-invalid="true" aria-describedby="offer-error" @enderror class="input">
+                                <option value="">Not sure yet</option>
+                                @foreach ($packages as $slug => $package)
+                                    <option value="{{ $slug }}" @selected(old('offer', request()->query('offer')) === $slug)>{{ \App\Support\OfferCatalog::name($package) }}</option>
+                                @endforeach
+                            </select>
+                            @error('offer')<p class="field-error" id="offer-error">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="eyebrow" for="deadline">Deadline <span class="normal-case tracking-normal">(optional)</span></label>
+                            <input id="deadline" name="deadline" type="date" @error('deadline') aria-invalid="true" aria-describedby="deadline-error" @enderror value="{{ old('deadline') }}" min="{{ now()->toDateString() }}" class="input">
+                            @error('deadline')<p class="field-error" id="deadline-error">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="eyebrow" for="reference_url">Reference link <span class="normal-case tracking-normal">(optional)</span></label>
+                            <input id="reference_url" name="reference_url" type="url" @error('reference_url') aria-invalid="true" aria-describedby="reference_url-error" @enderror value="{{ old('reference_url') }}" maxlength="2048" class="input">
+                            @error('reference_url')<p class="field-error" id="reference_url-error">{{ $message }}</p>@enderror
                         </div>
                     </div>
                     <div class="brief-block">

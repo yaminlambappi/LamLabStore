@@ -7,11 +7,20 @@
 @if ($lead->service_name)
 Service: {{ $lead->service_name }}
 @endif
+@if ($lead->offer_name)
+Offer: {{ $lead->offer_name }}
+@endif
 @if ($lead->budget)
 Budget: {{ \App\Models\ProjectLead::BUDGETS[$lead->budget] ?? $lead->budget }}
 @endif
 @if ($lead->timeline)
 Timeline: {{ \App\Models\ProjectLead::TIMELINES[$lead->timeline] ?? $lead->timeline }}
+@endif
+@if ($lead->deadline)
+Deadline: {{ $lead->deadline }}
+@endif
+@if ($lead->reference_url)
+Reference: {{ $lead->reference_url }}
 @endif
 
 {{ $lead->description }}

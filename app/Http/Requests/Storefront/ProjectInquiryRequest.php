@@ -23,6 +23,9 @@ class ProjectInquiryRequest extends FormRequest
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'budget' => ['nullable', Rule::in(array_keys(ProjectLead::BUDGETS))],
             'timeline' => ['nullable', Rule::in(array_keys(ProjectLead::TIMELINES))],
+            'offer' => ['nullable', 'string', Rule::in(array_keys(config('offers.packages')))],
+            'deadline' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'reference_url' => ['nullable', 'string', 'url:http,https', 'max:2048'],
             'website' => ['nullable', 'string', 'max:0'],
             'form_token' => ['required', 'string'],
         ];
