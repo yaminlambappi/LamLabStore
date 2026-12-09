@@ -1,18 +1,21 @@
 # Sample work
 
-Add clips here as lowercase, hyphenated pairs such as `sci-fi-teaser.mp4` and `sci-fi-teaser.webp`. Export MP4 with H.264 video at a maximum resolution of 1280×720 and keep each file under 15 MB. Use a matching 16:9 poster, preferably WebP, sized for the clip. Supply English WebVTT captions when speech or sound conveys information.
+Put approved clips and matching JPG posters in this directory. Encode MP4 with H.264, under 15 MB per clip. Use up to 1280 × 720 for landscape or 720 × 1280 for portrait. Match the poster to the video aspect ratio. Include WebVTT captions when the audio conveys information.
 
-Add an entry to [config/demos.php](../../config/demos.php) for each clip.
+Add a record to [the gallery config](../../config/demos.php) using filenames relative to this directory. The following entry illustrates the format.
 
 ```php
 [
-    'title' => 'Sci-fi teaser',
-    'description' => 'A short visual concept set on a research station.',
+    'title' => 'Launch preview',
+    'description' => 'A product introduction in three shots.',
     'duration' => '15s',
-    'video' => 'sci-fi-teaser.mp4',
-    'poster' => 'sci-fi-teaser.webp',
-    'captions' => 'sci-fi-teaser.en.vtt', // Optional for clips with no meaningful audio.
+    'category' => 'Promo video',
+    'orientation' => 'landscape',
+    'offer' => 'ai-video-trailers',
+    'video' => 'launch-preview.mp4',
+    'poster' => 'launch-preview.jpg',
+    'captions' => 'launch-preview.en.vtt',
 ],
 ```
 
-The site lists a clip once its video and poster are both present. The homepage link and sitemap entry appear when the gallery contains a clip. Refresh config with `php artisan config:cache` in production after editing the list.
+Choose Promo video, Chatbot or Web. Set orientation to landscape or portrait. Set the optional offer slug to restrict the preview to one offer page. Omit captions for a silent clip. A record appears only when its media files exist. An empty catalogue hides the navigation item and homepage gallery.

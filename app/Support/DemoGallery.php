@@ -4,6 +4,8 @@ namespace App\Support;
 
 class DemoGallery
 {
+    public const CATEGORIES = ['Promo video', 'Chatbot', 'Web'];
+
     public static function clips(): array
     {
         return array_values(array_filter(config('demos', []), fn (array $clip) => self::exists($clip['video'])
