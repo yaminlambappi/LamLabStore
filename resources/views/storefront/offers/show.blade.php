@@ -4,49 +4,42 @@
 @section('room', 'service')
 
 @section('content')
-    <article>
+    @php
+        $firstKey = array_key_first($packages);
+        $first = $packages[$firstKey];
+        $booking = route('storefront.inquiry', ['offer' => $firstKey]);
+    @endphp
+    <article class="offer-detail">
         <x-storefront.page-header :title="$offer['title']" eyebrow="Offers" narrow :seo="$seo">
             <p>{{ $offer['summary'] }}</p>
+            <p class="service-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}
+                @if (count($packages) > 1) · {{ $first['format'] }} <a class="text-link" href="#pricing">Compare tiers</a>@endif
+            </p>
+            <x-slot:actions><a href="{{ $booking }}" class="transmit"><span>Book this</span><i aria-hidden="true"></i></a></x-slot:actions>
         </x-storefront.page-header>
 
-        <section class="scene service-body" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 16 3 0" data-scene-tone="0.32 0" aria-labelledby="offer-brief">
+        <section class="scene service-body" aria-labelledby="deliverables">
             <div class="container-page service-anatomy">
-                <div class="service-copy">
-                    <div class="case-prose">
-                        <p>{{ $offer['problem'] }}</p>
-                        <h2 id="offer-brief">What you get</h2>
-                    </div>
+                <div>
+                    <h2 id="deliverables" class="chapter-title">What you get</h2>
                     <ul class="cut-list">
-                        @foreach ($offer['features'] as $feature)
-                            <li data-anchor>{{ $feature }}</li>
-                        @endforeach
+                        @foreach ($offer['features'] as $feature)<li>{{ $feature }}</li>@endforeach
                     </ul>
                 </div>
-                <aside class="service-side" data-anchor aria-labelledby="offer-pricing">
-                    <h2 class="eyebrow" id="offer-pricing">Pricing in USD</h2>
-                    @foreach ($packages as $key => $package)
-                        <div class="service-price">
-                            <h3>{{ \App\Support\OfferCatalog::name($package) }}</h3>
-                            <p>{{ \App\Support\OfferCatalog::price($package) }} · {{ $package['delivery'] }}</p>
-                            <a href="{{ route('storefront.inquiry', ['offer' => $key]) }}" class="transmit" aria-label="Book this offer for {{ \App\Support\OfferCatalog::name($package) }}"><span>Book this</span><i aria-hidden="true"></i></a>
-                        </div>
-                    @endforeach
-                    <p class="service-price">Delivery starts once the scope, deposit, and required materials are ready.</p>
-                    <p>{{ config('offers.revision_policy') }}</p>
+                <aside class="service-side">
+                    <h2 class="eyebrow">Who it’s for</h2>
+                    <p>{{ $offer['audience'] }}</p>
                 </aside>
             </div>
         </section>
 
-        <section class="scene method" data-palette="ink" data-scene="pinch" data-scene-shape="0 120 0 0" data-scene-shape-sm="1 56 0 0" data-scene-tone="1 0.8" aria-labelledby="offer-process">
+        <section class="scene method" data-palette="ink" data-scene="pinch" aria-labelledby="offer-process">
             <div class="container-page">
-                <header class="method-head">
-                    <p class="eyebrow">Method</p>
-                    <h2 class="chapter-title" id="offer-process">How it works</h2>
-                </header>
+                <h2 class="chapter-title" id="offer-process">How it works</h2>
                 <ol class="method-track">
                     @foreach ($offer['steps'] as $step)
                         <li>
-                            <span class="method-node" data-anchor aria-hidden="true"></span>
+                            <span class="lane-symbol"><x-storefront.service-symbol :category="['custom-software', 'backend-apis', 'full-stack-web', 'product-engineering'][$loop->index]" /></span>
                             <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
                             <h3>{{ $step['title'] }}</h3>
                             <p>{{ $step['body'] }}</p>
@@ -56,30 +49,66 @@
             </div>
         </section>
 
+        <section class="scene service-body" aria-labelledby="offer-preview">
+            <div class="container-page">
+                <h2 class="chapter-title" id="offer-preview">Sample work</h2>
+                @if ($clips)
+                    @include('storefront.demos.tiles')
+                @else
+                    <div class="desk-plate">
+                        <h3>Free 10-second sample on request</h3>
+                        <p>{{ $offer['demo_category'] === 'Promo video' ? 'Send your concept and references for a short preview.' : 'Request a short walkthrough of your proposed workflow.' }}</p>
+                        <a class="text-link" href="{{ route('storefront.inquiry', ['offer' => $firstKey, 'sample' => 1]) }}">Request a sample</a>
+                    </div>
+                @endif
+            </div>
+        </section>
         @if ($slug === 'website-chatbots')
             @include('storefront.offers.chatbot')
         @endif
 
-        <section class="scene service-faq" data-palette="paper" data-scene="pinch" data-scene-shape="1 72 0 0" data-scene-tone="1 0.4" aria-labelledby="faq-heading">
+        <section class="scene service-body" id="pricing" aria-labelledby="pricing-title">
             <div class="container-page">
-                <h2 id="faq-heading" class="eyebrow">Questions</h2>
-                <div class="disclosure-set service-questions">
-                    @foreach ($offer['faqs'] as $faq)
-                        <x-storefront.disclosure :question="$faq['q']">
-                            <p>{{ $faq['a'] }}</p>
-                        </x-storefront.disclosure>
-                    @endforeach
-                </div>
-                <div class="case-prose mt-6">
-                    <h2>How payment works</h2>
-                    <p>{{ config('offers.payment_terms') }}</p>
+                <h2 class="chapter-title" id="pricing-title">Pricing in USD</h2>
+                <table class="offer-prices">
+                    <thead><tr><th scope="col">Package</th><th scope="col">Price</th><th scope="col">Delivery</th></tr></thead>
+                    <tbody>
+                        @foreach ($packages as $key => $package)
+                            <tr>
+                                <th scope="row">{{ \App\Support\OfferCatalog::name($package) }}<br><a href="{{ route('storefront.inquiry', ['offer' => $key]) }}" class="text-link">Book this</a></th>
+                                <td>{{ \App\Support\OfferCatalog::price($package) }}</td>
+                                <td>{{ $package['delivery'] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+                <div class="case-prose">
+                    <h3>What’s included</h3><p>The deliverables listed above, review and handoff within the agreed scope.</p>
+                    <h3>Outside this offer</h3><p>{{ $offer['exclusions'] }}</p>
+                    <h3>Revisions, payment and delivery</h3>
+                    <p>{{ config('offers.revision_policy') }} {{ config('offers.payment_terms') }}</p>
+                    <p>Delivery starts once scope, deposit and required materials are ready.</p>
                     @if ($paymentUrl)
-                        <p><a class="text-link" href="{{ $paymentUrl }}">View payment instructions</a></p>
+                        <a class="text-link" href="{{ $paymentUrl }}">View payment instructions</a>
                     @else
                         <p>Payment details are sent with your written scope.</p>
                     @endif
                 </div>
             </div>
         </section>
+        <section class="scene service-faq" aria-labelledby="faq-heading">
+            <div class="container-page">
+                <h2 id="faq-heading" class="chapter-title">Questions</h2>
+                <div class="disclosure-set service-questions">
+                    @foreach ($offer['faqs'] as $faq)
+                        <x-storefront.disclosure :question="$faq['q']"><p>{{ $faq['a'] }}</p></x-storefront.disclosure>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+        <div class="offer-booking">
+            <span>{{ \App\Support\OfferCatalog::price($first) }}</span>
+            <a href="{{ $booking }}" class="transmit"><span>Book this</span><i aria-hidden="true"></i></a>
+        </div>
     </article>
 @endsection

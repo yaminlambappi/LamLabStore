@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/js/app.js',
                 'resources/css/storefront.css',
                 'resources/css/culture.css',
+                'resources/css/layout-fixes.css',
                 'resources/js/storefront.js',
             ],
             refresh: true,

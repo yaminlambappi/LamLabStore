@@ -20,6 +20,7 @@
 
     <section class="scene faq-room" data-palette="paper" data-scene="pinch" data-scene-shape="1 96 0 0" data-scene-tone="1 0.35" aria-label="FAQ">
         <div class="container-page faq-desk">
+            @include('storefront.partials.buyer-faq')
             @if ($groups->count() > 1)
                 <nav class="topic-index" aria-label="FAQ topics">
                     @foreach ($groups as $key => $group)
@@ -28,7 +29,7 @@
                 </nav>
             @endif
 
-            @forelse ($groups as $key => $group)
+            @foreach ($groups as $key => $group)
                 <section id="faq-group-{{ $key }}" class="disclosure-set {{ $loop->first ? '' : 'disclosure-set-next' }}">
                     <h2 class="eyebrow">{{ $group['label'] }}</h2>
                     @foreach ($group['items'] as $faq)
@@ -37,19 +38,13 @@
                         </x-storefront.disclosure>
                     @endforeach
                 </section>
-            @empty
-                <x-storefront.empty-state icon="chat" title="No questions published yet" body="Ask us directly and we'll help.">
-                    <a href="{{ route('storefront.contact') }}" class="transmit"><span>Contact us</span><i aria-hidden="true"></i></a>
-                </x-storefront.empty-state>
-            @endforelse
+            @endforeach
 
-            @if ($groups->isNotEmpty())
-                <aside class="desk-plate faq-followup" data-anchor>
-                    <h2>Still have a question?</h2>
-                    <p>Send a note and a person will reply. Include a reference if you have already written to the studio.</p>
-                    <a href="{{ route('storefront.contact') }}" class="transmit"><span>Contact us</span><i aria-hidden="true"></i></a>
-                </aside>
-            @endif
+            <aside class="desk-plate faq-followup" data-anchor>
+                <h2>Still have a question?</h2>
+                <p>Send a note and a person will reply. Include a reference if you have already written to the studio.</p>
+                <a href="{{ route('storefront.contact') }}" class="transmit"><span>Contact us</span><i aria-hidden="true"></i></a>
+            </aside>
         </div>
     </section>
 @endsection

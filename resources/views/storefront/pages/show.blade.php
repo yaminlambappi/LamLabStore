@@ -52,6 +52,47 @@
     </section>
 
     @if ($isAbout)
+        @if (($studio->show_skills ?? true) && $skills->isNotEmpty())
+            {{-- A register of the tools in active use, typeset like a specimen sheet. --}}
+            <section class="scene register" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 18 3 0" data-scene-shape-sm="-0.92 10 2 0" data-scene-tone="0.34 0" aria-labelledby="stack-heading">
+                <span class="index-numeral" aria-hidden="true">02</span>
+                <div class="container-page">
+                    <header class="register-head">
+                        <p class="eyebrow">Technology</p>
+                        <h2 id="stack-heading" class="chapter-title">Expertise in active use</h2>
+                    </header>
+                    <div class="register-body">
+                    <dl class="register-list">
+                        @foreach ($skills as $category => $items)
+                            <div>
+                                <dt><span class="mono">{{ sprintf('%02d', $loop->iteration) }}</span>{{ $category }}</dt>
+                                <dd>
+                                    @foreach ($items as $skill)
+                                        <span>{{ $skill->name }}</span>
+                                    @endforeach
+                                </dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        @if ($studio?->intro)
+            {{-- The threads stand up as a ruled tower behind the studio statement. --}}
+            <section class="scene statement" data-palette="ink" data-scene="ruled" data-scene-place="0 0 0.62 0" data-scene-place-sm="0 0 0.44 0"
+                data-scene-turn="0.25 0.2 0.05 0.06" data-scene-shape="3 1.9 0.42 1.42" aria-labelledby="statement-heading">
+                <i class="stage-anchor statement-anchor" data-anchor aria-hidden="true"></i>
+                <img class="stage-poster statement-poster" src="{{ asset('img/threads/ruled-ink.svg') }}" alt="" width="900" height="1200" loading="lazy" decoding="async">
+                <div class="container-page statement-grid">
+                    <h2 id="statement-heading" class="eyebrow">The studio</h2>
+                    <p class="statement-text">{{ $studio->intro }}</p>
+                    <x-storefront.plate number="02" title="Ruled tower" :lines="['Three hyperboloid sections', 'Two families of straight generators']" class="statement-plate" />
+                </div>
+            </section>
+        @endif
+
         <section class="scene close" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="11 0.08 1.4 0.86" data-scene-tone="1 0.5" aria-labelledby="about-close">
             <div class="container-page close-grid">
                 <p class="eyebrow">Invitation</p>

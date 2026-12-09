@@ -3,6 +3,7 @@
     $columns = [
         'Company' => array_merge(
             [
+                ['title' => 'Offers', 'url' => route('storefront.offers.index')],
                 ['title' => 'Services', 'url' => route('storefront.services.index')],
                 ['title' => 'Portfolio', 'url' => route('storefront.portfolio')],
                 ['title' => 'Start a project', 'url' => route('storefront.inquiry')],

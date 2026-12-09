@@ -5,9 +5,23 @@ return [
     'payment_terms' => 'A 50% deposit starts the work. The balance is due on delivery.',
     'revision_policy' => 'Two revision rounds are included within the written scope. New requests are scoped separately.',
 
+    'process' => [
+        ['title' => 'Brief', 'body' => 'Tell us what you need and share any references.'],
+        ['title' => 'Scope', 'body' => 'Agree on the deliverables, timing and price in writing.'],
+        ['title' => 'Build', 'body' => 'Review the working draft and send grouped feedback.'],
+        ['title' => 'Deliver', 'body' => 'Receive the agreed files and handoff notes.'],
+    ],
+    'buyer_faqs' => [
+        'What will I receive?' => 'Each offer lists its deliverables. We confirm the final scope in writing before work begins.',
+        'When does work start?' => 'Once the scope, deposit and required materials are ready.',
+        'Can I request changes?' => 'Two revision rounds are included within the written scope.',
+        'How do payments work?' => 'Pay a 50% deposit to start and the balance on delivery.',
+        'How is the work delivered?' => 'We send the agreed files, links and handoff notes directly to you.',
+    ],
+
     'packages' => [
         'sci-fi-teaser' => [
-            'name' => 'AI sci-fi teaser',
+            'name' => 'AI promo video',
             'format' => '15s',
             'summary' => 'A short cinematic reveal for a concept or launch.',
             'price' => 149,
@@ -15,7 +29,7 @@ return [
             'category' => 'applied-ai',
         ],
         'sci-fi-trailer' => [
-            'name' => 'AI sci-fi trailer',
+            'name' => 'AI promo video',
             'format' => '30s',
             'summary' => 'A cinematic trailer with a clear beginning, build, and reveal.',
             'price' => 249,
@@ -49,13 +63,16 @@ return [
 
     'pages' => [
         'ai-video-trailers' => [
-            'title' => 'AI sci-fi teasers and trailers',
+            'title' => 'AI promo video for your launch',
             'summary' => 'Show the world of your story or product in 15 or 30 seconds, with cinematic AI-generated visuals and a finished edit.',
-            'problem' => 'A pitch or product concept can be hard to picture in a short description. A focused trailer gives people a glimpse of the world, its mood, and the moment you want them to remember.',
+            'demo_category' => 'Promo video',
+            'audience' => 'For founders and creators introducing a product, story or campaign.',
+            'exclusions' => 'Additional aspect ratios, longer cuts and live-action filming require a separate scope.',
             'features' => [
                 'A visual direction and short shot list based on your brief.',
-                'AI-generated sci-fi shots assembled into a finished cut with titles and sound.',
+                'AI-generated shots assembled into a finished cut with titles and sound.',
                 'One 16:9 MP4 export at the duration you book.',
+                'Concept brief and two rounds of grouped feedback.',
             ],
             'steps' => [
                 ['title' => 'Brief', 'body' => 'Share the premise, references, and the feeling the clip should leave.'],
@@ -72,13 +89,16 @@ return [
             ],
         ],
         'website-chatbots' => [
-            'title' => 'Website AI chatbots',
+            'title' => 'Answer questions with a website AI chatbot',
             'summary' => 'Give site visitors a way to ask about your services and find the right next step, using answers based on your approved material.',
-            'problem' => 'When common questions go unanswered, visitors have to look for a contact form or wait for a reply. A focused chatbot can answer those questions and send visitors to the right page or inquiry form.',
+            'demo_category' => 'Chatbot',
+            'audience' => 'For teams answering recurring questions about a website, product or service.',
+            'exclusions' => 'Custom integrations and additional knowledge sources require a separate scope.',
             'features' => [
                 'One website widget using an agreed set of pages or FAQ material.',
                 'An inquiry link for questions that need a human reply.',
                 'Setup, testing against agreed questions, and written installation instructions.',
+                'A handoff covering content updates and the inquiry fallback.',
             ],
             'steps' => [
                 ['title' => 'Collect answers', 'body' => 'Share the source material and the questions the bot should handle.'],
@@ -95,13 +115,16 @@ return [
             ],
         ],
         'landing-pages' => [
-            'title' => 'Landing pages',
+            'title' => 'Launch a landing page in 5 days',
             'summary' => 'Launch one responsive page with a clear offer and a single action for your visitors.',
-            'problem' => 'A new product or campaign needs a clear place to send people. A focused page explains the offer, answers the essentials, and makes the next step easy to find.',
+            'demo_category' => 'Web',
+            'audience' => 'For teams sending a launch or campaign audience to one focused page.',
+            'exclusions' => 'Copywriting, extra pages and ongoing hosting require a separate scope.',
             'features' => [
                 'One responsive page built around your offer and supplied content.',
                 'One main action, such as an inquiry form or a booking link.',
                 'Page title, meta description, and a handoff for your hosting setup.',
+                'A working preview and two rounds of feedback.',
             ],
             'steps' => [
                 ['title' => 'Agree on the brief', 'body' => 'Send your copy, assets, and the action you want visitors to take.'],
@@ -115,6 +138,33 @@ return [
                 ['q' => 'Can the page include a form?', 'a' => 'Yes. A simple inquiry form can be the primary action. Tell us where submissions need to go.'],
                 ['q' => 'Can I use my own domain?', 'a' => 'Yes. Share your hosting and domain setup when requesting the written scope.'],
                 ['q' => 'Can you add more pages?', 'a' => 'The package covers one page. Describe any additional pages in the inquiry so they can be priced in writing.'],
+            ],
+        ],
+        'custom-systems' => [
+            'title' => 'Build a system for your workflow',
+            'summary' => 'A custom web app, API or applied AI system with a written scope and handoff.',
+            'demo_category' => 'Web',
+            'audience' => 'For teams with a workflow that needs its own software or integrations.',
+            'features' => [
+                'A written scope covering the workflow and deliverables.',
+                'An agreed implementation and review plan.',
+                'A working build for review against the scope.',
+                'Source code and handoff notes for the agreed system.',
+            ],
+            'exclusions' => 'Additional workflows, hosting fees and ongoing maintenance are scoped separately.',
+            'steps' => [
+                ['title' => 'Brief', 'body' => 'Describe the workflow, its users and any existing systems.'],
+                ['title' => 'Scope', 'body' => 'Agree on deliverables, price and milestones in writing.'],
+                ['title' => 'Build', 'body' => 'Review the working system and send grouped feedback.'],
+                ['title' => 'Deliver', 'body' => 'Receive the agreed build, source and handoff notes.'],
+            ],
+            'packages' => ['custom-system'],
+            'faqs' => [
+                ['q' => 'How is the final price set?', 'a' => 'We quote the agreed workflow and integrations in writing before development.'],
+                ['q' => 'Can you connect an existing API?', 'a' => 'Share its documentation so we can confirm feasibility and scope.'],
+                ['q' => 'When will I receive the build?', 'a' => 'We agree milestones and delivery dates in the written scope.'],
+                ['q' => 'Can I review progress?', 'a' => 'Yes. Review points are agreed before work starts.'],
+                ['q' => 'What happens after delivery?', 'a' => 'You receive the agreed handoff. Additional work can be quoted separately.'],
             ],
         ],
     ],

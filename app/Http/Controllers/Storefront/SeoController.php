@@ -17,6 +17,7 @@ class SeoController extends Controller
     {
         $urls = Cache::remember('storefront:sitemap-pages', now()->addHour(), function () {
             $urls = collect([
+                ['loc' => route('storefront.offers.index'), 'priority' => '0.9'],
                 ['loc' => route('storefront.home'), 'priority' => '1.0'],
                 ['loc' => route('storefront.faq'), 'priority' => '0.5'],
                 ['loc' => route('storefront.contact'), 'priority' => '0.4'],

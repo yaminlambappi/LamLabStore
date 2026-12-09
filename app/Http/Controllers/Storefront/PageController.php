@@ -20,6 +20,11 @@ class PageController extends Controller
             ->noindex($preview)
             ->breadcrumbs([['Home', route('storefront.home')], [$page->title, $page->url()]]);
 
-        return view('storefront.pages.show', compact('page', 'seo', 'preview'));
+        $studio = $slug === 'about' ? \App\Models\StudioSetting::query()->first() : null;
+        $skills = $slug === 'about' && ($studio->show_skills ?? true)
+            ? \App\Models\PortfolioSkill::visible()->get()->groupBy('category')
+            : collect();
+
+        return view('storefront.pages.show', compact('page', 'seo', 'preview', 'studio', 'skills'));
     }
 }

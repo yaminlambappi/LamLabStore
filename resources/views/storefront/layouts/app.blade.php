@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#24281c">
     @include('storefront.partials.seo', ['seo' => $seo ?? \App\Support\Seo::make()])
     <link rel="icon" href="{{ asset('img/logo.svg') }}" type="image/svg+xml">
-    @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/js/storefront.js'])
+    @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/css/layout-fixes.css', 'resources/js/storefront.js'])
     @unless ($private ?? false)
         @include('storefront.partials.analytics')
     @endunless

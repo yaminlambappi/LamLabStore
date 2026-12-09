@@ -1,10 +1,11 @@
 @php
     $links = array_values(array_filter([
-        ['label' => 'Studio', 'url' => route('storefront.home'), 'active' => request()->routeIs('storefront.home')],
+        ['label' => 'Offers', 'url' => route('storefront.offers.index'), 'active' => request()->routeIs('storefront.offers.*')],
+        $navHasDemos ? ['label' => 'Demos', 'url' => route('storefront.demos'), 'active' => request()->routeIs('storefront.demos')] : null,
         ['label' => 'Services', 'url' => route('storefront.services.index'), 'active' => request()->routeIs('storefront.services.*')],
         ['label' => 'Portfolio', 'url' => route('storefront.portfolio'), 'active' => request()->routeIs('storefront.portfolio*')],
         in_array('about', $publishedPages, true) ? ['label' => 'About', 'url' => url('/about'), 'active' => request()->is('about', 'pages/about')] : null,
-        $navHasPosts && config('storefront_launch.insights_enabled') ? ['label' => 'Insights', 'url' => route('storefront.blog.index'), 'active' => request()->routeIs('storefront.blog.*')] : null,
+        ['label' => 'Contact', 'url' => route('storefront.contact'), 'active' => request()->routeIs('storefront.contact')],
     ]));
 @endphp
 <header @class(['studio-header', 'header-ink' => ($tone ?? 'paper') === 'ink'])>
@@ -35,7 +36,6 @@
             @foreach ($links as $link)
                 <li><a href="{{ $link['url'] }}" @if ($link['active']) aria-current="page" @endif><span class="nav-index" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>{{ $link['label'] }}</a></li>
             @endforeach
-            <li><a href="{{ route('storefront.contact') }}"><span class="nav-index" aria-hidden="true">{{ sprintf('%02d', count($links) + 1) }}</span>Contact</a></li>
         </ol>
         <div class="mobile-index-foot">
             <a class="transmit" href="{{ route('storefront.inquiry') }}"><span>Start a project</span><i aria-hidden="true"></i></a>

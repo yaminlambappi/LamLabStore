@@ -2,16 +2,15 @@
 
 use App\Mail\ProjectLeadAcknowledgementMail;
 use App\Mail\ProjectLeadReceivedMail;
-use App\Models\PortfolioProfile;
 use App\Models\Post;
 use App\Models\ProjectLead;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
-it('lists offers after services with booking and detail links', function () {
+it('lists offers immediately after the hero with booking and detail links', function () {
     $this->get('/')->assertOk()
-        ->assertSeeInOrder(['id="services-heading"', 'id="offers-heading"', 'AI sci-fi teaser, 15s', '$149', '$249', '$450 setup + $49/month', '$400', 'from $1,500'], false)
+        ->assertSeeInOrder(['id="studio-title"', 'id="offers-heading"', 'AI promo video, 15s', '$149', '$249', '$450 setup + $49/month', '$400', 'from $1,500'], false)
         ->assertSee(route('storefront.inquiry', ['offer' => 'sci-fi-teaser']), false)
         ->assertSee(route('storefront.inquiry', ['offer' => 'custom-system']), false)
         ->assertSee(route('storefront.offers.show', 'ai-video-trailers'), false);
@@ -31,9 +30,10 @@ it('publishes each offer detail with metadata, five FAQs, payment terms and book
     expect(substr_count($response->getContent(), '<details'))->toBe(5);
     $this->get('/sitemap.xml')->assertSee(route('storefront.offers.show', $slug), false);
 })->with([
-    ['ai-video-trailers', 'AI sci-fi teasers and trailers', 'sci-fi-teaser'],
-    ['website-chatbots', 'Website AI chatbots', 'website-chatbot'],
-    ['landing-pages', 'Landing pages', 'landing-page'],
+    ['ai-video-trailers', 'AI promo video for your launch', 'sci-fi-teaser'],
+    ['website-chatbots', 'Answer questions with a website AI chatbot', 'website-chatbot'],
+    ['landing-pages', 'Launch a landing page in 5 days', 'landing-page'],
+    ['custom-systems', 'Build a system for your workflow', 'custom-system'],
 ]);
 
 it('links to configured payment instructions and rejects unknown offer pages', function () {
@@ -52,6 +52,8 @@ it('keeps the video gallery hidden until the video and poster are present', func
         'title' => 'Fixture clip',
         'description' => 'A short video used in the gallery test.',
         'duration' => '15s',
+        'category' => 'Promo video',
+        'orientation' => 'portrait',
         'video' => $video,
         'poster' => $poster,
     ]]]);
@@ -70,40 +72,45 @@ it('keeps the video gallery hidden until the video and poster are present', func
             ->assertSee('Fixture clip')
             ->assertSee('loading="lazy" preload="none" playsinline', false)
             ->assertSee('poster="' . asset('demos/' . $poster) . '"', false);
-        $this->get('/')->assertSee(route('storefront.demos'));
+        $this->get('/demos?category=Chatbot')->assertDontSee('Fixture clip');
+        $this->get('/demos?category=Promo%20video')->assertSee('width="720" height="1280"', false);
+        $this->get('/offers/ai-video-trailers')->assertSee('Fixture clip')->assertDontSee('Free 10-second sample');
+        $this->get('/offers/website-chatbots')->assertDontSee('Fixture clip');
+        $this->get('/')->assertSee(route('storefront.demos'))->assertSee('Fixture clip');
         $this->get('/sitemap.xml')->assertSee(route('storefront.demos'));
     } finally {
         File::delete(public_path('demos/' . $video), public_path('demos/' . $poster));
     }
 });
 
-it('gates the main Insights link and homepage writing on the flag and published posts', function () {
-    $navLink = '/<nav class="studio-nav"[^>]*>(?:(?!<\/nav>).)*>Insights<\/a>/s';
-    config(['storefront_launch.insights_enabled' => true]);
-    $empty = $this->get('/')->assertDontSee('Latest writing');
-    expect($empty->getContent())->not->toMatch($navLink);
-
+it('applies the Insights flag to links, the index, articles and the sitemap', function () {
     $post = Post::factory()->create();
-    app()->forgetScopedInstances();
     config(['storefront_launch.insights_enabled' => false]);
-    $hidden = $this->get('/')->assertDontSee('Latest writing');
-    expect($hidden->getContent())->not->toMatch($navLink);
-    $this->get($post->url())->assertOk();
+    $this->get('/')->assertDontSee('href="' . url('/blog') . '"', false);
+    $this->get('/blog')->assertNotFound();
+    $this->get($post->url())->assertNotFound();
+    $this->get('/sitemap.xml')->assertDontSee('/blog');
 
     config(['storefront_launch.insights_enabled' => true]);
-    $visible = $this->get('/')->assertSee('Latest writing');
-    expect($visible->getContent())->toMatch($navLink);
+    app()->forgetScopedInstances();
+    $this->get('/')->assertSee('href="' . url('/blog') . '"', false);
+    $this->get('/blog')->assertOk();
+    $this->get($post->url())->assertOk();
+    $this->get('/sitemap.xml')->assertSee($post->url());
 });
 
-it('uses the configured engineer line on the homepage and portfolio', function () {
-    $profile = PortfolioProfile::current();
-    $this->get('/')->assertSee($profile->introduction);
+it('keeps the configured engineer line on the portfolio', function () {
     config(['storefront_launch.engineer_availability_line' => 'New project availability is confirmed by email.']);
+    $this->get('/portfolio')->assertSee('New project availability is confirmed by email.')
+        ->assertDontSee('only when they are ready to be published');
+});
 
-    foreach (['/', '/portfolio'] as $url) {
-        $this->get($url)->assertSee('New project availability is confirmed by email.')
-            ->assertDontSee('only when they are ready to be published');
-    }
+it('offers a comparison index and routes old library links to support', function () {
+    $this->get('/offers')->assertOk()->assertSeeInOrder(['$149', '$249', '$450', '$400', '$1,500']);
+    $this->get('/account')->assertRedirect('/contact?type=support');
+    $this->get('/account/library')->assertRedirect('/contact?type=support');
+    $this->get('/offers/custom-systems')->assertSee('Free 10-second sample on request');
+    $this->get('/start?offer=custom-system&sample=1')->assertSee('I would like a free 10-second sample.');
 });
 
 it('prefills the offer, saves the booking and queues both emails', function () {

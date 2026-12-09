@@ -11,6 +11,14 @@ use Illuminate\View\View;
 
 class OfferController extends Controller
 {
+    public function index(): View
+    {
+        $seo = Seo::make('Offers and prices', 'Compare prices, delivery times and deliverables for LamLab services.')
+            ->canonical(route('storefront.offers.index'));
+
+        return view('storefront.offers.index', compact('seo'));
+    }
+
     public function show(string $slug, SeoSettings $seoSettings): View
     {
         $offer = config('offers.pages')[$slug] ?? null;
@@ -21,7 +29,7 @@ class OfferController extends Controller
         $seo = Seo::make($offer['title'], $offer['summary'])
             ->canonical($url)
             ->image($seoSettings->og_image_path ? null : asset('img/studies/harmonic-knot.webp'))
-            ->breadcrumbs([['Home', route('storefront.home')], [$offer['title'], $url]])
+            ->breadcrumbs([['Home', route('storefront.home')], ['Offers', route('storefront.offers.index')], [$offer['title'], $url]])
             ->schema([
                 '@type' => 'Service',
                 'name' => $offer['title'],
@@ -38,12 +46,16 @@ class OfferController extends Controller
                 ])->values()->all(),
             ]);
 
+        $clips = array_filter(\App\Support\DemoGallery::clips(), fn ($clip) => isset($clip['offer'])
+            ? $clip['offer'] === $slug
+            : ($clip['category'] ?? null) === $offer['demo_category']);
+
         $paymentUrl = config('offers.payment_instructions_url');
         if (! is_string($paymentUrl) || ! filter_var($paymentUrl, FILTER_VALIDATE_URL)
             || ! in_array(parse_url($paymentUrl, PHP_URL_SCHEME), ['https', 'http'], true)) {
             $paymentUrl = null;
         }
 
-        return view('storefront.offers.show', compact('offer', 'packages', 'seo', 'slug', 'paymentUrl'));
+        return view('storefront.offers.show', compact('offer', 'packages', 'seo', 'slug', 'paymentUrl', 'clips'));
     }
 }

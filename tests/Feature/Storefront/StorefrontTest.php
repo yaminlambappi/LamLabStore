@@ -9,20 +9,21 @@ use App\Models\Testimonial;
 it('renders the agency homepage without a product catalogue', function () {
     $this->get('/')->assertOk()
         ->assertSee('Software, built for how your business actually works.')
-        ->assertSee('Custom software development')
+        ->assertSee('Custom web app / API / AI system')
         ->assertDontSee('Digital products')
         ->assertDontSee('What customers say')
         ->assertSee('application/ld+json', false);
 });
 
-it('shows genuine testimonials only when published', function () {
+it('keeps unsolicited testimonials out of the buying path', function () {
     Testimonial::factory()->create(['quote' => 'Saved us weeks of work.', 'is_published' => true]);
     Testimonial::factory()->create(['quote' => 'Hidden quote', 'is_published' => false]);
 
-    $this->get('/')->assertOk()->assertSee('Saved us weeks of work.')->assertDontSee('Hidden quote');
+    $this->get('/')->assertOk()->assertDontSee('Saved us weeks of work.')->assertDontSee('Hidden quote');
 });
 
 it('renders insights, FAQ and published pages', function () {
+    config(['storefront_launch.insights_enabled' => true]);
     $post = Post::factory()->create(['title' => 'Launch notes']);
     Faq::factory()->create(['question' => 'Do you offer refunds?']);
     Page::factory()->create(['title' => 'About LamLab', 'slug' => 'about', 'body' => 'We build software.']);
@@ -68,6 +69,7 @@ it('adds security headers and keeps the admin out of search engines', function (
 });
 
 it('searches published journal entries by title and excerpt', function () {
+    config(['storefront_launch.insights_enabled' => true]);
     Post::factory()->create(['title' => 'Signal processing', 'excerpt' => 'Sample article.']);
     Post::factory()->create(['title' => 'Laboratory notes', 'excerpt' => 'A signal experiment.']);
     Post::factory()->create(['title' => 'An unrelated article', 'excerpt' => 'Release notes.']);

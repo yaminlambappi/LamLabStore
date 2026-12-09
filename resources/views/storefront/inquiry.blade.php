@@ -101,7 +101,7 @@
                     <div class="brief-block">
                         <label class="eyebrow" for="description">Project description <span aria-hidden="true">*</span></label>
                         <p class="brief-help" id="description-help">Describe the work in at least 20 characters.</p>
-                        <textarea id="description" name="description" @error('description') aria-invalid="true" @enderror rows="7" required minlength="20" maxlength="5000" aria-describedby="description-help{{ $errors->has('description') ? ' description-error' : '' }}" class="input">{{ old('description') }}</textarea>
+                        <textarea id="description" name="description" @error('description') aria-invalid="true" @enderror rows="7" required minlength="20" maxlength="5000" aria-describedby="description-help{{ $errors->has('description') ? ' description-error' : '' }}" class="input">{{ old('description', request()->boolean('sample') ? 'I would like a free 10-second sample. ' : '') }}</textarea>
                         @error('description')<p class="field-error" id="description-error">{{ $message }}</p>@enderror
                     </div>
                     @if ($errors->any())
