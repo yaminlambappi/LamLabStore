@@ -98,6 +98,7 @@ Route::name('storefront.')->group(function () {
 
     Route::get('services', [Storefront\ServiceController::class, 'index'])->name('services.index');
     Route::get('services/{slug}', [Storefront\ServiceController::class, 'show'])->name('services.show');
+    Route::post('offers/website-chatbots/chat', Storefront\ChatbotController::class)->name('chatbot');
     Route::get('offers/{slug}', [Storefront\OfferController::class, 'show'])->name('offers.show');
     Route::get('demos', Storefront\DemoController::class)->name('demos');
     Route::get('portfolio', [Storefront\PortfolioController::class, 'index'])->name('portfolio');

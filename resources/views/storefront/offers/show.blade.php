@@ -56,6 +56,10 @@
             </div>
         </section>
 
+        @if ($slug === 'website-chatbots')
+            @include('storefront.offers.chatbot')
+        @endif
+
         <section class="scene service-faq" data-palette="paper" data-scene="pinch" data-scene-shape="1 72 0 0" data-scene-tone="1 0.4" aria-labelledby="faq-heading">
             <div class="container-page">
                 <h2 id="faq-heading" class="eyebrow">Questions</h2>
