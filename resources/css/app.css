@@ -184,6 +184,20 @@ html[data-bs-theme=dark] {
 .app-main .table thead th { font-weight: 600; color: var(--bs-gray-700); border-bottom: 1px solid var(--studio-rule); }
 .app-main .form-control:focus, .app-main .form-select:focus { border-color: var(--bs-primary); }
 #kt_app_footer { border-top: 1px solid var(--studio-rule); }
+.offer-admin-media-preview {
+    width: 100%;
+    max-width: 24rem;
+    overflow: hidden;
+    border: 1px solid var(--studio-rule);
+    border-radius: .5rem;
+    background: #101d10;
+}
+.offer-admin-media-preview .offer-media {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
 
 /* Threaded navigation shares the storefront's linework and registration marks. */
 #kt_app_sidebar {

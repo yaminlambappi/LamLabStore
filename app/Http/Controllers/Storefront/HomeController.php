@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\Faq;
 use App\Models\PortfolioProfile;
+use App\Models\ServiceCategory;
 use App\Models\StudioSetting;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
@@ -19,6 +20,10 @@ class HomeController extends Controller
         $studio = StudioSetting::query()->first();
         $profile = PortfolioProfile::query()->where('is_published', true)->first();
         $bookingQuestions = Faq::published()->where('group', 'booking')->ordered()->limit(5)->get();
+        $serviceCategories = ServiceCategory::published()->orderBy('sort_order')
+            ->with(['services' => fn ($query) => $query->published()->orderBy('sort_order')])
+            ->get()
+            ->filter(fn ($category) => $category->services->isNotEmpty());
         $startingPrice = collect(OfferCatalog::packages())->min('price');
         $clips = DemoGallery::clips();
 
@@ -42,6 +47,6 @@ class HomeController extends Controller
                 'url' => route('storefront.home'),
             ]);
 
-        return view('storefront.home', compact('studio', 'clips', 'seo', 'startingPrice', 'bookingQuestions'));
+        return view('storefront.home', compact('studio', 'clips', 'seo', 'startingPrice', 'bookingQuestions', 'serviceCategories'));
     }
 }

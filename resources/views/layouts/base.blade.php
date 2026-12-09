@@ -138,7 +138,9 @@
 
 <script type="text/javascript">
     $(document).ready(function() {
-        $('.select2').select2();
+        $('.select2').each(function() {
+            $(this).removeClass('select2').select2();
+        });
 
         $(".table").on('change', '.form-switch-input', function(e) {
             const target = $(this).data('target');

@@ -9,11 +9,20 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 it('lists offers immediately after the hero with booking and detail links', function () {
-    $this->get('/')->assertOk()
+    $response = $this->get('/')->assertOk()
         ->assertSeeInOrder(['id="studio-title"', 'id="offers-heading"', 'AI promo video, 15s', '$149', '$249', '$450 setup + $49/month', '$400', 'from $1,500'], false)
         ->assertSee(route('storefront.inquiry', ['offer' => 'sci-fi-teaser']), false)
         ->assertSee(route('storefront.inquiry', ['offer' => 'custom-system']), false)
-        ->assertSee(route('storefront.offers.show', 'ai-video-trailers'), false);
+        ->assertSee(route('storefront.offers.show', 'ai-video-trailers'), false)
+        ->assertSee('data-offer-carousel', false)
+        ->assertSee('class="offer-object offer-slide is-active"', false)
+        ->assertSee('data-service-slider', false)
+        ->assertSee('data-service-filter="all"', false)
+        ->assertSeeInOrder(['id="services"', 'class="service-panel is-active" data-service-panel', 'Backend and API engineering'], false)
+        ->assertSeeInOrder(['id="process-heading"', 'id="services"', 'Custom software development'], false);
+
+    preg_match('/<article class="offer-object offer-slide is-active"[^>]*>(.*?)<\/article>/s', $response->getContent(), $activeOffer);
+    expect($activeOffer[1] ?? '')->toContain('Launch a landing page in 5 days');
 });
 
 it('publishes each offer detail with metadata, five FAQs, payment terms and booking links', function (string $slug, string $title, string $package) {
@@ -106,7 +115,9 @@ it('keeps the configured engineer line on the portfolio', function () {
 });
 
 it('offers a comparison index and routes old library links to support', function () {
-    $this->get('/offers')->assertOk()->assertSeeInOrder(['$149', '$249', '$450', '$400', '$1,500']);
+    $this->get('/offers')->assertOk()
+        ->assertSeeInOrder(['$149', '$249', '$450', '$400', '$1,500'])
+        ->assertDontSee('data-offer-carousel', false);
     $this->get('/account')->assertRedirect('/contact?type=support');
     $this->get('/account/library')->assertRedirect('/contact?type=support');
     $this->get('/offers/custom-systems')->assertSee('Free 10-second sample on request');

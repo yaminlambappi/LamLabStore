@@ -54,7 +54,7 @@
         </div>
     </section>
 
-    @include('storefront.partials.offer-lanes', ['number' => ++$chapter])
+    @include('storefront.partials.offer-lanes', ['number' => ++$chapter, 'carousel' => true])
     @if ($clips)
         <section class="scene exhibition" aria-labelledby="samples-heading">
             <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
@@ -85,6 +85,67 @@
             </ol>
         </div>
     </section>
+
+    @php
+        $availableServiceCategories = $serviceCategories->filter(fn ($category) => $category->services->isNotEmpty());
+    @endphp
+    @if ($availableServiceCategories->isNotEmpty())
+        <section id="services" class="scene works service-catalogue" data-palette="paper" aria-labelledby="services-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                <header class="works-head">
+                    <h2 id="services-heading" class="works-title">Services<span class="accent-stop">.</span></h2>
+                    <p class="works-note">{{ $studioCopy['services_lead'] }}</p>
+                </header>
+                @php
+                    $serviceCount = $availableServiceCategories->sum(fn ($category) => $category->services->count());
+                    $serviceIndex = -1;
+                @endphp
+                <div class="service-slider" data-service-slider>
+                    <div class="service-slider-tabs" role="group" aria-label="Filter services by category">
+                        <button class="service-slider-tab is-active" type="button" data-service-filter="all" aria-pressed="true">All services</button>
+                        @foreach ($availableServiceCategories as $category)
+                            <button class="service-slider-tab" type="button" data-service-filter="{{ $category->slug }}" aria-pressed="false">{{ $category->name }}</button>
+                        @endforeach
+                    </div>
+                    <div class="service-slider-shell">
+                        <button class="service-slider-control service-slider-prev" type="button" data-service-prev aria-label="Previous service">
+                            <x-storefront.icon name="arrow-left" stroke="2" />
+                        </button>
+                        <div class="service-slider-track" data-service-track>
+                    @foreach ($availableServiceCategories as $category)
+                        @foreach ($category->services as $service)
+                            @php($serviceIndex++)
+                            <article class="service-panel{{ $serviceIndex === intdiv($serviceCount - 1, 2) ? ' is-active' : '' }}" data-service-panel data-category="{{ $category->slug }}">
+                                @if ($image = $service->imageUrl())
+                                    <img class="service-panel-image" src="{{ $image }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+                                @else
+                                    <div class="service-panel-art"><x-storefront.service-symbol :category="$category->slug" /></div>
+                                @endif
+                                <div class="service-panel-shade">
+                                    <span class="service-panel-count">{{ $category->services->count() }} {{ \Illuminate\Support\Str::plural('service', $category->services->count()) }}</span>
+                                    <div class="service-panel-copy">
+                                        <p class="eyebrow">{{ $category->name }}</p>
+                                        <h3>{{ $service->name }}</h3>
+                                        <p class="service-panel-summary">{{ $service->summary }}</p>
+                                        <a class="service-panel-link" href="{{ $service->url() }}">Explore service <span aria-hidden="true">↗</span></a>
+                                    </div>
+                                    <a class="service-panel-arrow" href="{{ $service->url() }}" aria-label="Explore {{ $service->name }}">
+                                        <x-storefront.icon name="arrow-up-right" stroke="2" />
+                                    </a>
+                                </div>
+                            </article>
+                        @endforeach
+                    @endforeach
+                        </div>
+                        <button class="service-slider-control service-slider-next" type="button" data-service-next aria-label="Next service">
+                            <x-storefront.icon name="arrow-right" stroke="2" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
 
     @if ($studio && count($studio->why_items ?? []))
         {{-- A vertical cable cinched at each reason. --}}

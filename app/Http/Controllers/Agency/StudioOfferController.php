@@ -5,17 +5,31 @@ namespace App\Http\Controllers\Agency;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StudioOfferRequest;
 use App\Models\StudioOffer;
+use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Yajra\DataTables\Facades\DataTables;
 
 class StudioOfferController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('agency.admin.offers.index', ['offers' => StudioOffer::with('tiers')->orderBy('sort_order')->orderBy('id')->get()]);
+        if ($request->wantsJson()) {
+            return DataTables::eloquent(StudioOffer::query()->withCount('tiers'))
+                ->addColumn('offer', fn (StudioOffer $offer) => '<a href="' . route('offers.edit', $offer) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($offer->title) . '</a><div class="text-muted fs-7">' . e($offer->slug) . '</div>')
+                ->addColumn('packages', fn (StudioOffer $offer) => (string) $offer->tiers_count)
+                ->addColumn('status', fn (StudioOffer $offer) => $offer->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
+                ->addColumn('action', fn (StudioOffer $offer) => '<a href="' . route('offers.edit', $offer) . '" class="btn btn-light-primary btn-icon btn-sm" aria-label="Edit ' . e($offer->title) . '"><i class="fas fa-edit"></i></a>')
+                ->filterColumn('offer', fn ($query, $keyword) => $query->where(fn ($query) => $query->where('title', 'like', "%{$keyword}%")->orWhere('slug', 'like', "%{$keyword}%")))
+                ->orderColumn('offer', 'title $1')
+                ->rawColumns(['offer', 'status', 'action'])
+                ->make(true);
+        }
+
+        return view('agency.admin.offers.index');
     }
 
     public function create()

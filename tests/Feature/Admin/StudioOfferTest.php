@@ -4,6 +4,33 @@ use App\Models\StudioOffer;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
+it('uses the shared datatable and Select2 controls in the offers admin', function () {
+    $this->actingAs(superAdmin())
+        ->get('/admin/offers')
+        ->assertOk()
+        ->assertSee('id="offers_table"', false);
+
+    $this->getJson('/admin/offers?draw=1&start=0&length=10')
+        ->assertOk()
+        ->assertJsonStructure([
+            'draw',
+            'recordsTotal',
+            'recordsFiltered',
+            'data' => [['offer', 'packages', 'sort_order', 'status', 'action']],
+        ]);
+
+    $this->get('/admin/offers/create')
+        ->assertOk()
+        ->assertSee('class="form-select select2" id="demo_category"', false)
+        ->assertSee('class="form-select select2" id="artwork"', false)
+        ->assertSee('class="form-select select2" id="orientation"', false);
+
+    $offer = StudioOffer::firstOrFail();
+    $this->get(route('offers.edit', $offer))
+        ->assertOk()
+        ->assertSee('offer-admin-media-preview', false);
+});
+
 it('publishes uploaded offer artwork and editable packages throughout the buying path', function () {
     Storage::fake('public');
     $payload = [
