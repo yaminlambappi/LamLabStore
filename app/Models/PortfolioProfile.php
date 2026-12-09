@@ -29,6 +29,17 @@ class PortfolioProfile extends Model
         return static::query()->firstOrFail();
     }
 
+    public function publicIntroduction(): string
+    {
+        $line = config('storefront_launch.engineer_availability_line');
+
+        return filled($line) ? str_replace(
+            'Experience, education, and project details are added here only when they are ready to be published.',
+            $line,
+            $this->introduction,
+        ) : $this->introduction;
+    }
+
     public function photoUrl(): ?string
     {
         return $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null;

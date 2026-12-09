@@ -13,6 +13,7 @@ use App\Models\Testimonial;
 use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
 use App\Settings\SeoSettings;
+use App\Support\DemoGallery;
 use App\Support\Seo;
 
 class HomeController extends Controller
@@ -30,9 +31,10 @@ class HomeController extends Controller
         $skills = ($studio?->show_skills ?? true)
             ? PortfolioSkill::visible()->get()->groupBy('category')
             : collect();
-        $posts = ($studio?->show_insights ?? true)
+        $posts = config('storefront_launch.insights_enabled') && ($studio?->show_insights ?? true)
             ? Post::published()->latest('published_at')->limit(3)->get()
             : collect();
+        $hasDemos = DemoGallery::clips() !== [];
         $testimonials = $homepage->show_testimonials
             ? Testimonial::published()->with('product:id,name,slug')->orderBy('sort_order')->limit(6)->get()
             : collect();
@@ -62,7 +64,7 @@ class HomeController extends Controller
         }
 
         return view('storefront.home', compact(
-            'homepage', 'studio', 'profile', 'services', 'portfolioProjects', 'skills', 'posts', 'testimonials', 'seo',
+            'homepage', 'studio', 'profile', 'services', 'portfolioProjects', 'skills', 'posts', 'testimonials', 'hasDemos', 'seo',
         ));
     }
 }

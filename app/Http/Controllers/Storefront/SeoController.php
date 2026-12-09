@@ -7,6 +7,7 @@ use App\Models\Page;
 use App\Models\PortfolioProject;
 use App\Models\Post;
 use App\Models\Service;
+use App\Support\DemoGallery;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -14,7 +15,7 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
-        $xml = Cache::remember('storefront:sitemap', now()->addHour(), function () {
+        $urls = Cache::remember('storefront:sitemap-urls', now()->addHour(), function () {
             $urls = collect([
                 ['loc' => route('storefront.home'), 'priority' => '1.0'],
                 ['loc' => route('storefront.faq'), 'priority' => '0.5'],
@@ -39,8 +40,18 @@ class SeoController extends Controller
             $add(Service::published()->get(['id', 'slug', 'updated_at']), '0.8');
             $add(PortfolioProject::published()->get(['id', 'slug', 'updated_at']), '0.7');
 
-            return view('storefront.sitemap', ['urls' => $urls])->render();
+            return $urls->all();
         });
+
+        foreach (array_keys(config('offers.pages')) as $slug) {
+            $urls[] = ['loc' => route('storefront.offers.show', $slug), 'priority' => '0.8'];
+        }
+
+        if (DemoGallery::clips() !== []) {
+            $urls[] = ['loc' => route('storefront.demos'), 'priority' => '0.6'];
+        }
+
+        $xml = view('storefront.sitemap', ['urls' => $urls])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }

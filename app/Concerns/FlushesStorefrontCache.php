@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Cache;
 
 trait FlushesStorefrontCache
 {
-    public const STOREFRONT_CACHE_KEYS = ['storefront:sitemap', 'storefront:nav', 'storefront:footer'];
+    public const STOREFRONT_CACHE_KEYS = ['storefront:sitemap-urls', 'storefront:nav', 'storefront:footer'];
 
     protected static function bootFlushesStorefrontCache(): void
     {

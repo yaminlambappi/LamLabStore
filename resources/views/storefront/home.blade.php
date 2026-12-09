@@ -74,6 +74,8 @@
         </section>
     @endif
 
+    @include('storefront.partials.offer-lanes')
+
     @if (($studio->show_projects ?? true) && $portfolioProjects->isNotEmpty())
         <section class="scene exhibition" data-palette="ink" data-scene="spine" data-scene-shape="0.94 22 5 0" aria-labelledby="work-heading">
             <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
@@ -193,7 +195,7 @@
                     <p class="eyebrow">The engineer</p>
                     <h2 id="founder-heading" class="founder-name">{{ $profile->name }}</h2>
                     @if ($profile->title)<p class="founder-role">{{ $profile->title }}</p>@endif
-                    <p class="founder-intro">{{ $profile->introduction }}</p>
+                    <p class="founder-intro">{{ $profile->publicIntroduction() }}</p>
                     <a href="{{ route('storefront.portfolio') }}" class="text-link">Open the portfolio</a>
                 </div>
             </div>

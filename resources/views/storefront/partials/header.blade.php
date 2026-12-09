@@ -4,7 +4,7 @@
         ['label' => 'Services', 'url' => route('storefront.services.index'), 'active' => request()->routeIs('storefront.services.*')],
         ['label' => 'Portfolio', 'url' => route('storefront.portfolio'), 'active' => request()->routeIs('storefront.portfolio*')],
         in_array('about', $publishedPages, true) ? ['label' => 'About', 'url' => url('/about'), 'active' => request()->is('about', 'pages/about')] : null,
-        $navHasPosts ? ['label' => 'Insights', 'url' => route('storefront.blog.index'), 'active' => request()->routeIs('storefront.blog.*')] : null,
+        $navHasPosts && config('storefront_launch.insights_enabled') ? ['label' => 'Insights', 'url' => route('storefront.blog.index'), 'active' => request()->routeIs('storefront.blog.*')] : null,
     ]));
 @endphp
 <header @class(['studio-header', 'header-ink' => ($tone ?? 'paper') === 'ink'])>
