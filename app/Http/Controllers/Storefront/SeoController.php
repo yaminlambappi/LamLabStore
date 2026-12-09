@@ -15,7 +15,7 @@ class SeoController extends Controller
 {
     public function sitemap(): Response
     {
-        $urls = Cache::remember('storefront:sitemap-urls', now()->addHour(), function () {
+        $urls = Cache::remember('storefront:sitemap-pages', now()->addHour(), function () {
             $urls = collect([
                 ['loc' => route('storefront.home'), 'priority' => '1.0'],
                 ['loc' => route('storefront.faq'), 'priority' => '0.5'],
@@ -25,10 +25,6 @@ class SeoController extends Controller
                 ['loc' => route('storefront.inquiry'), 'priority' => '0.6'],
             ]);
 
-            if (Post::published()->exists()) {
-                $urls->push(['loc' => route('storefront.blog.index'), 'priority' => '0.6']);
-            }
-
             $add = fn ($items, string $priority) => $items->each(fn ($item) => $urls->push([
                 'loc' => $item->url(),
                 'lastmod' => $item->updated_at?->toAtomString(),
@@ -36,12 +32,22 @@ class SeoController extends Controller
             ]));
 
             $add(Page::published()->get(['id', 'slug', 'updated_at']), '0.4');
-            $add(Post::published()->get(['id', 'slug', 'updated_at']), '0.6');
+
             $add(Service::published()->get(['id', 'slug', 'updated_at']), '0.8');
             $add(PortfolioProject::published()->get(['id', 'slug', 'updated_at']), '0.7');
 
             return $urls->all();
         });
+
+        if (config('storefront_launch.insights_enabled')) {
+            $posts = Post::published()->get(['slug', 'updated_at']);
+            if ($posts->isNotEmpty()) {
+                $urls[] = ['loc' => route('storefront.blog.index'), 'priority' => '0.6'];
+                foreach ($posts as $post) {
+                    $urls[] = ['loc' => $post->url(), 'priority' => '0.6', 'lastmod' => $post->updated_at?->toAtomString()];
+                }
+            }
+        }
 
         foreach (array_keys(config('offers.pages')) as $slug) {
             $urls[] = ['loc' => route('storefront.offers.show', $slug), 'priority' => '0.8'];

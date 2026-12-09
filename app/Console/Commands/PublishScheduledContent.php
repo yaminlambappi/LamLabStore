@@ -30,7 +30,7 @@ class PublishScheduledContent extends Command
         }
 
         if ($count > 0) {
-            Cache::forget('storefront:sitemap-urls');
+            Cache::forget('storefront:sitemap-pages');
         }
 
         $this->info("Published {$count} scheduled item(s).");

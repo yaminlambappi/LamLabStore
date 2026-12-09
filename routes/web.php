@@ -77,7 +77,9 @@ Route::get('admin-console/{path?}', fn (?string $path = null) => redirect('/admi
 |--------------------------------------------------------------------------
 */
 
-foreach (['products', 'products/{path}', 'categories/{path}', 'tags/{path}', 'collections/{path}', 'bundles', 'bundles/{path}', 'checkout/{path}', 'thank-you', 'account', 'account/{path}'] as $legacy) {
+Route::permanentRedirect('account/{path?}', '/contact?type=support')->where('path', '.*');
+
+foreach (['products', 'products/{path}', 'categories/{path}', 'tags/{path}', 'collections/{path}', 'bundles', 'bundles/{path}', 'checkout/{path}', 'thank-you'] as $legacy) {
     Route::get($legacy, fn () => redirect('/', 301))->where('path', '.*');
 }
 

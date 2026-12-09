@@ -12,6 +12,8 @@ class BlogController extends Controller
 {
     public function index(Request $request)
     {
+        abort_unless(config('storefront_launch.insights_enabled'), 404);
+
         $search = trim($request->string('q')->limit(150, '')->toString());
         $posts = Post::published()->with(['media', 'author:id,name'])
             ->when($search !== '', fn ($query) => $query->where(fn ($match) => $match
@@ -28,6 +30,8 @@ class BlogController extends Controller
 
     public function show(string $slug)
     {
+        abort_unless(config('storefront_launch.insights_enabled'), 404);
+
         $post = Post::where('slug', $slug)->with(['media', 'author:id,name'])->firstOrFail();
         $preview = ! $post->isPublished();
         abort_if($preview && ! auth('web')->check(), 404);
