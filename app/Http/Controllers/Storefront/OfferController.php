@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
+use App\Settings\SeoSettings;
 use App\Support\OfferCatalog;
 use App\Support\Seo;
 use Illuminate\Support\Arr;
@@ -10,7 +11,7 @@ use Illuminate\View\View;
 
 class OfferController extends Controller
 {
-    public function show(string $slug): View
+    public function show(string $slug, SeoSettings $seoSettings): View
     {
         $offer = config('offers.pages')[$slug] ?? null;
         abort_if($offer === null, 404);
@@ -19,7 +20,7 @@ class OfferController extends Controller
         $url = route('storefront.offers.show', $slug);
         $seo = Seo::make($offer['title'], $offer['summary'])
             ->canonical($url)
-            ->image(asset('img/logo.svg'))
+            ->image($seoSettings->og_image_path ? null : asset('img/studies/harmonic-knot.webp'))
             ->breadcrumbs([['Home', route('storefront.home')], [$offer['title'], $url]])
             ->schema([
                 '@type' => 'Service',

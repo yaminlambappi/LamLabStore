@@ -7,12 +7,10 @@
     <x-storefront.page-header title="Sample work" narrow />
 
     @if ($clips)
-        <section class="scene journal-room" data-palette="paper" aria-label="Sample work videos">
-            <div class="container-page journal-index">
+        <section class="scene exhibition" data-palette="paper" aria-label="Sample work videos">
+            <div class="container-page exhibit-list">
                 @foreach ($clips as $clip)
-                    <article class="journal-entry">
-                        <p class="eyebrow">Sample work · {{ $clip['duration'] }}</p>
-                        <h2 id="sample-{{ $loop->index }}">{{ $clip['title'] }}</h2>
+                    <article class="exhibit">
                         <video class="w-full h-auto" width="1280" height="720" controls loading="lazy" preload="none" playsinline
                             poster="{{ asset('demos/' . $clip['poster']) }}" aria-labelledby="sample-{{ $loop->index }}" aria-describedby="sample-description-{{ $loop->index }}">
                             <source src="{{ asset('demos/' . $clip['video']) }}" type="video/mp4">
@@ -21,7 +19,11 @@
                             @endif
                             <a class="text-link" href="{{ asset('demos/' . $clip['video']) }}">Download this sample</a>
                         </video>
-                        <p id="sample-description-{{ $loop->index }}">{{ $clip['description'] }}</p>
+                        <div class="journal-body">
+                            <p class="eyebrow">Sample work · {{ $clip['duration'] }}</p>
+                            <h2 id="sample-{{ $loop->index }}">{{ $clip['title'] }}</h2>
+                            <p id="sample-description-{{ $loop->index }}">{{ $clip['description'] }}</p>
+                        </div>
                     </article>
                 @endforeach
             </div>
