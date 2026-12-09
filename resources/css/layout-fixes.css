@@ -67,3 +67,63 @@
         min-width: 0;
     }
 }
+
+/* Keep each oversized chapter mark inside the section that owns it. */
+.page-studio main > .scene { position: relative; }
+.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(2rem,5vw,5rem); align-items: start; }
+.offer-object { min-width: 0; border-top: 1px solid var(--rule-strong); }
+.offer-object:nth-child(even) { margin-top: clamp(2rem,5vw,6rem); }
+.offer-frame { position: relative; overflow: hidden; background: var(--ink-2); border: 1px solid var(--rule); }
+.offer-frame::after { content: ''; position: absolute; inset: .7rem; border: 1px solid var(--rule-strong); pointer-events: none; opacity: .58; }
+.offer-media { display: block; width: 100%; height: auto; }
+.offer-frame .offer-media { aspect-ratio: 16/9; object-fit: cover; }
+.offer-frame video.offer-media { object-fit: contain; }
+.offer-caption { padding: clamp(1.1rem,2vw,2rem) 0; }
+.offer-caption h3 { font: 400 clamp(1.7rem,3vw,3rem)/1.02 var(--serif); letter-spacing: -.04em; text-transform: uppercase; margin: .6rem 0; }
+.offer-caption > p:not(.eyebrow) { max-width: 48ch; color: var(--muted); line-height: 1.6; }
+.offer-ticket { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--rule); padding: 1rem 0; }
+.offer-ticket:first-of-type { margin-top: 1.2rem; }
+.offer-ticket span { display: block; color: var(--muted); }
+.offer-ticket a { flex-shrink: 0; }
+.offer-intro { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; background: var(--ink); }
+.offer-intro .offer-frame { margin: var(--gutter) var(--gutter) var(--gutter) 0; }
+.offer-intro .room-title { font-size: clamp(2.25rem,5vw,5rem); }
+.method-track p, .reason-list p { font-size: clamp(1rem,1.25vw,1.2rem); }
+html.js .scene :is(.reason-list,.method-track) li h3 { opacity: 1; }
+.page-studio .reason-list li { grid-template-columns: 3.4rem minmax(0,1fr) minmax(0,1.1fr); gap: 1.25rem; align-items: center; padding-block: 1.5rem; }
+.page-studio .reason-node { grid-column: 1; }
+.page-studio .reason-list h3 { grid-column: 2; margin: 0; }
+.page-studio .reason-list p { grid-column: 3; }
+.service-questions { margin-block: 1.5rem; }
+.service-questions details { border-top: 1px solid var(--rule-strong); }
+.service-questions summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-weight: 600; font-size: clamp(1rem,1.7vw,1.5rem); }
+.service-questions summary::-webkit-details-marker { display: none; }
+.service-questions .disclosure-mark::after { content: '+'; color: var(--lime); }
+.service-questions [open] .disclosure-mark::after { content: '−'; }
+.service-questions .disclosure-a { max-width: 64ch; padding-bottom: 1.5rem; line-height: 1.7; }
+.signal-footer { padding-block: 2rem; }
+.signal-footer-top,.signal-footer-base,.signal-footer nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.signal-footer-top { padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+.signal-footer-top .signature { max-width: 30%; overflow: hidden; }
+.signal-footer-base { align-items: start; padding-block: 1rem; color: var(--muted); }
+.signal-footer nav { align-items: baseline; }
+.signal-footer summary { cursor: pointer; }
+.signal-footer details ul { list-style: none; padding: .5rem 0; }
+.signal-footer details a { display: block; padding-block: .25rem; }
+@media (max-width: 48rem) {
+    .offer-grid,.offer-intro { grid-template-columns: minmax(0,1fr); }
+    .offer-object:nth-child(even) { margin-top: 0; }
+    .offer-intro .offer-frame { margin: 0 var(--gutter) 2rem; }
+    .page-studio .reason-list li { grid-template-columns: 2.8rem minmax(0,1fr); gap: .5rem 1rem; }
+    .page-studio .reason-node { width: 2.8rem; height: 2.8rem; }
+    .page-studio .reason-list p { grid-column: 2; }
+    .signal-footer-top .signature { display: none; }
+}
+.offer-frame[data-format="Promo video"]::after {
+    inset: 0; border: 0;
+    background: repeating-linear-gradient(90deg, var(--rule-strong) 0 8px, transparent 8px 21px) top / 100% 4px repeat-x,
+                repeating-linear-gradient(90deg, var(--rule-strong) 0 8px, transparent 8px 21px) bottom / 100% 4px repeat-x;
+}
+.offer-frame[data-format="Chatbot"] { border-radius: 1.5rem 0 1.5rem 0; }
+.offer-frame[data-format="Web"] { border-top: .3rem solid var(--rule-strong); }
+.offer-frame[data-orientation="portrait"] .offer-media { aspect-ratio: 9/16; max-height: 32rem; object-fit: contain; }

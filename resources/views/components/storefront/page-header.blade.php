@@ -1,7 +1,6 @@
 @props([
     'title',
     'eyebrow' => null,
-    'seo' => null,
     'narrow' => false,
     'scene' => 'ruled',
     'place' => '0.18 0 0.55 0',
@@ -45,9 +44,6 @@
         <img class="stage-poster room-poster" src="{{ asset('img/threads/ruled-paper.svg') }}" alt="" width="900" height="1200" decoding="async">
     @endif
     <div class="container-page room-open-grid">
-        @if ($seo)
-            @include('storefront.partials.breadcrumbs', ['seo' => $seo])
-        @endif
         @if ($eyebrow)<p class="eyebrow">{{ $eyebrow }}</p>@endif
         <h1 id="room-title" class="room-title {{ $narrow ? 'is-narrow' : '' }}">
             @foreach ($lines as $line)

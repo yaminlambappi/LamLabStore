@@ -19,7 +19,7 @@ class FaqController extends Controller
             ->canonical(route('storefront.faq'))
             ->breadcrumbs([['Home', route('storefront.home')], ['FAQ', route('storefront.faq')]]);
 
-        $answers = collect(config('offers.buyer_faqs'))->merge($faqs->pluck('answer', 'question'));
+        $answers = $faqs->pluck('answer', 'question');
         $seo->schema([
             '@type' => 'FAQPage',
             'mainEntity' => $answers->map(fn ($answer, $question) => [

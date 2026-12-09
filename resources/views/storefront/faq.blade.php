@@ -13,14 +13,12 @@
         tone="1 0.5"
         :narrow="true"
         plate="01"
-        :plate-lines="['Common questions', 'A person still answers']"
-        :seo="$seo">
+        :plate-lines="['Common questions', 'A person still answers']">
         Can't find what you're looking for? <a href="{{ route('storefront.contact') }}" class="text-link">Contact us</a> and a person will reply.
     </x-storefront.page-header>
 
     <section class="scene faq-room" data-palette="paper" data-scene="pinch" data-scene-shape="1 96 0 0" data-scene-tone="1 0.35" aria-label="FAQ">
         <div class="container-page faq-desk">
-            @include('storefront.partials.buyer-faq')
             @if ($groups->count() > 1)
                 <nav class="topic-index" aria-label="FAQ topics">
                     @foreach ($groups as $key => $group)
@@ -30,7 +28,7 @@
             @endif
 
             @foreach ($groups as $key => $group)
-                <section id="faq-group-{{ $key }}" class="disclosure-set {{ $loop->first ? '' : 'disclosure-set-next' }}">
+                <section id="faq-group-{{ $key }}" class="disclosure-set service-questions {{ $loop->first ? '' : 'disclosure-set-next' }}">
                     <h2 class="eyebrow">{{ $group['label'] }}</h2>
                     @foreach ($group['items'] as $faq)
                         <x-storefront.disclosure :question="$faq->question" :id="'faq-'.$faq->id">

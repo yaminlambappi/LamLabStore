@@ -42,7 +42,7 @@ class StudioOfferRequest extends FormRequest
             'tiers.*.from' => 'sometimes|boolean',
             'demo_category' => ['required', Rule::in(DemoGallery::CATEGORIES)],
             'artwork' => ['required', Rule::in(array_keys(StudioOffer::ARTWORK))],
-            'media' => 'nullable|file|mimes:jpeg,png,webp,mp4,webm|max:15360',
+            'media' => 'nullable|file|mimes:jpeg,png,webp,mp4,webm|max:102400',
             'media_alt' => 'nullable|string|max:250',
             'show_in_gallery' => 'sometimes|boolean',
             'clip_duration' => 'nullable|required_if:show_in_gallery,1|string|max:30',

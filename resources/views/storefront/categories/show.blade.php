@@ -4,7 +4,6 @@
     <section class="border-b border-line/80">
         <div class="container-page grid items-end gap-8 pb-10 pt-8 sm:pb-14 sm:pt-10 lg:grid-cols-12">
             <div class="lg:col-span-7">
-                @include('storefront.partials.breadcrumbs')
                 <p class="eyebrow mt-8">Category</p>
                 <h1 class="display mt-3 text-4xl leading-[1.1] sm:text-5xl">{{ $category->name }}</h1>
                 @if ($category->description)

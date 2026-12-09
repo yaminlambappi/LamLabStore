@@ -38,7 +38,7 @@ class ContentSeeder extends Seeder
                 'sort_order' => 1,
                 'is_published' => true,
                 'body' => <<<'MD'
-LamLab builds software around the work your team already does. Projects range from campaign pages and promotional video to web applications, APIs and applied AI.
+A studio brief often begins with a sentence like “every Friday we do this by hand.” LamLab starts there, with the people doing the work. Sometimes the answer is a small internal tool. Sometimes it’s a better way to show the world what you make.
 
 ## How we work
 

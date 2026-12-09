@@ -11,8 +11,6 @@
         <div class="border-b border-amber-200 bg-amber-50 text-amber-900"><div class="container-page flex items-center gap-2 py-2.5 text-sm"><x-storefront.icon name="eye" class="h-4 w-4" /> Preview — this bundle is not published and only visible to signed-in staff.</div></div>
     @endif
 
-    <div class="container-page pt-8">@include('storefront.partials.breadcrumbs')</div>
-
     <section class="container-page grid gap-8 pb-14 pt-6 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-7">
             <p class="eyebrow">Bundle · {{ $bundle->products->count() }} products</p>

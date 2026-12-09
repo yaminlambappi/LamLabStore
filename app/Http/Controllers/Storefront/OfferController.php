@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Settings\SeoSettings;
+use App\Support\DemoGallery;
 use App\Support\OfferCatalog;
 use App\Support\Seo;
-use Illuminate\Support\Arr;
 use Illuminate\View\View;
 
 class OfferController extends Controller
@@ -21,14 +21,14 @@ class OfferController extends Controller
 
     public function show(string $slug, SeoSettings $seoSettings): View
     {
-        $offer = config('offers.pages')[$slug] ?? null;
+        $offer = OfferCatalog::pages()[$slug] ?? null;
         abort_if($offer === null, 404);
 
-        $packages = Arr::only(config('offers.packages'), $offer['packages']);
+        $packages = $offer['tiers'];
         $url = route('storefront.offers.show', $slug);
         $seo = Seo::make($offer['title'], $offer['summary'])
             ->canonical($url)
-            ->image($seoSettings->og_image_path ? null : asset('img/studies/harmonic-knot.webp'))
+            ->image(str_starts_with($offer['media_type'] ?? '', 'image/') ? $offer['media_url'] : ($seoSettings->og_image_path ? null : asset('img/studies/harmonic-knot.webp')))
             ->breadcrumbs([['Home', route('storefront.home')], ['Offers', route('storefront.offers.index')], [$offer['title'], $url]])
             ->schema([
                 '@type' => 'Service',
@@ -46,7 +46,7 @@ class OfferController extends Controller
                 ])->values()->all(),
             ]);
 
-        $clips = array_filter(\App\Support\DemoGallery::clips(), fn ($clip) => isset($clip['offer'])
+        $clips = array_filter(DemoGallery::clips(), fn ($clip) => isset($clip['offer'])
             ? $clip['offer'] === $slug
             : ($clip['category'] ?? null) === $offer['demo_category']);
 

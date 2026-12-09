@@ -41,7 +41,7 @@
         </div>
         <div class="origin-foot">
             <div class="origin-brief">
-                <p>AI promo videos from {{ \App\Support\OfferCatalog::price(config('offers.packages.sci-fi-teaser')) }}, website chatbots, landing pages and custom software. Compare prices and delivery times below.</p>
+                <p>{{ $studio->hero_body }} @if ($startingPrice !== null)<a href="#offers" class="text-link">Offers from ${{ number_format($startingPrice) }}</a>@endif</p>
                 <div class="origin-actions">
                     <a class="transmit" href="{{ route('storefront.inquiry') }}"><span>{{ $studio->cta_label ?? 'Start a project' }}</span><i aria-hidden="true"></i></a>
                     <a class="text-link" href="#offers">See offers and prices</a>
@@ -71,10 +71,10 @@
         <div class="container-page">
             <header class="method-head">
                 <p class="eyebrow">Method</p>
-                <h2 id="process-heading" class="chapter-title">How it works</h2>
+                <h2 id="process-heading" class="chapter-title">{{ $studioCopy['method_title'] }}</h2>
             </header>
             <ol class="method-track">
-                @foreach (config('offers.process') as $step)
+                @foreach ($studio->process_steps ?? [] as $step)
                     <li>
                         <span class="method-node" data-anchor aria-hidden="true"></span>
                         <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
@@ -93,7 +93,7 @@
             <div class="container-page">
                 <header class="reasons-head">
                     <p class="eyebrow">Reasons</p>
-                    <h2 id="why-heading" class="chapter-title">Why work with {{ $store->brand_name }}</h2>
+                    <h2 id="why-heading" class="chapter-title">{{ $studioCopy['why_title'] }}</h2>
                 </header>
                 <ol class="reason-list">
                     @foreach (array_slice($studio->why_items, 0, 4) as $item)
@@ -108,13 +108,15 @@
         </section>
     @endif
 
-    <section class="scene service-faq" aria-labelledby="buyer-faq">
-        <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
-        <div class="container-page">
-            @include('storefront.partials.buyer-faq')
-            <a class="text-link" href="{{ route('storefront.faq') }}">All questions</a>
-        </div>
-    </section>
+    @if ($bookingQuestions->isNotEmpty())
+        <section class="scene service-faq" aria-labelledby="buyer-faq">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                @include('storefront.partials.buyer-faq')
+                <a class="text-link" href="{{ route('storefront.faq') }}">All questions</a>
+            </div>
+        </section>
+    @endif
 
     {{-- The bundle resolves into a single signal: the invitation. --}}
     <section class="scene close" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="12 0.09 1.6 0.86" data-scene-shape-sm="10 0.06 1 0.86" data-scene-tone="1 0.6" aria-labelledby="close-heading">

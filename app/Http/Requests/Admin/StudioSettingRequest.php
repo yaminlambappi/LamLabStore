@@ -14,6 +14,8 @@ class StudioSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'page_copy' => ['sometimes', 'array:' . implode(',', array_keys(config('studio_stories')))],
+            'page_copy.*' => ['required', 'string', 'max:1500'],
             'hero_eyebrow' => ['required', 'string', 'max:120'],
             'hero_title' => ['required', 'string', 'max:180'],
             'hero_body' => ['required', 'string', 'max:2000'],
@@ -50,6 +52,7 @@ class StudioSettingRequest extends FormRequest
         };
 
         return [
+            ...$this->safe()->only('page_copy'),
             'hero_eyebrow' => $this->input('hero_eyebrow'),
             'hero_title' => $this->input('hero_title'),
             'hero_body' => $this->input('hero_body'),

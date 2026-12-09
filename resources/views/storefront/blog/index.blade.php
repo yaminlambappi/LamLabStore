@@ -14,8 +14,7 @@
         shape="11 0.07 1.5 0"
         tone="1 0.45"
         plate="01"
-        :plate-lines="['Research notes', 'Practical engineering writing']"
-        :seo="$seo">
+        :plate-lines="['Research notes', 'Practical engineering writing']">
         Guides, release notes and practical articles from the studio.
     </x-storefront.page-header>
 

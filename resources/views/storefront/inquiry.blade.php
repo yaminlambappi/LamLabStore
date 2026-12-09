@@ -13,7 +13,7 @@
                     <span>Start a</span>
                     <span>project</span>
                 </h1>
-                <p class="room-lead">Describe the software you need. If it is a fit, LamLab replies with a written scope and a price. Nothing here is a commitment to start work.</p>
+                <p class="room-lead">{{ $studioCopy['inquiry_lead'] }}</p>
                 <x-storefront.plate number="01" title="Signal converge" :lines="['All lanes resolve here', 'One written reply']" />
             </div>
         </section>

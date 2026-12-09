@@ -22,7 +22,8 @@
                 <p class="eyebrow">Engineer portfolio</p>
                 <h1 id="portfolio-title" class="room-title is-narrow">{{ $profile->name }}</h1>
                 @if ($profile->title)<p class="founder-role">{{ $profile->title }}</p>@endif
-                <p class="room-lead">{{ $profile->publicIntroduction() }}</p>
+                <p class="room-lead">{{ $studioCopy['portfolio_lead'] }}</p>
+                @if ($profile->publicIntroduction())<p class="founder-role">{{ $profile->publicIntroduction() }}</p>@endif
                 <dl class="fact-register">
                     @if ($profile->location)
                         <div><dt class="mono">Location</dt><dd>{{ $profile->location }}</dd></div>

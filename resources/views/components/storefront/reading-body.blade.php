@@ -1,6 +1,6 @@
 @props(['markdown'])
 @php($reading = \App\Support\Markdown::indexed($markdown))
-<div class="container-page reading-layout">
+<div class="container-page reading-layout{{ count($reading['headings']) < 2 ? ' reading-layout--solo' : '' }}">
     @if (count($reading['headings']) >= 2)
         <nav aria-label="On this page" class="reading-index">
             <p class="caption">On this page</p>

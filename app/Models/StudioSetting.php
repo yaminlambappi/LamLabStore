@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class StudioSetting extends Model
 {
     protected $fillable = [
-        'hero_eyebrow', 'hero_title', 'hero_body', 'intro', 'why_items', 'process_steps',
+        'page_copy', 'hero_eyebrow', 'hero_title', 'hero_body', 'intro', 'why_items', 'process_steps',
         'cta_title', 'cta_body', 'cta_label',
         'show_services', 'show_projects', 'show_skills', 'show_founder', 'show_insights', 'show_products', 'show_testimonials',
         'seo_title', 'seo_description',
@@ -16,6 +16,7 @@ class StudioSetting extends Model
     protected function casts(): array
     {
         return [
+            'page_copy' => 'array',
             'why_items' => 'array',
             'process_steps' => 'array',
             'show_services' => 'boolean',
@@ -26,6 +27,11 @@ class StudioSetting extends Model
             'show_products' => 'boolean',
             'show_testimonials' => 'boolean',
         ];
+    }
+
+    public static function publicCopy(): array
+    {
+        return array_replace(config('studio_stories'), static::query()->first()?->page_copy ?? []);
     }
 
     public static function current(): self

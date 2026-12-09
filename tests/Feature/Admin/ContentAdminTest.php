@@ -40,14 +40,14 @@ it('manages pages and blocks reserved slugs', function () {
     $this->actingAs($this->admin)->put(route('pages.update', $page), ['title' => 'Press', 'slug' => 'press', 'body' => 'Updated', 'is_published' => '0'])->assertRedirect();
     expect($page->fresh()->is_published)->toBeFalse();
 
-    $this->actingAs($this->admin)->get(route('pages.index'))->assertOk();
+    $this->actingAs($this->admin)->get(route('pages.index'))->assertOk()->assertDontSee('breadcrumb-separatorless');
     $this->actingAs($this->admin)->delete(route('pages.destroy', $page))->assertRedirect();
     expect(Page::count())->toBe(0);
 });
 
 it('manages FAQs', function () {
     $this->actingAs($this->admin)->post(route('faqs.store'), ['question' => 'How do I pay?', 'answer' => 'Via Gumroad.', 'group' => 'purchasing', 'is_published' => '1'])->assertRedirect();
-    $faq = Faq::sole();
+    $faq = Faq::where('question', 'How do I pay?')->sole();
     $this->actingAs($this->admin)->put(route('faqs.update', $faq), ['question' => 'How do I pay?', 'answer' => 'Card or PayPal.', 'group' => 'purchasing', 'sort_order' => 3])->assertRedirect();
     expect($faq->fresh())->answer->toBe('Card or PayPal.')->sort_order->toBe(3)->is_published->toBeFalse();
 });

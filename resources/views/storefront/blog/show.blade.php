@@ -11,7 +11,6 @@
     <article class="journal-story">
         <section class="scene room-open room-ink" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="10 0.06 1.3 0" data-scene-tone="1 0.4" aria-labelledby="article-title">
             <div class="container-page room-open-grid">
-                @include('storefront.partials.breadcrumbs')
                 <p class="eyebrow">
                     @if ($post->published_at)<time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time> · @endif
                     {{ $post->readingMinutes() }} min read

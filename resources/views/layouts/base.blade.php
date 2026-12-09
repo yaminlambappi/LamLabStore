@@ -75,22 +75,7 @@
                                 <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
                                     <h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">
                                         {{ $last_item['title'] }}</h1>
-                                    @if (count($breadcrumb) > 1)
-                                    <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
-                                        @foreach ($breadcrumb as $index => $b_item)
-                                            <li class="breadcrumb-item">
-                                                <a href="{{ $b_item['url'] ?? '#' }}"
-                                                   class="{{ $loop->last ? "text-muted" : '' }} text-hover-primary">{{ $b_item['title'] }}</a>
-                                            </li>
-                                            @if (!$loop->last)
-                                                <li class="breadcrumb-item">
-                                                    <i class="fa fa-arrow-right gray-500 fs-9"></i>
-                                                    {{-- <span class="bullet bg-gray-500 w-5px h-2px"></span> --}}
-                                                </li>
-                                            @endif
-                                        @endforeach
-                                    </ul>
-                                    @endif
+
                                 </div>
 
                                 <div class="">

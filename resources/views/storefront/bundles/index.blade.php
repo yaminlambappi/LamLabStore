@@ -1,7 +1,7 @@
 @extends('storefront.layouts.app')
 
 @section('content')
-    <x-storefront.page-header title="Bundles" eyebrow="Better together" :seo="$seo">
+    <x-storefront.page-header title="Bundles" eyebrow="Better together">
         Products that work well together, priced lower than buying each one separately.
     </x-storefront.page-header>
 

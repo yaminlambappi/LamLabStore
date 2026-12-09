@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
+use App\Models\Faq;
 use App\Models\PortfolioProfile;
 use App\Models\StudioSetting;
 use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
 use App\Support\DemoGallery;
+use App\Support\OfferCatalog;
 use App\Support\Seo;
 
 class HomeController extends Controller
@@ -16,6 +18,8 @@ class HomeController extends Controller
     {
         $studio = StudioSetting::query()->first();
         $profile = PortfolioProfile::query()->where('is_published', true)->first();
+        $bookingQuestions = Faq::published()->where('group', 'booking')->ordered()->limit(5)->get();
+        $startingPrice = collect(OfferCatalog::packages())->min('price');
         $clips = DemoGallery::clips();
 
         $seo = Seo::make($studio?->seo_title, $studio?->seo_description ?: $seoSettings->default_description)
@@ -38,6 +42,6 @@ class HomeController extends Controller
                 'url' => route('storefront.home'),
             ]);
 
-        return view('storefront.home', compact('studio', 'clips', 'seo'));
+        return view('storefront.home', compact('studio', 'clips', 'seo', 'startingPrice', 'bookingQuestions'));
     }
 }

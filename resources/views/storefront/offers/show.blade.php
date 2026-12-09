@@ -10,13 +10,16 @@
         $booking = route('storefront.inquiry', ['offer' => $firstKey]);
     @endphp
     <article class="offer-detail">
-        <x-storefront.page-header :title="$offer['title']" eyebrow="Offers" narrow :seo="$seo">
-            <p>{{ $offer['summary'] }}</p>
-            <p class="service-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}
-                @if (count($packages) > 1) · {{ $first['format'] }} <a class="text-link" href="#pricing">Compare tiers</a>@endif
-            </p>
-            <x-slot:actions><a href="{{ $booking }}" class="transmit"><span>Book this</span><i aria-hidden="true"></i></a></x-slot:actions>
-        </x-storefront.page-header>
+        <div class="offer-intro">
+            <x-storefront.page-header :title="$offer['title']" eyebrow="Offers" narrow>
+                <p>{{ $offer['summary'] }}</p>
+                <p class="service-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}
+                    @if (count($packages) > 1) · {{ $first['format'] ?? $first['name'] }} <a class="text-link" href="#pricing">Compare tiers</a>@endif
+                </p>
+                <x-slot:actions><a href="{{ $booking }}" class="transmit"><span>Book this</span><i aria-hidden="true"></i></a></x-slot:actions>
+            </x-storefront.page-header>
+            <figure class="offer-frame" data-format="{{ $offer['demo_category'] }}" data-orientation="{{ $offer['orientation'] }}">@include('storefront.offers.media')</figure>
+        </div>
 
         <section class="scene service-body" aria-labelledby="deliverables">
             <div class="container-page service-anatomy">
@@ -39,7 +42,7 @@
                 <ol class="method-track">
                     @foreach ($offer['steps'] as $step)
                         <li>
-                            <span class="lane-symbol"><x-storefront.service-symbol :category="['custom-software', 'backend-apis', 'full-stack-web', 'product-engineering'][$loop->index]" /></span>
+                            <span class="lane-symbol"><x-storefront.service-symbol :category="['custom-software', 'backend-apis', 'full-stack-web', 'product-engineering'][$loop->index % 4]" /></span>
                             <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
                             <h3>{{ $step['title'] }}</h3>
                             <p>{{ $step['body'] }}</p>
@@ -86,7 +89,7 @@
                     <h3>What’s included</h3><p>The deliverables listed above, review and handoff within the agreed scope.</p>
                     <h3>Outside this offer</h3><p>{{ $offer['exclusions'] }}</p>
                     <h3>Revisions, payment and delivery</h3>
-                    <p>{{ config('offers.revision_policy') }} {{ config('offers.payment_terms') }}</p>
+                    <p>{{ $studioCopy['revision_policy'] }} {{ $studioCopy['payment_terms'] }}</p>
                     <p>Delivery starts once scope, deposit and required materials are ready.</p>
                     @if ($paymentUrl)
                         <a class="text-link" href="{{ $paymentUrl }}">View payment instructions</a>

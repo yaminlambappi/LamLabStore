@@ -2207,6 +2207,13 @@ html.js .article-field {
     align-items: start;
     padding-block: clamp(4.5rem, 9vw, 8rem);
 }
+.reading-layout--solo {
+    grid-template-columns: minmax(0, 58rem);
+    justify-content: center;
+}
+.reading-layout--solo .prose-lamlab {
+    max-width: 80ch;
+}
 .reading-index {
     position: sticky;
     top: calc(var(--header-h) + 1.4rem);

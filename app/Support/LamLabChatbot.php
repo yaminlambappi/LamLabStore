@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\StudioSetting;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -70,14 +71,15 @@ class LamLabChatbot
 
     private function answers(): array
     {
+        $copy = StudioSetting::publicCopy();
         $answers = [
             'fallback' => ['topic' => 'Unrelated, custom quote, or unknown answer', 'reply' => self::FALLBACK],
-            'revisions' => ['topic' => 'Revision policy', 'reply' => config('offers.revision_policy')],
-            'payment' => ['topic' => 'Deposit, balance, and payment terms', 'reply' => config('offers.payment_terms')],
+            'revisions' => ['topic' => 'Revision policy', 'reply' => $copy['revision_policy']],
+            'payment' => ['topic' => 'Deposit, balance, and payment terms', 'reply' => $copy['payment_terms']],
         ];
 
         $prices = [];
-        foreach (config('offers.packages') as $slug => $package) {
+        foreach (OfferCatalog::packages() as $slug => $package) {
             $name = OfferCatalog::name($package);
             $price = $name . ' is ' . OfferCatalog::price($package);
             $delivery = empty($package['from'])
@@ -95,7 +97,7 @@ class LamLabChatbot
             'reply' => implode(' ', $prices),
         ];
 
-        foreach (config('offers.pages') as $slug => $offer) {
+        foreach (OfferCatalog::pages() as $slug => $offer) {
             $answers[$slug . '-packages'] = [
                 'topic' => $offer['title'] . ' options and package comparison',
                 'reply' => implode(' ', array_intersect_key($prices, array_flip($offer['packages']))) . ' ' . $offer['summary'],

@@ -19,3 +19,5 @@ Add a record to [the gallery config](../../config/demos.php) using filenames rel
 ```
 
 Choose Promo video, Chatbot or Web. Set orientation to landscape or portrait. Set the optional offer slug to restrict the preview to one offer page. Omit captions for a silent clip. A record appears only when its media files exist. An empty catalogue hides the navigation item and homepage gallery.
+
+Staff can also publish an offer’s MP4 from **Studio → Offers**. Upload the clip, describe it, select its poster artwork, enter its duration and orientation, and enable **List the uploaded MP4 as sample work**. Draft offers stay private. Clearing that checkbox removes the gallery entry while keeping the cover on the offer.

@@ -9,11 +9,9 @@
         <div class="container-page room-open-grid">
             <p class="eyebrow">Services</p>
             <h1 id="services-title" class="room-title">
-                <span>Software</span>
-                <span>development for</span>
-                <span>international clients<span class="accent-stop">.</span></span>
+                {{ $studioCopy['services_title'] }}
             </h1>
-            <p class="room-lead">Custom software, web applications, APIs, and applied AI. Every engagement is scoped and quoted in writing.</p>
+            <p class="room-lead">{{ $studioCopy['services_lead'] }}</p>
             <x-storefront.plate number="01" title="Service bus" :lines="['One lane per capability', 'Hover a lane to isolate it']" class="room-plate" />
         </div>
         <div class="room-measure" aria-hidden="true"><x-storefront.signature text="services" /></div>
@@ -46,9 +44,9 @@
     <section class="scene close" data-palette="ink" data-scene="signal" data-scene-place="0 0 1 0" data-scene-shape="11 0.08 1.4 0.86" data-scene-tone="1 0.55" aria-labelledby="services-close">
         <div class="container-page close-grid">
             <p class="eyebrow">Next</p>
-            <h2 id="services-close" class="close-title">Describe the work</h2>
+            <h2 id="services-close" class="close-title">{{ $studioCopy['services_cta'] }}</h2>
             <div class="close-brief">
-                <p>If a service fits, LamLab replies with a written scope and a price.</p>
+                <p>{{ $studioCopy['services_cta_body'] }}</p>
                 <a href="{{ route('storefront.inquiry') }}" class="transmit transmit-light"><span>Start a project</span><i aria-hidden="true"></i></a>
             </div>
         </div>

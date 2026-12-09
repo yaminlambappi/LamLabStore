@@ -1,7 +1,7 @@
 @extends('storefront.layouts.app')
 
 @section('content')
-    <x-storefront.page-header :title="$title" :seo="$seo">
+    <x-storefront.page-header :title="$title">
         @if ($activeCategory?->description)
             {{ \App\Support\Markdown::plain($activeCategory->description, 220) }}
         @elseif (! $term && ! $activeTag)

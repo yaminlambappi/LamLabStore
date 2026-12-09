@@ -15,7 +15,7 @@
         <label class="d-block mb-4">Sample category<select class="form-select" name="demo_category">@foreach(\App\Support\DemoGallery::CATEGORIES as $category)<option @selected(old('demo_category',$offer->demo_category)===$category)>{{ $category }}</option>@endforeach</select></label>
         <label class="d-block mb-4">Default artwork<select class="form-select" name="artwork">@foreach(\App\Models\StudioOffer::ARTWORK as $file=>$label)<option value="{{ $file }}" @selected(old('artwork',$offer->artwork)===$file)>{{ $label }}</option>@endforeach</select></label>
         @if($offer->exists)<div class="mb-4" style="max-width:24rem">@include('storefront.offers.media',['offer'=>['media_url'=>$offer->mediaUrl(),'media_type'=>$offer->media_type,'media_alt'=>$offer->media_alt,'title'=>$offer->title]])</div>@endif
-        <label class="d-block mb-4">Cover image or video (JPG, PNG, WebP, MP4 or WebM, up to 15 MB)<input class="form-control" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" name="media"></label>
+        <label class="d-block mb-4">Cover image or video (JPG, PNG, WebP, MP4 or WebM, up to 100 MB)<input class="form-control" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" name="media"></label>
         <label class="d-block mb-4">Media description<input class="form-control" name="media_alt" value="{{ old('media_alt',$offer->media_alt) }}"></label>
         @if($offer->media_path)<label class="d-block mb-4"><input type="checkbox" name="remove_media" value="1"> Restore default artwork</label>@endif
         <fieldset class="border rounded p-4 my-4"><legend class="fs-6">Sample work gallery</legend>
@@ -23,6 +23,7 @@
             <label>Clip duration<input class="form-control" name="clip_duration" placeholder="15s" value="{{ old('clip_duration',$offer->clip_duration) }}"></label>
             <label>Cover and clip orientation<select class="form-select" name="orientation">@foreach(['landscape','portrait'] as $orientation)<option @selected(old('orientation',$offer->orientation)===$orientation)>{{ $orientation }}</option>@endforeach</select></label>
         </fieldset>
+        <button class="btn btn-primary mb-4">Save offer and media</button>
         @foreach([
             'tiers'=>['Package',['name'=>'Package name','format'=>'Format (optional)','summary'=>'Outcome','price'=>'Price in USD','monthly'=>'Monthly USD (optional)','from'=>'Starting price','delivery'=>'Delivery time'], $offer->exists ? $offer->tiers->toArray() : [[]]],
             'steps'=>['Step',['title'=>'Title','body'=>'What happens'], $offer->steps ?? [[]]],

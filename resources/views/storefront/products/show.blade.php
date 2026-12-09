@@ -33,10 +33,6 @@
         </div>
     @endif
 
-    <div class="container-page pt-8">
-        @include('storefront.partials.breadcrumbs')
-    </div>
-
     <section class="container-page grid gap-8 pb-14 pt-6 lg:grid-cols-12 lg:gap-10">
         {{-- Gallery --}}
         <div class="lg:col-span-7" data-gallery>

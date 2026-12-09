@@ -19,6 +19,7 @@ class Faq extends Model
     use HasFactory;
 
     public const GROUPS = [
+        'booking' => 'Booking questions',
         'general' => 'General',
         'purchasing' => 'Purchasing & payment',
         'delivery' => 'Downloads & delivery',

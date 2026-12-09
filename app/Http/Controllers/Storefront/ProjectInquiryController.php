@@ -26,7 +26,7 @@ class ProjectInquiryController extends Controller
         return view('storefront.inquiry', [
             'seo' => $seo,
             'services' => Service::published()->orderBy('sort_order')->get(),
-            'packages' => config('offers.packages'),
+            'packages' => OfferCatalog::packages(),
             'formToken' => encrypt((string) time()),
         ]);
     }
@@ -41,7 +41,7 @@ class ProjectInquiryController extends Controller
 
         $service = Service::published()->find($request->input('service_id'));
         $offerSlug = $request->validated('offer');
-        $package = config('offers.packages')[$offerSlug] ?? null;
+        $package = OfferCatalog::packages()[$offerSlug] ?? null;
         $spam = $request->looksLikeSpam();
 
         $lead = ProjectLead::create([

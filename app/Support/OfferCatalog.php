@@ -2,8 +2,27 @@
 
 namespace App\Support;
 
+use App\Models\StudioOffer;
+
 class OfferCatalog
 {
+    public static function pages(): array
+    {
+        return StudioOffer::query()->where('is_published', true)->has('tiers')->with('tiers')
+            ->orderBy('sort_order')->orderBy('id')->get()->mapWithKeys(fn ($offer) => [
+                $offer->slug => $offer->attributesToArray() + [
+                    'packages' => $offer->tiers->pluck('booking_key')->all(),
+                    'tiers' => $offer->tiers->keyBy('booking_key')->toArray(),
+                    'media_url' => $offer->mediaUrl(),
+                ],
+            ])->all();
+    }
+
+    public static function packages(): array
+    {
+        return array_replace([], ...array_column(self::pages(), 'tiers'));
+    }
+
     public static function name(array $package): string
     {
         return $package['name'] . (isset($package['format']) ? ', ' . $package['format'] : '');

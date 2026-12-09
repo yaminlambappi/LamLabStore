@@ -1,23 +1,31 @@
-<section id="offers" class="scene works" data-palette="paper" data-scene="bus" data-scene-shape="-1.02 -0.82 4 10" data-scene-shape-sm="-1.02 -0.88 3 8" data-scene-tone="0.38 0.45" aria-labelledby="offers-heading">
+<section id="offers" class="scene works offer-gallery" data-palette="paper" aria-labelledby="offers-heading">
     @isset($number)<span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', $number) }}</span>@endisset
     <div class="container-page">
         <header class="works-head">
             <h2 id="offers-heading" class="works-title">Offers<span class="accent-stop">.</span></h2>
-            <p class="works-note">Prices in USD. Delivery starts when the scope, deposit, and materials are ready.</p>
+            <p class="works-note">{{ $studioCopy['offers_lead'] }}</p>
         </header>
-        @php($row = 0)
-        <ol class="lane-list">
-            @foreach (config('offers.pages') as $pageSlug => $offer)
-                @foreach ($offer['packages'] as $key)
-                    @php($package = config('offers.packages')[$key])
-                    <li class="lane" data-anchor="left">
-                        <span class="lane-index">{{ sprintf('%02d', ++$row) }}</span>
-                        <a class="lane-name" href="{{ route('storefront.offers.show', $pageSlug) }}">{{ \App\Support\OfferCatalog::name($package) }}</a>
-                        <span class="lane-summary"><strong>{{ \App\Support\OfferCatalog::price($package) }}</strong><br>{{ $package['summary'] }}<br>{{ $package['delivery'] }}</span>
-                        <a class="text-link" aria-label="Book this: {{ \App\Support\OfferCatalog::name($package) }}" href="{{ route('storefront.inquiry', ['offer' => $key]) }}">Book this</a>
-                    </li>
-                @endforeach
-            @endforeach
-        </ol>
+        <div class="offer-grid">
+            @forelse (\App\Support\OfferCatalog::pages() as $pageSlug => $offer)
+                <article class="offer-object">
+                    <div class="offer-frame" data-format="{{ $offer['demo_category'] }}" data-orientation="{{ $offer['orientation'] }}">@include('storefront.offers.media')</div>
+                    <div class="offer-caption">
+                        <p class="eyebrow">{{ $offer['demo_category'] }}</p>
+                        <h3><a href="{{ route('storefront.offers.show', $pageSlug) }}">{{ $offer['title'] }}</a></h3>
+                        <p>{{ $offer['summary'] }}</p>
+                        @foreach ($offer['tiers'] as $key => $tier)
+                            <div class="offer-ticket">
+                                <div><strong>{{ \App\Support\OfferCatalog::name($tier) }}</strong>
+                                    <span>{{ \App\Support\OfferCatalog::price($tier) }} · {{ $tier['delivery'] }}</span></div>
+                                <a class="text-link" href="{{ route('storefront.inquiry', ['offer' => $key]) }}" aria-label="Book this: {{ \App\Support\OfferCatalog::name($tier) }}">Book this</a>
+                            </div>
+                        @endforeach
+                        <a class="text-link" href="{{ route('storefront.offers.show', $pageSlug) }}">Explore offer →</a>
+                    </div>
+                </article>
+            @empty
+                <a class="transmit" href="{{ route('storefront.inquiry') }}">Discuss a custom project</a>
+            @endforelse
+        </div>
     </div>
 </section>

@@ -27,7 +27,7 @@ it('publishes each offer detail with metadata, five FAQs, payment terms and book
         ->assertSee('Payment details are sent with your written scope.')
         ->assertSee(route('storefront.inquiry', ['offer' => $package]), false);
 
-    expect(substr_count($response->getContent(), '<details'))->toBe(5);
+    expect(substr_count($response->getContent(), 'class="disclosure-q"'))->toBe(5);
     $this->get('/sitemap.xml')->assertSee(route('storefront.offers.show', $slug), false);
 })->with([
     ['ai-video-trailers', 'AI promo video for your launch', 'sci-fi-teaser'],

@@ -8,6 +8,7 @@ use App\Models\PortfolioProject;
 use App\Models\Post;
 use App\Models\Service;
 use App\Support\DemoGallery;
+use App\Support\OfferCatalog;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -50,7 +51,7 @@ class SeoController extends Controller
             }
         }
 
-        foreach (array_keys(config('offers.pages')) as $slug) {
+        foreach (array_keys(OfferCatalog::pages()) as $slug) {
             $urls[] = ['loc' => route('storefront.offers.show', $slug), 'priority' => '0.8'];
         }
 

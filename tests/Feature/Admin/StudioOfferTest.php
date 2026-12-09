@@ -1,0 +1,46 @@
+<?php
+
+use App\Models\StudioOffer;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+
+it('publishes uploaded offer artwork and editable packages throughout the buying path', function () {
+    Storage::fake('public');
+    $payload = [
+        'slug' => 'studio-review', 'title' => 'See where visitors get stuck',
+        'summary' => 'Walk through a real buying journey.', 'audience' => 'For independent shops.',
+        'exclusions' => 'Implementation is separate.', 'features' => "Written report\nRecorded walkthrough",
+        'steps' => [['title' => 'Review', 'body' => 'Bring the current site.']],
+        'tiers' => [['name' => 'Studio review', 'price' => 325, 'summary' => 'A focused review.', 'delivery' => '4 days']],
+        'demo_category' => 'Web', 'artwork' => 'phase-fold.webp', 'is_published' => 1, 'sort_order' => 2,
+    ];
+    $this->get('/admin/offers/create')->assertRedirect('/login');
+    $this->actingAs(superAdmin())->get('/admin/offers/create')->assertOk()->assertSee('Cover image or video')->assertSee('Save offer and media');
+    $this->post('/admin/offers', $payload + ['media' => UploadedFile::fake()->image('cover.jpg')->size(16 * 1024)])->assertSessionHasNoErrors();
+    $offer = StudioOffer::where('slug', 'studio-review')->sole();
+    $tier = $offer->tiers()->sole();
+    Storage::disk('public')->assertExists($offer->media_path);
+    foreach (['/', '/offers', '/offers/studio-review'] as $url) {
+        $this->get($url)->assertOk()->assertSee($offer->mediaUrl())->assertSee('$325');
+    }
+    $this->get('/start?offer=' . $tier->booking_key)->assertSee('value="' . $tier->booking_key . '" selected', false);
+    $payload['tiers'][0]['id'] = $tier->id;
+    $payload['tiers'][0]['price'] = 375;
+    $this->put('/admin/offers/' . $offer->id, $payload + ['remove_media' => 1])->assertSessionHasNoErrors();
+    Storage::disk('public')->assertMissing($offer->media_path);
+    $this->get('/offers/studio-review')->assertSee('$375')->assertSee('phase-fold.webp')->assertSee($tier->booking_key);
+    $clip = UploadedFile::fake()->create('sample.mp4', 16 * 1024, 'video/mp4');
+    $this->put('/admin/offers/' . $offer->id, $payload + ['media' => $clip, 'show_in_gallery' => 1, 'clip_duration' => '10s'])
+        ->assertSessionHasNoErrors();
+    $offer->refresh();
+    $this->get('/demos')->assertSee($offer->mediaUrl())->assertSee('10s');
+    $this->get('/offers/studio-review')->assertSee('<video', false);
+    $payload['is_published'] = 0;
+    $this->put('/admin/offers/' . $offer->id, $payload)->assertSessionHasNoErrors();
+    $this->get('/offers/studio-review')->assertNotFound();
+    $this->get('/sitemap.xml')->assertDontSee('/offers/studio-review');
+    $this->get('/start')->assertDontSee($tier->booking_key);
+    $this->delete('/admin/offers/' . $offer->id)->assertRedirect(route('offers.index'));
+    $this->assertDatabaseMissing('offer_tiers', ['id' => $tier->id]);
+    Storage::disk('public')->assertMissing($offer->media_path);
+});

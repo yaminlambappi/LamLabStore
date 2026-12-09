@@ -4,9 +4,11 @@ namespace App\View\Composers;
 
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\StudioSetting;
 use App\Settings\GeneralSettings;
 use App\Settings\IntegrationSettings;
 use App\Settings\SeoSettings;
+use App\Support\DemoGallery;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
@@ -46,9 +48,10 @@ class StorefrontComposer
             'store' => $store,
             'seoDefaults' => app(SeoSettings::class),
             'integrations' => app(IntegrationSettings::class),
+            'studioCopy' => StudioSetting::publicCopy(),
             'navCategories' => [],
             'navHasPosts' => config('storefront_launch.insights_enabled') && $nav['has_posts'],
-            'navHasDemos' => \App\Support\DemoGallery::clips() !== [],
+            'navHasDemos' => DemoGallery::clips() !== [],
             'footerPages' => $pages['groups'],
             'publishedPages' => $pages['slugs'],
             'logoUrl' => $store->logo_path ? route('storefront.mark', hash('sha256', $store->logo_path)) : asset('img/logo.svg'),

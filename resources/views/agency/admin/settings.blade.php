@@ -13,6 +13,12 @@
                 <div class="mb-4"><label class="form-label" for="{{ $name }}">{{ $label }}</label>
                     <textarea class="form-control" id="{{ $name }}" name="{{ $name }}" rows="3">{{ old($name, $studio->$name) }}</textarea></div>
             @endforeach
+            <h3 class="h5 mt-6">Storefront page stories</h3>
+            @foreach(config('studio_stories') as $key => $default)
+                <label class="d-block mb-4">{{ ucfirst(str_replace('_',' ',$key)) }}
+                    <textarea class="form-control" rows="2" required name="page_copy[{{ $key }}]">{{ old('page_copy.'.$key, $studio->page_copy[$key] ?? $default) }}</textarea>
+                </label>
+            @endforeach
             <h3 class="h5 mt-6">Why work with LamLab</h3>
             @foreach (array_pad($studio->why_items ?? [], 4, ['title' => '', 'body' => '']) as $i => $item)
                 <div class="row mb-3">

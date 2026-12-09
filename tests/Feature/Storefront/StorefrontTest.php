@@ -8,7 +8,7 @@ use App\Models\Testimonial;
 
 it('renders the agency homepage without a product catalogue', function () {
     $this->get('/')->assertOk()
-        ->assertSee('Software, built for how your business actually works.')
+        ->assertSee('Give your idea a working form.')
         ->assertSee('Custom web app / API / AI system')
         ->assertDontSee('Digital products')
         ->assertDontSee('What customers say')
@@ -30,9 +30,9 @@ it('renders insights, FAQ and published pages', function () {
     Page::factory()->create(['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'is_published' => false]);
 
     $this->get('/blog')->assertOk()->assertSee('Launch notes');
-    $this->get($post->url())->assertOk()->assertSee('Launch notes')->assertSee('"@type":"Article"', false);
-    $this->get('/faq')->assertOk()->assertSee('Do you offer refunds?')->assertSee('FAQPage', false);
-    $this->get('/about')->assertOk()->assertSee('We build software.');
+    $this->get($post->url())->assertOk()->assertSee('Launch notes')->assertSee('"@type":"Article"', false)->assertDontSee('aria-label="Breadcrumb"', false);
+    $this->get('/faq')->assertOk()->assertSee('Do you offer refunds?')->assertSee('FAQPage', false)->assertDontSee('aria-label="Breadcrumb"', false);
+    $this->get('/about')->assertOk()->assertSee('We build software.')->assertDontSee('aria-label="Breadcrumb"', false);
     $this->get('/privacy-policy')->assertNotFound();
 });
 

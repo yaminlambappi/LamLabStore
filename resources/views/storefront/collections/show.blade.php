@@ -1,7 +1,7 @@
 @extends('storefront.layouts.app')
 
 @section('content')
-    <x-storefront.page-header :title="$collection->name" eyebrow="Collection" :seo="$seo">
+    <x-storefront.page-header :title="$collection->name" eyebrow="Collection">
         {{ $collection->description }}
     </x-storefront.page-header>
 

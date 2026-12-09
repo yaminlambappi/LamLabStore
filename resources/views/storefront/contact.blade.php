@@ -9,16 +9,15 @@
 
 @section('content')
     <x-storefront.page-header
-        title="Contact"
+        :title="$studioCopy['contact_title']"
         eyebrow="Correspondence"
         scene="signal"
         place="0 0 1 0"
         shape="12 0.08 1.4 0"
         tone="1 0.5"
         plate="01"
-        :plate-lines="['Direct message', 'A person replies by email']"
-        :seo="$seo">
-        Questions about a service, licensing, or work already underway? Send a message and a real person will reply by email.
+        :plate-lines="['Direct message', 'A person replies by email']">
+        {{ $studioCopy['contact_lead'] }}
     </x-storefront.page-header>
 
     <section class="scene contact-room" data-palette="paper" data-scene="spine" data-scene-shape="0.94 20 5 0" aria-label="Contact form">

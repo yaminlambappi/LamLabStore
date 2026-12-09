@@ -4,7 +4,7 @@
 @section('room', 'service')
 
 @section('content')
-    <x-storefront.page-header title="Sample work" narrow />
+    <x-storefront.page-header title="Sample work" narrow>{{ $studioCopy['demos_lead'] }}</x-storefront.page-header>
 
     @if ($clips)
         <section class="scene exhibition" data-palette="paper" aria-label="Sample work videos">

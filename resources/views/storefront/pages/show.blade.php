@@ -23,8 +23,7 @@
         :tone="$isAbout ? '1 0.55' : '1 0.35'"
         :narrow="true"
         plate="01"
-        :plate-lines="$isAbout ? ['Engineering philosophy', 'How LamLab thinks'] : ['Published page', $page->updated_at?->format('j F Y') ?? '']"
-        :seo="$seo">
+        :plate-lines="$isAbout ? ['Engineering philosophy', 'How LamLab thinks'] : ['Published page', $page->updated_at?->format('j F Y') ?? '']">
         {{ $page->summary }}
         @if ($isLegal && $page->updated_at)
             <span class="mt-3 block text-sm">Last updated {{ $page->updated_at->format('j F Y') }}</span>
