@@ -30,6 +30,10 @@ class OfferCatalog
 
     public static function price(array $package): string
     {
+        if (filled($package['price_label'] ?? null)) {
+            return (string) $package['price_label'];
+        }
+
         if (isset($package['monthly'])) {
             return '$' . number_format($package['price']) . ' setup + $' . number_format($package['monthly']) . '/month';
         }

@@ -36,5 +36,7 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $admin->id, 'role_id' => $admin->primary_role_id],
             ['is_primary' => 1]
         );
+
+        app(\App\Services\Content\LamlabContentSeeder::class)->run();
     }
 }
