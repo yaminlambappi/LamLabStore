@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'insights_enabled' => env('INSIGHTS_ENABLED', false),
+    'insights_enabled' => env('INSIGHTS_ENABLED', true),
     'engineer_availability_line' => env('ENGINEER_AVAILABILITY_LINE'),
     'project_inquiries_to' => 'connect@lamlab.me',
 
