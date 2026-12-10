@@ -12,7 +12,7 @@
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="shortcut icon" href="{{ asset("img/favicon.ico") }}" />
+    <link rel="icon" href="{{ asset('img/logo.svg') }}" type="image/svg+xml">
     <!--begin::Vendor Stylesheets(used for this page only)-->
     @stack('vendor_styles')
     @yield('datatable_styles')
