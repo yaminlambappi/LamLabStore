@@ -487,7 +487,7 @@ class LamlabContentSeeder
 
         return $current === ''
             || str_ends_with($current, '@example.com')
-            || $current === 'hello@lamlab.me';
+            || $current === 'connect@lamlab.me';
     }
 
     /**
