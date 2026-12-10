@@ -106,20 +106,69 @@
     @endif
 
     @if ($experience->isNotEmpty())
-        <section class="scene method" data-palette="ink" data-scene="pinch" data-scene-shape="0 110 0 0" data-scene-tone="1 0.7" aria-labelledby="experience-heading">
+        <section class="scene experience-scene" data-palette="ink" data-scene="pinch" data-scene-shape="0 110 0 0" data-scene-tone="1 0.7" aria-labelledby="experience-heading">
             <div class="container-page">
-                <p class="eyebrow">Career</p>
-                <h2 id="experience-heading" class="chapter-title">Experience</h2>
-                <ol class="method-track experience-track">
+                <header class="experience-head">
+                    <p class="eyebrow">Career</p>
+                    <h2 id="experience-heading" class="chapter-title">Experience</h2>
+                </header>
+                <ol class="experience-ledger">
                     @foreach ($experience as $job)
-                        <li>
-                            <span class="method-node" data-anchor aria-hidden="true"></span>
-                            <span class="mono">{{ $job->period() }}</span>
-                            <h3>{{ $job->position }}</h3>
-                            <p>{{ $job->company }} · {{ \App\Models\WorkExperience::TYPES[$job->employment_type] ?? $job->employment_type }}</p>
-                            @if ($job->responsibilities)<p class="whitespace-pre-line">{{ $job->responsibilities }}</p>@endif
-                            @if ($job->achievements)<p class="whitespace-pre-line">{{ $job->achievements }}</p>@endif
-                            @if ($job->technologies)<p class="mono">{{ implode(', ', $job->technologies) }}</p>@endif
+                        @php
+                            $responsibilities = $job->responsibilityLines();
+                            $achievements = $job->achievementLines();
+                            $employmentType = \App\Models\WorkExperience::TYPES[$job->employment_type] ?? $job->employment_type;
+                        @endphp
+                        <li class="experience-item" data-anchor>
+                            <div class="experience-meta">
+                                <div class="experience-period-row">
+                                    <span class="experience-index mono">{{ sprintf('%02d', $loop->iteration) }}</span>
+                                    <span class="experience-period mono">{{ $job->period() }}</span>
+                                    @if ($job->is_current)
+                                        <span class="experience-badge mono">Current</span>
+                                    @endif
+                                </div>
+                                <p class="experience-company">{{ $job->company }}</p>
+                                @if ($employmentType)
+                                    <p class="experience-type mono">{{ $employmentType }}</p>
+                                @endif
+                            </div>
+
+                            <div class="experience-body">
+                                <h3 class="experience-role">{{ $job->position }}</h3>
+
+                                @if ($responsibilities !== [])
+                                    <div class="experience-group">
+                                        @if ($achievements !== [])
+                                            <h4 class="experience-label mono">Responsibilities</h4>
+                                        @endif
+                                        <ul @class(['experience-bullets', 'is-two-col' => count($responsibilities) >= 5])>
+                                            @foreach ($responsibilities as $line)
+                                                <li>{{ $line }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                @if ($achievements !== [])
+                                    <div class="experience-group">
+                                        <h4 class="experience-label mono">Key achievements</h4>
+                                        <ul @class(['experience-bullets', 'is-two-col' => count($achievements) >= 5])>
+                                            @foreach ($achievements as $line)
+                                                <li>{{ $line }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                @if (! empty($job->technologies))
+                                    <ul class="experience-tech" aria-label="Technologies used">
+                                        @foreach ($job->technologies as $tech)
+                                            <li class="mono">{{ $tech }}</li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
                         </li>
                     @endforeach
                 </ol>

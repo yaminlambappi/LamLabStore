@@ -42,4 +42,37 @@ class WorkExperience extends Model
 
         return trim($start . ($end ? ' — ' . $end : ''));
     }
+
+    /**
+     * @return list<string>
+     */
+    public function responsibilityLines(): array
+    {
+        return self::parseBulletLines($this->responsibilities);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function achievementLines(): array
+    {
+        return self::parseBulletLines($this->achievements);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function parseBulletLines(?string $text): array
+    {
+        if (! is_string($text) || trim($text) === '') {
+            return [];
+        }
+
+        $lines = preg_split('/\r\n|\r|\n/', $text) ?: [];
+
+        return array_values(array_filter(array_map(
+            static fn (string $line): string => trim((string) preg_replace('/^\s*[-•*]\s*/u', '', $line)),
+            $lines,
+        ), static fn (string $line): bool => $line !== ''));
+    }
 }
