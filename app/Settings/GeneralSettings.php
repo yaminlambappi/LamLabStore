@@ -56,4 +56,20 @@ class GeneralSettings extends Settings
     {
         return $this->notification_email ?: ($this->contact_email ?: config('mail.from.address'));
     }
+
+    public function logoUrl(): string
+    {
+        return $this->logo_path
+            ? route('storefront.mark', hash('sha256', $this->logo_path))
+            : asset('img/logo.svg');
+    }
+
+    public static function faviconUrl(): string
+    {
+        try {
+            return app(self::class)->logoUrl();
+        } catch (\Throwable) {
+            return asset('img/logo.svg');
+        }
+    }
 }

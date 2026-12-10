@@ -4,12 +4,15 @@
     <!--begin::Logo-->
     <div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
         <!--begin::Logo image-->
-        <a href="{{ route('dashboard') }}" class="d-flex align-items-center text-decoration-none">
-            <span class="app-sidebar-logo-default d-flex align-items-center">
-                <img alt="Logo" src="{{ asset('img/logo.svg') }}" class="h-35px me-3" />
+        @php
+            $sidebarLogo = \App\Settings\GeneralSettings::faviconUrl();
+        @endphp
+        <a href="{{ route('dashboard') }}" class="app-sidebar-brand text-decoration-none">
+            <span class="app-sidebar-logo-default">
+                <img alt="{{ config('app.name') }}" src="{{ $sidebarLogo }}" class="h-35px app-sidebar-brand-img" />
                 <span class="text-white fw-bold fs-4">{{ config('app.name') }}</span>
             </span>
-            <img alt="Logo" src="{{ asset('img/logo.svg') }}" class="h-30px app-sidebar-logo-minimize" />
+            <img alt="{{ config('app.name') }}" src="{{ $sidebarLogo }}" class="h-30px app-sidebar-logo-minimize app-sidebar-brand-img" />
         </a>
         <!--end::Logo image-->
         <!--begin::Sidebar toggle-->

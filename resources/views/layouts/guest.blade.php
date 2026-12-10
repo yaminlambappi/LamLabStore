@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>@yield('title') | {{ config('app.name') }}</title>
-    <link rel="icon" href="{{ asset('img/logo.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ \App\Settings\GeneralSettings::faviconUrl() }}">
     @vite('resources/css/access.css')
 </head>
 <body class="studio-access">

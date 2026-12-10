@@ -8,7 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#24281c">
     @include('storefront.partials.seo', ['seo' => $seo ?? \App\Support\Seo::make()])
-    <link rel="icon" href="{{ asset('img/logo.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ \App\Settings\GeneralSettings::faviconUrl() }}">
     @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/css/layout-fixes.css', 'resources/js/storefront.js'])
     @unless ($private ?? false)
         @include('storefront.partials.analytics')

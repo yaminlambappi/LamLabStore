@@ -220,6 +220,25 @@ html[data-bs-theme=dark] {
     background: repeating-linear-gradient(118deg, transparent 0 5px, #c9ee1910 5px 6px) right / 26% 100% no-repeat;
 }
 #kt_app_sidebar_toggle { background: #313c28; border: 1px solid #687753; }
+.app-sidebar-brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+}
+.app-sidebar-logo-default {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    white-space: nowrap;
+}
+.app-sidebar-brand-img {
+    width: auto;
+    max-width: 38px;
+    object-fit: contain;
+    border-radius: .35rem;
+    flex-shrink: 0;
+}
 #kt_app_sidebar_menu { padding: .3rem; }
 #kt_app_sidebar_menu > .menu-item { position: relative; padding-bottom: .4rem; }
 #kt_app_sidebar_menu > .menu-item > .menu-link {
@@ -264,9 +283,37 @@ html[data-bs-theme=dark] {
 #kt_app_sidebar_menu .menu-sub .active { background: #303c25; box-shadow: none; }
 #kt_app_sidebar_menu .active .menu-bullet, #kt_app_sidebar_menu .active .bullet { background: #c9ee19; }
 @media (min-width: 992px) {
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_logo {
+        justify-content: center;
+        padding-inline: 0 !important;
+    }
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) .app-sidebar-logo-default {
+        display: none;
+    }
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) .app-sidebar-logo-minimize {
+        display: inline-block;
+    }
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu_wrapper,
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu_scroll,
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu_scroll {
+        margin-inline: 0 !important;
+        padding-inline: .45rem;
+    }
     [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu > .menu-item > .menu-link {
         justify-content: center;
         padding-inline: 0;
         gap: 0;
+    }
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu .menu-title,
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu .menu-arrow,
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_menu .menu-sub {
+        display: none;
+    }
+    [data-kt-app-sidebar-minimize="on"] #kt_app_sidebar:not(:hover) #kt_app_sidebar_footer {
+        padding-inline: .75rem !important;
     }
 }
