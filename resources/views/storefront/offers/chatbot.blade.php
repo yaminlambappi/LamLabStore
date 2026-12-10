@@ -29,7 +29,7 @@
             @else
                 <p class="service-price">{{ \App\Support\LamLabChatbot::UNAVAILABLE }}</p>
             @endif
-            <a class="text-link" href="{{ route('storefront.inquiry') }}">Start a project</a>
+            <a class="text-link" href="{{ route('storefront.inquiry') }}">Book a free 20-minute call</a>
         </div>
     </div>
 </section>

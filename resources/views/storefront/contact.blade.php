@@ -19,6 +19,7 @@
         <form method="POST" action="{{ route('storefront.contact.store') }}" class="brief-form space-y-5" id="studio-message" novalidate data-loading-form>
             @csrf
             <input type="hidden" name="form_token" value="{{ $formToken }}">
+            <input type="hidden" name="source_page" value="{{ old('source_page', $sourcePage) }}">
             <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
             <h2 class="sheet-title">Your message</h2>
@@ -32,6 +33,11 @@
                     <label for="email" class="eyebrow">Email</label>
                     <input id="email" type="email" name="email" value="{{ old('email') }}" required maxlength="190" autocomplete="email" class="input" {!! $field('email') !!}>
                     @error('email')<p id="email-error" class="field-error"><x-storefront.icon name="alert" class="h-4 w-4" />{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="phone" class="eyebrow">Phone or WhatsApp <span class="normal-case tracking-normal">(optional)</span></label>
+                    <input id="phone" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel" class="input" {!! $field('phone') !!}>
+                    @error('phone')<p id="phone-error" class="field-error"><x-storefront.icon name="alert" class="h-4 w-4" />{{ $message }}</p>@enderror
                 </div>
             </div>
 
@@ -55,8 +61,23 @@
                     @error('subject')<p id="subject-error" class="field-error"><x-storefront.icon name="alert" class="h-4 w-4" />{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="order_reference" class="eyebrow">Order reference <span class="normal-case tracking-normal">(optional)</span></label>
-                    <input id="order_reference" name="order_reference" value="{{ old('order_reference') }}" maxlength="60" placeholder="LL-…" class="input">
+                    <label for="service_name" class="eyebrow">Which service do you need?</label>
+                    <select id="service_name" name="service_name" class="input">
+                        <option value="">Not sure yet</option>
+                        @foreach ($services as $service)
+                            <option value="{{ $service->name }}" @selected(old('service_name', $prefilledService) === $service->name)>{{ $service->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label for="budget" class="eyebrow">Budget range <span class="normal-case tracking-normal">(optional)</span></label>
+                    <select id="budget" name="budget" class="input">
+                        <option value="">Prefer not to say</option>
+                        @foreach (\App\Models\ProjectLead::BUDGETS as $value => $label)
+                            @continue($value === 'under_5k')
+                            <option value="{{ $value }}" @selected(old('budget') === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
             <div>
@@ -81,9 +102,10 @@
                     <h2>Before you write</h2>
                     <ul class="desk-list">
                         <li><a href="{{ route('storefront.faq') }}">Read the FAQ</a> for quick answers.</li>
-                        <li>Need something built? <a href="{{ route('storefront.inquiry') }}">Start a project</a>.</li>
+                        <li>Need something built? <a href="{{ route('storefront.inquiry') }}">Book a free 20-minute call</a>.</li>
                         <li>For a service question, name the service and give a short description of the work.</li>
                     </ul>
+                    @include('storefront.partials.direct-contact')
                 </div>
                 @if ($store->support_email || $store->contact_email || $store->support_hours || $store->support_response_time)
                     <div class="desk-plate">

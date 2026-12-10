@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Storefront;
 
 use App\Models\ContactEnquiry;
+use App\Models\ProjectLead;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -18,9 +19,13 @@ class ContactRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email:rfc', 'max:190'],
+            'phone' => ['nullable', 'string', 'max:40'],
             'type' => ['required', Rule::in(array_keys(ContactEnquiry::TYPES))],
             'subject' => ['required', 'string', 'min:3', 'max:200'],
             'order_reference' => ['nullable', 'string', 'max:60'],
+            'service_name' => ['nullable', 'string', 'max:180'],
+            'budget' => ['nullable', Rule::in(array_keys(ProjectLead::BUDGETS))],
+            'source_page' => ['nullable', 'string', 'max:300'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
             // Spam traps: a hidden field humans leave empty, and an encrypted render timestamp.
             'website' => ['nullable', 'string', 'max:0'],

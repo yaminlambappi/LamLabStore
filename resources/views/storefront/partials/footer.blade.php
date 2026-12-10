@@ -9,6 +9,7 @@
             <span>&copy; {{ date('Y') }} {{ $store->brand_name }}</span>
             <nav aria-label="Footer">
                 <a href="{{ route('storefront.offers.index') }}">Offers</a>
+                @if (in_array('how-we-work', $publishedPages, true))<a href="{{ url('/how-we-work') }}">How we work</a>@endif
                 <a href="{{ route('storefront.faq') }}">FAQ</a>
                 @if(in_array('support', $publishedPages,true))<a href="{{ url('/support') }}">Support</a>@endif
                 @if($navHasPosts)<a href="{{ route('storefront.blog.index') }}">Insights</a>@endif

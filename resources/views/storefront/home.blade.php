@@ -39,6 +39,9 @@
                 @endforeach
                 @if ($ending)<span class="origin-line"><em>{{ $ending }}</em></span>@endif
             </h1>
+            @if ($studioCopy['brand_line'] ?? null)
+                <p class="origin-brand">{{ $studioCopy['brand_line'] }}</p>
+            @endif
         </div>
         <div class="origin-foot">
             <div class="origin-brief">
@@ -55,35 +58,17 @@
         </div>
     </section>
 
-    @include('storefront.partials.offer-lanes', ['number' => ++$chapter, 'carousel' => true])
-    @if ($clips)
-        <section class="scene exhibition" aria-labelledby="samples-heading">
-            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
-            <div class="container-page">
-                <h2 class="chapter-title" id="samples-heading">Sample work</h2>
-                @include('storefront.demos.tiles', ['clips' => array_slice($clips, 0, 3)])
-                <a class="text-link" href="{{ route('storefront.demos') }}">All sample work</a>
-            </div>
-        </section>
-    @endif
-
-    <section class="scene method" data-palette="ink" data-scene="pinch" data-scene-shape="0 120 0 0" data-scene-shape-sm="1 56 0 0" data-scene-tone="1 0.8" aria-labelledby="process-heading">
+    <section id="problem" class="scene reasons" data-palette="paper" aria-labelledby="problem-heading">
         <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
         <div class="container-page">
-            <header class="method-head">
-                <p class="eyebrow">Method</p>
-                <h2 id="process-heading" class="chapter-title">{{ $studioCopy['method_title'] }}</h2>
+            <header class="reasons-head">
+                <p class="eyebrow">The problem</p>
+                <h2 id="problem-heading" class="chapter-title">{{ $studioCopy['problem_title'] }}</h2>
             </header>
-            <ol class="method-track">
-                @foreach ($studio->process_steps ?? [] as $step)
-                    <li>
-                        <span class="method-node" data-anchor aria-hidden="true"></span>
-                        <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
-                        <h3>{{ $step['title'] }}</h3>
-                        <p>{{ $step['body'] }}</p>
-                    </li>
-                @endforeach
-            </ol>
+            <div class="works-note">
+                <p>{{ $studioCopy['problem_body'] }}</p>
+                <p>{{ $studioCopy['stakes_body'] }}</p>
+            </div>
         </div>
     </section>
 
@@ -118,7 +103,7 @@
                                     @if ($image = $service->imageUrl())
                                         <img class="service-panel-image" src="{{ $image }}" alt="" width="960" height="540" loading="lazy" decoding="async">
                                     @else
-                                        <x-storefront.service-symbol :category="$category->slug" />
+                                        <x-storefront.service-symbol :category="$service->icon ?: $category->slug" />
                                     @endif
                                 </div>
                                 <div class="service-panel-shade">
@@ -127,6 +112,9 @@
                                         <p class="eyebrow">{{ $category->name }}</p>
                                         <h3>{{ $service->name }}</h3>
                                         <p class="service-panel-summary">{{ $service->summary }}</p>
+                                        @if ($service->is_price_public && $service->price_note)
+                                            <p class="service-panel-summary">{{ $service->price_note }}</p>
+                                        @endif
                                         <a class="service-panel-link" href="{{ $service->url() }}">Explore service <span aria-hidden="true">↗</span></a>
                                     </div>
                                 </div>
@@ -136,6 +124,61 @@
                     </div>
                     @include('storefront.partials.gallery-controls', ['item' => 'service'])
                 </div>
+            </div>
+        </section>
+    @endif
+
+    <section id="start-here" class="scene reasons" data-palette="paper" aria-labelledby="router-heading">
+        <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+        <div class="container-page">
+            <header class="reasons-head">
+                <p class="eyebrow">Start here</p>
+                <h2 id="router-heading" class="chapter-title">{{ $studioCopy['router_title'] }}</h2>
+            </header>
+            <ol class="reason-list">
+                @foreach ([1, 2, 3] as $router)
+                    <li>
+                        <span class="reason-node" data-anchor aria-hidden="true">{{ sprintf('%02d', $router) }}</span>
+                        <h3><a href="{{ url($studioCopy['router_url_'.$router]) }}">{{ $studioCopy['router_q'.$router] }}</a></h3>
+                        <p>{{ $studioCopy['router_a'.$router] }}</p>
+                    </li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+
+    <section class="scene method" data-palette="ink" data-scene="pinch" data-scene-shape="0 120 0 0" data-scene-shape-sm="1 56 0 0" data-scene-tone="1 0.8" aria-labelledby="process-heading">
+        <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+        <div class="container-page">
+            <header class="method-head">
+                <p class="eyebrow">Method</p>
+                <h2 id="process-heading" class="chapter-title">{{ $studioCopy['method_title'] }}</h2>
+            </header>
+            <ol class="method-track">
+                @foreach ($studio->process_steps ?? [] as $step)
+                    <li>
+                        <span class="method-node" data-anchor aria-hidden="true"></span>
+                        <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
+                        <h3>{{ $step['title'] }}</h3>
+                        <p>{{ $step['body'] }}</p>
+                        @if (! empty($step['timeframe']))<p class="mono">{{ $step['timeframe'] }}</p>@endif
+                    </li>
+                @endforeach
+            </ol>
+            @if (in_array('how-we-work', $publishedPages, true))
+                <a class="text-link" href="{{ url('/how-we-work') }}">How we work</a>
+            @endif
+        </div>
+    </section>
+
+    @include('storefront.partials.offer-lanes', ['number' => ++$chapter, 'carousel' => true])
+    @if ($clips)
+        <section class="scene exhibition" aria-labelledby="samples-heading">
+            <span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', ++$chapter) }}</span>
+            <div class="container-page">
+                <h2 class="chapter-title" id="samples-heading">Sample work</h2>
+                @include('storefront.demos.tiles', ['clips' => array_slice($clips, 0, 3)])
+                <a class="text-link" href="{{ route('storefront.demos') }}">All sample work</a>
             </div>
         </section>
     @endif

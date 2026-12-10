@@ -19,7 +19,9 @@ class ProjectInquiryRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email:rfc', 'max:190'],
+            'phone' => ['nullable', 'string', 'max:40'],
             'company' => ['nullable', 'string', 'max:180'],
+            'source_page' => ['nullable', 'string', 'max:300'],
             'service_id' => ['nullable', 'integer', 'exists:services,id'],
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'budget' => ['nullable', Rule::in(array_keys(ProjectLead::BUDGETS))],

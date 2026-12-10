@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Content\LamlabContentSeeder;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -12,27 +13,28 @@ beforeEach(function () {
         'storefront_launch.chatbot.api_key' => 'test-key',
         'storefront_launch.chatbot.daily_cap' => 200,
     ]);
+    app(LamlabContentSeeder::class)->run();
     Http::preventStrayRequests();
     Http::fake([
         'generativelanguage.googleapis.com/*' => Http::response([
-            'candidates' => [['content' => ['parts' => [['text' => '"website-chatbot"']]]]],
+            'candidates' => [['content' => ['parts' => [['text' => '"starter-stack"']]]]],
         ]),
     ]);
 });
 
 it('only adds the widget to the chatbot offer and keeps the key server-side', function () {
-    $this->get('/offers/website-chatbots')->assertOk()->assertSee('Your question')->assertDontSee('test-key');
-    $this->get('/offers/ai-video-trailers')->assertDontSee('Your question');
+    $this->get('/services/ai-chat-agent')->assertOk()->assertSee('Your question')->assertDontSee('test-key');
+    $this->get('/services/ai-promo-video')->assertOk()->assertDontSee('Your question');
     $this->get('/')->assertDontSee('Your question');
 
-    $this->postJson(route('storefront.chatbot'), ['message' => 'What does a website chatbot cost?'])
+    $this->postJson(route('storefront.chatbot'), ['message' => 'What does the starter stack cost?'])
         ->assertOk()->assertJsonPath('start_url', route('storefront.inquiry'))
-        ->assertJsonPath('message', fn (string $message) => str_contains($message, '$450 setup + $49/month'));
+        ->assertJsonPath('message', fn (string $message) => str_contains($message, '$549'));
 
     Http::assertSent(fn (Request $request) => $request->hasHeader('x-goog-api-key', 'test-key')
         && $request['generationConfig']['maxOutputTokens'] === 300
         && $request['contents'][0]['role'] === 'user'
-        && str_contains(json_decode($request['systemInstruction']['parts'][1]['text'], true)['website-chatbot']['reply'], '$450 setup + $49/month'));
+        && str_contains(json_decode($request['systemInstruction']['parts'][1]['text'], true)['starter-stack']['reply'], '$549'));
 });
 
 it('requires CSRF and validates the 300-character input limit', function () {
@@ -47,7 +49,7 @@ it('requires CSRF and validates the 300-character input limit', function () {
 
 it('returns an inquiry link while the demo is disabled', function () {
     config(['storefront_launch.chatbot.enabled' => false]);
-    $this->get('/offers/website-chatbots')->assertOk()
+    $this->get('/services/ai-chat-agent')->assertOk()
         ->assertSee('The chatbot demo is unavailable right now')->assertDontSee('Your question');
     $this->postJson(route('storefront.chatbot'), ['message' => 'Hi'])
         ->assertStatus(503)->assertJsonPath('start_url', route('storefront.inquiry'));

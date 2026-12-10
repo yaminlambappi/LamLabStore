@@ -8,6 +8,8 @@ use App\Mail\ContactEnquiryAcknowledgementMail;
 use App\Mail\ContactEnquiryReceivedMail;
 use App\Models\ContactEnquiry;
 use App\Models\Customer;
+use App\Models\Service;
+use App\Models\StudioSetting;
 use App\Services\CustomerMailer;
 use App\Settings\GeneralSettings;
 use App\Support\Seo;
@@ -20,7 +22,16 @@ class ContactController extends Controller
 {
     public function show()
     {
-        $seo = Seo::make('Contact', 'Questions about a product, licensing or a purchase? Get in touch with LamLab.')
+        $copy = StudioSetting::publicCopy();
+        $services = Service::published()->orderBy('sort_order')->get();
+        $requested = request('service');
+        $prefilledService = old('service_name');
+        if (! filled($prefilledService) && filled($requested)) {
+            $prefilledService = ctype_digit((string) $requested)
+                ? $services->firstWhere('id', (int) $requested)?->name
+                : $services->firstWhere('slug', $requested)?->name;
+        }
+        $seo = Seo::make($copy['contact_seo_title'] ?? 'Contact', $copy['contact_seo_description'] ?? 'Book a free 20-minute call with LamLab, or send a message about a project.')
             ->canonical(route('storefront.contact'))
             ->breadcrumbs([['Home', route('storefront.home')], ['Contact', route('storefront.contact')]]);
 
@@ -28,6 +39,9 @@ class ContactController extends Controller
             'seo' => $seo,
             'types' => ContactEnquiry::TYPES,
             'formToken' => encrypt((string) time()),
+            'services' => $services,
+            'prefilledService' => $prefilledService,
+            'sourcePage' => is_string(request('from')) ? Str::limit(request('from'), 300, '') : null,
         ]);
     }
 
@@ -50,6 +64,10 @@ class ContactController extends Controller
             'type' => $request->input('type'),
             'subject' => $request->input('subject'),
             'order_reference' => $request->input('order_reference'),
+            'phone' => $request->input('phone'),
+            'service_name' => $request->input('service_name'),
+            'budget' => $request->input('budget'),
+            'source_page' => $request->input('source_page'),
             'message' => $request->input('message'),
             'status' => $spam ? 'spam' : 'new',
             'ip_address' => $request->ip(),
@@ -61,7 +79,12 @@ class ContactController extends Controller
         }
 
         try {
-            if ($to = $settings->notificationAddress()) {
+            $to = $settings->notificationAddress();
+            if (! $to || str_ends_with(strtolower($to), '@example.com')) {
+                $fallback = config('storefront_launch.project_inquiries_to');
+                $to = is_string($fallback) && $fallback !== '' ? $fallback : $to;
+            }
+            if ($to) {
                 Mail::to($to)->queue(new ContactEnquiryReceivedMail($enquiry));
             }
             $mailer->send($email, new ContactEnquiryAcknowledgementMail($enquiry), 'enquiry_acknowledgement', $enquiry->customer, $enquiry);

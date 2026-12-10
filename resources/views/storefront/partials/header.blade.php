@@ -3,6 +3,7 @@
         ['label' => 'Offers', 'url' => route('storefront.offers.index'), 'active' => request()->routeIs('storefront.offers.*')],
         $navHasDemos ? ['label' => 'Demos', 'url' => route('storefront.demos'), 'active' => request()->routeIs('storefront.demos')] : null,
         ['label' => 'Services', 'url' => route('storefront.services.index'), 'active' => request()->routeIs('storefront.services.*')],
+        in_array('how-we-work', $publishedPages, true) ? ['label' => 'How we work', 'url' => url('/how-we-work'), 'active' => request()->is('how-we-work')] : null,
         ['label' => 'Portfolio', 'url' => route('storefront.portfolio'), 'active' => request()->routeIs('storefront.portfolio*')],
         in_array('about', $publishedPages, true) ? ['label' => 'About', 'url' => url('/about'), 'active' => request()->is('about', 'pages/about')] : null,
         ['label' => 'Contact', 'url' => route('storefront.contact'), 'active' => request()->routeIs('storefront.contact')],
@@ -23,7 +24,7 @@
             <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause motion" hidden>
                 <span class="motion-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </button>
-            <a class="transmit transmit-sm header-cta" href="{{ route('storefront.inquiry') }}"><span>Start a project</span><i aria-hidden="true"></i></a>
+            <a class="transmit transmit-sm header-cta" href="{{ route('storefront.inquiry') }}"><span>{{ $studioCopy['nav_cta'] ?? 'Book a call' }}</span><i aria-hidden="true"></i></a>
             <button type="button" class="nav-toggle" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                 <span data-nav-open aria-hidden="true">Index</span>
                 <span data-nav-close class="hidden" aria-hidden="true">Close</span>
@@ -38,7 +39,7 @@
             @endforeach
         </ol>
         <div class="mobile-index-foot">
-            <a class="transmit" href="{{ route('storefront.inquiry') }}"><span>Start a project</span><i aria-hidden="true"></i></a>
+            <a class="transmit" href="{{ route('storefront.inquiry') }}"><span>{{ $studioCopy['nav_cta'] ?? 'Book a call' }}</span><i aria-hidden="true"></i></a>
             <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false" aria-label="Pause motion" hidden>
                 <span class="motion-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 <span class="motion-label" data-motion-label>Motion on</span>

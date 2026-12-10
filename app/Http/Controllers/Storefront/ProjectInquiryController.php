@@ -8,6 +8,7 @@ use App\Mail\ProjectLeadAcknowledgementMail;
 use App\Mail\ProjectLeadReceivedMail;
 use App\Models\ProjectLead;
 use App\Models\Service;
+use App\Models\StudioSetting;
 use App\Support\OfferCatalog;
 use App\Support\Seo;
 use Illuminate\Http\RedirectResponse;
@@ -20,16 +21,21 @@ class ProjectInquiryController extends Controller
 {
     public function show()
     {
-        $seo = Seo::make('Start a project', 'Tell LamLab what you need built. Engagements are scoped and quoted in writing.')
+        $copy = StudioSetting::publicCopy();
+        $seo = Seo::make($copy['inquiry_seo_title'] ?? 'Book a free 20-minute call', $copy['inquiry_seo_description'] ?? 'Tell LamLab what is stuck. Engagements are scoped and priced in writing.')
             ->canonical(route('storefront.inquiry'))
-            ->breadcrumbs([['Home', route('storefront.home')], ['Start a project', route('storefront.inquiry')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], ['Book a call', route('storefront.inquiry')]]);
+
+        $services = Service::published()->orderBy('sort_order')->get();
 
         return view('storefront.inquiry', [
             'assistantBrief' => Str::isUuid(request()->query('assistant')) ? Cache::get('assistant:draft:' . session()->getId() . ':' . request()->query('assistant'), '') : '',
             'seo' => $seo,
-            'services' => Service::published()->orderBy('sort_order')->get(),
+            'services' => $services,
             'packages' => OfferCatalog::packages(),
             'formToken' => encrypt((string) time()),
+            'selectedServiceId' => $this->selectedServiceId($services),
+            'sourcePage' => $this->sourcePage(),
         ]);
     }
 
@@ -49,7 +55,9 @@ class ProjectInquiryController extends Controller
         $lead = ProjectLead::create([
             'name' => $request->input('name'),
             'email' => $request->input('email'),
+            'phone' => $request->input('phone'),
             'company' => $request->input('company'),
+            'source_page' => $request->input('source_page'),
             'service_id' => $service?->id,
             'service_name' => $service?->name,
             'description' => $request->input('description'),
@@ -86,5 +94,36 @@ class ProjectInquiryController extends Controller
         }
 
         return $success;
+    }
+
+    private function selectedServiceId($services): ?int
+    {
+        $old = old('service_id');
+        if (filled($old)) {
+            return (int) $old;
+        }
+        $requested = request('service');
+        if (! filled($requested)) {
+            return null;
+        }
+        if (ctype_digit((string) $requested)) {
+            return (int) $requested;
+        }
+
+        return $services->firstWhere('slug', $requested)?->id;
+    }
+
+    private function sourcePage(): ?string
+    {
+        $from = request('from');
+        if (is_string($from) && (str_starts_with($from, '/') || str_starts_with($from, url('/')))) {
+            return Str::limit($from, 300, '');
+        }
+        $referer = request()->headers->get('referer');
+        if (is_string($referer) && str_starts_with($referer, url('/'))) {
+            return Str::limit(parse_url($referer, PHP_URL_PATH) ?: $referer, 300, '');
+        }
+
+        return null;
     }
 }

@@ -24,7 +24,10 @@ class HomeController extends Controller
             ->with(['services' => fn ($query) => $query->published()->orderBy('sort_order')])
             ->get()
             ->filter(fn ($category) => $category->services->isNotEmpty());
-        $startingPrice = collect(OfferCatalog::packages())->min('price');
+        $startingPrice = collect(OfferCatalog::packages())
+            ->filter(fn (array $package) => (int) ($package['price'] ?? 0) > 0)
+            ->min('price');
+        $foundingSpots = (int) $studio?->founding_spots_remaining;
         $clips = DemoGallery::clips();
 
         $seo = Seo::make($studio?->seo_title, $studio?->seo_description ?: $seoSettings->default_description)
@@ -47,6 +50,6 @@ class HomeController extends Controller
                 'url' => route('storefront.home'),
             ]);
 
-        return view('storefront.home', compact('studio', 'clips', 'seo', 'startingPrice', 'bookingQuestions', 'serviceCategories'));
+        return view('storefront.home', compact('studio', 'clips', 'seo', 'startingPrice', 'bookingQuestions', 'serviceCategories', 'foundingSpots'));
     }
 }

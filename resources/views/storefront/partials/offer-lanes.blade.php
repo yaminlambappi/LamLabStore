@@ -5,7 +5,8 @@
     }
     $carousel = ($carousel ?? false) && count($offers) > 1;
     $offerCategories = collect($offers)->pluck('demo_category')->unique()->values();
-    $initialOfferSlug = array_key_exists('landing-pages', $offers) ? 'landing-pages' : array_key_first($offers);
+    $initialOfferSlug = array_key_exists('starter-stack', $offers) ? 'starter-stack' : array_key_first($offers);
+    $foundingSpots = $foundingSpots ?? (int) \App\Models\StudioSetting::query()->value('founding_spots_remaining');
 @endphp
 <section id="offers" class="scene works offer-gallery" data-palette="paper" aria-labelledby="offers-heading">
     @isset($number)<span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', $number) }}</span>@endisset
@@ -32,15 +33,19 @@
                             <p class="eyebrow offer-category"><span class="offer-category-dots" aria-hidden="true"><i></i><i></i></span>{{ $offer['demo_category'] }}</p>
                             <h3><a href="{{ route('storefront.offers.show', $pageSlug) }}">{{ $offer['title'] }}</a></h3>
                             <p>{{ $offer['summary'] }}</p>
+                            @if ($pageSlug === 'founding-client' && $foundingSpots > 0)
+                                <p class="mono">{{ $foundingSpots }} founding {{ \Illuminate\Support\Str::plural('spot', $foundingSpots) }} left</p>
+                            @endif
                         </div>
                         <div class="offer-packages">
                             @foreach ($offer['tiers'] as $key => $tier)
                                 <div class="offer-ticket">
                                     <span class="offer-ticket-symbol" aria-hidden="true">
                                         <x-storefront.service-symbol :category="match ($offer['demo_category']) {
-                                            'Chatbot', 'Promo video' => 'applied-ai',
-                                            'Web' => 'full-stack-web',
-                                            default => 'custom-software',
+                                            'Chatbot', 'Promo video', 'Bundle', 'Call', 'Founding' => 'ai-agents',
+                                            'Web', 'Media' => 'media',
+                                            'Rescue' => 'rescue',
+                                            default => 'software',
                                         }" />
                                     </span>
                                     <span class="offer-ticket-divider" aria-hidden="true"></span>

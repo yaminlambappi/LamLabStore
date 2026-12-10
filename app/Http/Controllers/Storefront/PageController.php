@@ -20,11 +20,17 @@ class PageController extends Controller
             ->noindex($preview)
             ->breadcrumbs([['Home', route('storefront.home')], [$page->title, $page->url()]]);
 
-        $studio = $slug === 'about' ? \App\Models\StudioSetting::query()->first() : null;
+        $studio = in_array($slug, ['about', 'how-we-work'], true) ? \App\Models\StudioSetting::query()->first() : null;
         $skills = $slug === 'about' && ($studio->show_skills ?? true)
             ? \App\Models\PortfolioSkill::visible()->get()->groupBy('category')
             : collect();
 
-        return view($slug === 'about' ? 'storefront.pages.about' : 'storefront.pages.show', compact('page', 'seo', 'preview', 'studio', 'skills'));
+        $view = match ($slug) {
+            'about' => 'storefront.pages.about',
+            'how-we-work' => 'storefront.pages.how-we-work',
+            default => 'storefront.pages.show',
+        };
+
+        return view($view, compact('page', 'seo', 'preview', 'studio', 'skills'));
     }
 }

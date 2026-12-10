@@ -4,7 +4,7 @@
 @section('room', 'offers')
 
 @section('content')
-    <x-storefront.catalog-hero eyebrow="Studio offers" title="Software & AI agents.">
+    <x-storefront.catalog-hero eyebrow="Software & AI Studio" title="Launch offers.">
         {{ $studioCopy['offers_intro'] }}
         <x-slot:actions>
             <a href="#offers" class="catalog-button">Explore packages <span aria-hidden="true">↓</span></a>
