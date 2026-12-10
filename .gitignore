@@ -4,6 +4,7 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/seed-backups/
 /vendor
 .env
 .env.backup

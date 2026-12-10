@@ -5,11 +5,15 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Testimonial;
+use App\Services\Content\LamlabContentSeeder;
 
 it('renders the agency homepage without a product catalogue', function () {
+    app(LamlabContentSeeder::class)->run();
+
     $this->get('/')->assertOk()
-        ->assertSee('Give your idea a working form.')
-        ->assertSee('Custom web app / API / AI system')
+        ->assertSee('Customers get an answer, even when you are closed.')
+        ->assertSee('Intelligence, Engineered.')
+        ->assertSee('Starter Stack')
         ->assertDontSee('Digital products')
         ->assertDontSee('What customers say')
         ->assertSee('application/ld+json', false);

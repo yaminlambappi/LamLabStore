@@ -30,7 +30,7 @@
             <nav class="about-contents" aria-label="On this page">
                 @if ($hasStudio)<a href="#studio"><span>The studio</span> <i aria-hidden="true">↓</i></a>@endif
                 @if ($hasSkills)<a href="#stack-heading"><span>Expertise</span> <i aria-hidden="true">↓</i></a>@endif
-                <a href="#about-close"><span>Start a project</span> <i aria-hidden="true">↓</i></a>
+                <a href="#about-close"><span>Book a call</span> <i aria-hidden="true">↓</i></a>
             </nav>
         </div>
     </header>
@@ -75,10 +75,10 @@
 
     <section class="scene about-inquiry" data-palette="ink" data-scene="signal" data-scene-shape="12 0.09 1.5 0.86" data-scene-tone="0.72 0.5" aria-labelledby="about-close">
         <div class="container-page">
-            <h2 id="about-close">Start a project</h2>
+            <h2 id="about-close">Book a free 20-minute call</h2>
             <div>
-                <p>Tell us what you need built. You will get a written scope and a price.</p>
-                <a href="{{ route('storefront.inquiry') }}" class="transmit"><span>Start a project</span><i aria-hidden="true"></i></a>
+                <p>Tell us what is stuck. You will get a written scope and a price if the work is a fit.</p>
+                <a href="{{ route('storefront.inquiry') }}" class="transmit"><span>Book a free 20-minute call</span><i aria-hidden="true"></i></a>
             </div>
         </div>
     </section>

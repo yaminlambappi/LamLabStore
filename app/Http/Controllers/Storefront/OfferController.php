@@ -3,24 +3,34 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
+use App\Models\StudioOffer;
+use App\Models\StudioSetting;
 use App\Settings\SeoSettings;
 use App\Support\DemoGallery;
 use App\Support\OfferCatalog;
 use App\Support\Seo;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class OfferController extends Controller
 {
     public function index(): View
     {
-        $seo = Seo::make('Offers and prices', 'Compare prices, delivery times and deliverables for LamLab services.')
+        $copy = StudioSetting::publicCopy();
+        $seo = Seo::make($copy['offers_seo_title'] ?? 'Launch offers', $copy['offers_seo_description'] ?? 'Compare LamLab launch offers, prices, and delivery times.')
             ->canonical(route('storefront.offers.index'));
+        $foundingSpots = (int) StudioSetting::query()->value('founding_spots_remaining');
 
-        return view('storefront.offers.index', compact('seo'));
+        return view('storefront.offers.index', compact('seo', 'foundingSpots'));
     }
 
-    public function show(string $slug, SeoSettings $seoSettings): View
+    public function show(string $slug, SeoSettings $seoSettings): View|RedirectResponse
     {
+        $legacy = StudioOffer::query()->where('slug', $slug)->first();
+        if ($legacy?->redirect_to && ! $legacy->is_published) {
+            return redirect($legacy->redirect_to, 301);
+        }
+
         $offer = OfferCatalog::pages()[$slug] ?? null;
         abort_if($offer === null, 404);
 

@@ -4,25 +4,37 @@ use App\Mail\ProjectLeadAcknowledgementMail;
 use App\Mail\ProjectLeadReceivedMail;
 use App\Models\Post;
 use App\Models\ProjectLead;
+use App\Models\Service;
+use App\Services\Content\LamlabContentSeeder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
-it('lists offers immediately after the hero with booking and detail links', function () {
+beforeEach(function () {
+    app(LamlabContentSeeder::class)->run();
+});
+
+it('lists launch offers after the problem and services, with public prices', function () {
     $response = $this->get('/')->assertOk()
-        ->assertSeeInOrder(['id="studio-title"', 'id="offers-heading"', 'AI promo video, 15s', '$149', '$249', '$450 setup + $49/month', '$400', 'from $1,500'], false)
-        ->assertSee(route('storefront.inquiry', ['offer' => 'sci-fi-teaser']), false)
-        ->assertSee(route('storefront.inquiry', ['offer' => 'custom-system']), false)
-        ->assertSee(route('storefront.offers.show', 'ai-video-trailers'), false)
+        ->assertSeeInOrder(['id="studio-title"', 'id="problem-heading"', 'id="services"', 'id="start-here"', 'id="process-heading"', 'id="offers-heading"'], false)
+        ->assertSee('Customers get an answer, even when you are closed.')
+        ->assertSee('Intelligence, Engineered.')
+        ->assertSee('Starter Stack')
+        ->assertSee('$549')
+        ->assertSee('$79')
+        ->assertSee('Free')
+        ->assertSee('15% off')
+        ->assertSee('5 founding spots left')
+        ->assertSee(route('storefront.inquiry', ['offer' => 'starter-stack']), false)
         ->assertSee('data-offer-carousel', false)
         ->assertSee('class="offer-object offer-slide is-active"', false)
         ->assertSee('data-service-slider', false)
-        ->assertSee('data-service-filter="all"', false)
-        ->assertSeeInOrder(['id="services"', 'class="service-panel is-active" data-service-panel', 'Backend and API engineering'], false)
-        ->assertSeeInOrder(['id="process-heading"', 'id="services"', 'Custom software development'], false);
+        ->assertSee('AI Chat Agent for your Website')
+        ->assertDontSee('$450')
+        ->assertDontSee('sci-fi-teaser');
 
     preg_match('/<article class="offer-object offer-slide is-active"[^>]*>(.*?)<\/article>/s', $response->getContent(), $activeOffer);
-    expect($activeOffer[1] ?? '')->toContain('Launch a landing page in 5 days');
+    expect($activeOffer[1] ?? '')->toContain('Starter Stack');
 });
 
 it('publishes each offer detail with metadata, five FAQs, payment terms and booking links', function (string $slug, string $title, string $package) {
@@ -39,15 +51,16 @@ it('publishes each offer detail with metadata, five FAQs, payment terms and book
     expect(substr_count($response->getContent(), 'class="disclosure-q"'))->toBe(5);
     $this->get('/sitemap.xml')->assertSee(route('storefront.offers.show', $slug), false);
 })->with([
-    ['ai-video-trailers', 'AI promo video for your launch', 'sci-fi-teaser'],
-    ['website-chatbots', 'Answer questions with a website AI chatbot', 'website-chatbot'],
-    ['landing-pages', 'Launch a landing page in 5 days', 'landing-page'],
-    ['custom-systems', 'Build a system for your workflow', 'custom-system'],
+    ['founding-client', 'Founding Client Offer', 'founding-client'],
+    ['starter-stack', 'Starter Stack', 'starter-stack'],
+    ['fix-it-fast', 'Fix It Fast', 'fix-single'],
+    ['discovery-call', 'Free 20-minute discovery call', 'discovery-call'],
 ]);
 
 it('links to configured payment instructions and rejects unknown offer pages', function () {
     config(['offers.payment_instructions_url' => 'https://example.com/instructions']);
-    $this->get('/offers/landing-pages')->assertOk()
+    $this->get('/offers/landing-pages')->assertRedirect('/services/web-applications');
+    $this->get('/offers/fix-it-fast')->assertOk()
         ->assertSee('https://example.com/instructions')
         ->assertDontSee('Payment details are sent with your written scope.');
     $this->get('/offers/unknown')->assertNotFound();
@@ -61,7 +74,7 @@ it('keeps the video gallery hidden until the video and poster are present', func
         'title' => 'Fixture clip',
         'description' => 'A short video used in the gallery test.',
         'duration' => '15s',
-        'category' => 'Promo video',
+        'category' => 'Bundle',
         'orientation' => 'portrait',
         'video' => $video,
         'poster' => $poster,
@@ -82,9 +95,9 @@ it('keeps the video gallery hidden until the video and poster are present', func
             ->assertSee('loading="lazy" preload="none" playsinline', false)
             ->assertSee('poster="' . asset('demos/' . $poster) . '"', false);
         $this->get('/demos?category=Chatbot')->assertDontSee('Fixture clip');
-        $this->get('/demos?category=Promo%20video')->assertSee('width="720" height="1280"', false);
-        $this->get('/offers/ai-video-trailers')->assertSee('Fixture clip')->assertDontSee('Free 10-second sample');
-        $this->get('/offers/website-chatbots')->assertDontSee('Fixture clip');
+        $this->get('/demos?category=Bundle')->assertSee('width="720" height="1280"', false);
+        $this->get('/offers/starter-stack')->assertSee('Fixture clip')->assertDontSee('Free 10-second sample');
+        $this->get('/offers/discovery-call')->assertDontSee('Fixture clip');
         $this->get('/')->assertSee(route('storefront.demos'))->assertSee('Fixture clip');
         $this->get('/sitemap.xml')->assertSee(route('storefront.demos'));
     } finally {
@@ -116,24 +129,31 @@ it('keeps the configured engineer line on the portfolio', function () {
 
 it('offers a comparison index and routes old library links to support', function () {
     $this->get('/offers')->assertOk()
-        ->assertSeeInOrder(['$450', '$400', '$1,500', '$149', '$249'])
+        ->assertSee('Launch offers.')
+        ->assertSee('$549')
+        ->assertSee('$79')
         ->assertDontSee('data-offer-carousel', false);
     $this->get('/account')->assertRedirect('/contact?type=support');
     $this->get('/account/library')->assertRedirect('/contact?type=support');
-    $this->get('/offers/custom-systems')->assertSee('Free 10-second workflow walkthrough on request');
-    $this->get('/start?offer=custom-system&sample=1')->assertSee('I would like a free 10-second sample.');
+    $this->get('/offers/fix-it-fast')->assertSee('Free 10-second workflow walkthrough on request');
+    $this->get('/start?offer=discovery-call&sample=1')->assertSee('I would like a free 10-second sample.');
+    $this->get('/offers/ai-video-trailers')->assertRedirect('/services/ai-promo-video');
+    $this->get('/services/ai-powered-solutions')->assertRedirect('/services/ai-chat-agent');
 });
 
 it('prefills the offer, saves the booking and queues both emails', function () {
     Mail::fake();
-    $this->get('/start?offer=website-chatbot')->assertOk()
-        ->assertSee('<option value="website-chatbot" selected>', false);
-    $this->get('/start?offer%5B%5D=website-chatbot')->assertOk()
-        ->assertDontSee('<option value="website-chatbot" selected>', false);
+    $chatAgent = Service::query()->where('slug', 'ai-chat-agent')->firstOrFail();
+    $this->get('/start?service=ai-chat-agent')->assertOk()
+        ->assertSee('value="' . $chatAgent->id . '" selected', false);
+    $this->get('/start?offer=discovery-call')->assertOk()
+        ->assertSee('<option value="discovery-call" selected>', false);
+    $this->get('/start?offer%5B%5D=discovery-call')->assertOk()
+        ->assertDontSee('<option value="discovery-call" selected>', false);
 
     $deadline = today()->addWeek()->toDateString();
     $this->post('/start', bookingInquiry([
-        'offer' => 'website-chatbot',
+        'offer' => 'discovery-call',
         'budget' => '250_499',
         'deadline' => $deadline,
         'reference_url' => 'https://example.com/brief',
@@ -141,8 +161,8 @@ it('prefills the offer, saves the booking and queues both emails', function () {
 
     $this->get('/start')->assertSee('Inquiry received');
     $lead = ProjectLead::sole();
-    expect($lead->offer_slug)->toBe('website-chatbot')
-        ->and($lead->offer_name)->toBe('Website AI chatbot')
+    expect($lead->offer_slug)->toBe('discovery-call')
+        ->and($lead->offer_name)->toBe('Discovery call')
         ->and($lead->budget)->toBe('250_499')
         ->and($lead->deadline)->toBe($deadline)
         ->and($lead->reference_url)->toBe('https://example.com/brief');

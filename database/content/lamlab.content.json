@@ -1,0 +1,737 @@
+{
+    "version": "2026-12-10.1",
+    "inbox": "hello@lamlab.me",
+    "prices": {
+        "chat_agent_setup": 299,
+        "chat_agent_monthly": 39,
+        "automation_starter": 199,
+        "automation_pro": 449,
+        "management_mvp": 799,
+        "web_app": 1200,
+        "discovery": 99,
+        "bug_single": 79,
+        "bug_sprint": 199,
+        "video_15": 149,
+        "video_30": 299,
+        "starter_stack": 549,
+        "founding_discount_percent": 15,
+        "founding_spots": 5
+    },
+    "studio": {
+        "hero_eyebrow": "Software & AI Studio",
+        "hero_title": "Customers get an answer, even when you are closed.",
+        "hero_body": "LamLab builds the chat agent, the automation, or the system your team has been running by hand. You get a written scope, a price you can see, and a first version you can use.",
+        "intro": "LamLab is a software and AI studio. We build chat agents, automations, management systems, web applications, custom software, rescues of broken projects, and short promotional videos for small businesses.",
+        "why_items": [
+            {
+                "title": "A written scope before any build",
+                "body": "You see what is included, what is not, the timeline, and the price before work starts."
+            },
+            {
+                "title": "You talk to the person who builds it",
+                "body": "The engineer who takes the call is the engineer who does the work. There is no handoff to an unnamed team."
+            },
+            {
+                "title": "Launch prices are on this site",
+                "body": "Small offers have a public starting price. Larger work is quoted in writing before you commit."
+            },
+            {
+                "title": "Proof comes after the work",
+                "body": "We do not publish quotes we do not have. Founding clients can approve an honest case study after delivery."
+            }
+        ],
+        "process_steps": [
+            {
+                "title": "Talk",
+                "body": "A free 20-minute call. You describe what is stuck. We say whether we can help, and what it would cost.",
+                "timeframe": "20 minutes"
+            },
+            {
+                "title": "Build",
+                "body": "We work from the written scope and show you progress before the finish. Small offers usually land within a week.",
+                "timeframe": "About a week for a small offer"
+            },
+            {
+                "title": "Launch",
+                "body": "You get the files, the access, and a short note on how to run it. Then it is yours to use.",
+                "timeframe": "The day it goes live"
+            }
+        ],
+        "cta_title": "Tell us what is stuck.",
+        "cta_body": "Twenty minutes is enough to name the problem and whether we can help. If we are a fit, you leave with a next step and a price.",
+        "cta_label": "Book a free 20-minute call",
+        "seo_title": "Software and AI for small businesses",
+        "seo_description": "LamLab builds AI chat agents, automations, and custom software for small businesses. Book a free 20-minute call.",
+        "page_copy": {
+            "brand_line": "Intelligence, Engineered.",
+            "payment_terms": "A 50% deposit starts the work. The balance is due on delivery. The single-issue rescue sprint is different: you pay after you see the fix working.",
+            "revision_policy": "Two revision rounds are included within the written scope. New requests are scoped separately.",
+            "offers_lead": "A small yes, with a price and a finish line.",
+            "offers_intro": "These are the fastest ways to start. If you already know the job, the service list is one page over.",
+            "method_title": "Talk, build, launch",
+            "why_title": "What you can count on",
+            "faq_title": "Before you book",
+            "problem_title": "The work is still waiting on you.",
+            "problem_body": "Visitors leave because nobody answered. Leads sit in a spreadsheet. The same emails go out by hand. A tool you already paid for is slow, half finished, or only one person knows how it runs.",
+            "stakes_body": "A missed reply is a customer who calls someone else. An hour of copy-paste is an hour you did not spend on the business. A broken booking page makes a real business look closed.",
+            "router_title": "Not sure where to start?",
+            "router_q1": "People ask the same questions on your site, and you are the one answering.",
+            "router_a1": "A chat agent can answer from your own information, capture the lead, and book the call.",
+            "router_url_1": "/services/ai-chat-agent",
+            "router_q2": "Your week disappears into follow-ups, data entry, and reports.",
+            "router_a2": "Start with one workflow. We automate the repeat, not the whole company.",
+            "router_url_2": "/services/ai-automation",
+            "router_q3": "Something you paid for is broken, slow, or abandoned.",
+            "router_a3": "A single fix can ship in a few days. You pay that sprint after you see it working.",
+            "router_url_3": "/services/bug-fix-rescue",
+            "nav_cta": "Book a call",
+            "services_title": "Pick the job you want finished.",
+            "services_lead": "Seven ways to start. Each one has a public starting price, or a clear way to get a quote.",
+            "services_cta": "Book a free 20-minute call",
+            "services_cta_body": "Walk through one task that slows the day down. That is enough to see where to start.",
+            "services_seo_title": "Services",
+            "services_seo_description": "AI chat agents, automations, management systems, web apps, custom software, project rescue, and promo videos from LamLab.",
+            "offers_seo_title": "Launch offers",
+            "offers_seo_description": "Founding client terms, the Starter Stack, a fix-it-fast sprint, and a free 20-minute call.",
+            "contact_title": "Book a free 20-minute call",
+            "contact_lead": "Send a note, or book the call. A name, an email, and what is stuck is enough.",
+            "contact_seo_title": "Contact",
+            "contact_seo_description": "Book a free 20-minute call with LamLab, or send a message about a project.",
+            "inquiry_title": "Book a free 20-minute call",
+            "inquiry_lead": "Tell us what should be different next month. We reply by email with a time, or with a straight answer if we are not the right fit.",
+            "inquiry_seo_title": "Book a free 20-minute call",
+            "inquiry_seo_description": "Tell LamLab what is stuck. Engagements are scoped and priced in writing.",
+            "portfolio_lead": "When you write to LamLab, this is the engineer who reads the brief and builds the work.",
+            "demos_lead": "Short samples of motion work. If one is close to what you need, bring it to the call.",
+            "footer_invitation": "Book a free 20-minute call"
+        }
+    },
+    "settings": {
+        "general": {
+            "tagline": "Intelligence, Engineered.",
+            "footer_text": "LamLab is a software and AI studio for small businesses.",
+            "tax_note": "Prices are in US dollars. Any tax is confirmed in the written scope."
+        },
+        "seo": {
+            "default_title": "Software and AI studio",
+            "default_description": "LamLab builds AI chat agents, automations, and custom software for small businesses."
+        },
+        "integrations": {
+            "newsletter_title": "Notes from the studio",
+            "newsletter_body": "Occasional notes on what we are building. No spam, and you can unsubscribe at any time."
+        },
+        "homepage": {
+            "hero_eyebrow": "Software & AI Studio",
+            "hero_title": "Customers get an answer, even when you are closed.",
+            "hero_subtitle": "Chat agents, automations, and custom software for small businesses. Book a free 20-minute call.",
+            "hero_primary_label": "Book a call",
+            "hero_secondary_label": "See services",
+            "why_title": "What you can count on",
+            "why_intro": "Written scope, a named engineer, and public prices for the launch offers.",
+            "quality_title": "Scope you can read",
+            "quality_body": "Every engagement lists what is included, what is not, and when you can use it.",
+            "support_title": "A real reply",
+            "support_body": "Questions about a project or a handoff get a reply from the studio, not a ticket queue.",
+            "cta_title": "Tell us what is stuck.",
+            "cta_body": "Twenty minutes is enough to see whether we can help.",
+            "cta_label": "Book a free 20-minute call",
+            "value_props": [
+                {"title": "A written scope", "body": "You see the price and the edges of the work before it starts."},
+                {"title": "One engineer", "body": "The person on the call is the person who builds the project."},
+                {"title": "Small offers, fast", "body": "A chat agent, a fix, or a short video can land within a week."}
+            ],
+            "why_items": [
+                {"title": "No invented proof", "body": "We publish a case study only after a client approves it."},
+                {"title": "You keep the work", "body": "Ownership of the delivered code is set in the agreement."}
+            ]
+        }
+    },
+    "categories": [
+        {"slug": "ai-agents", "name": "AI agents", "summary": "Chat agents and automations that take a repeating job off your plate.", "sort_order": 1, "is_active": true},
+        {"slug": "software", "name": "Software", "summary": "Management systems, web applications, and custom software.", "sort_order": 2, "is_active": true},
+        {"slug": "rescue", "name": "Rescue", "summary": "Fixes for broken, slow, or abandoned projects.", "sort_order": 3, "is_active": true},
+        {"slug": "media", "name": "Media", "summary": "Short promotional videos made with LamLab's video generation agent.", "sort_order": 4, "is_active": true}
+    ],
+    "services": [
+        {
+            "slug": "ai-chat-agent",
+            "category": "ai-agents",
+            "title": "AI Chat Agent for your Website",
+            "tagline": "Answers visitors from your own information.",
+            "summary": "A website agent that answers customer questions, captures the lead, and books the call while you are with another customer.",
+            "problem": "People land on the site after hours and leave because nobody answers. You copy the same three replies into WhatsApp every day.",
+            "stakes": "Those visitors do not wait. They message the next business on the list, and you never see the lead.",
+            "outcome": "The site answers from the pages and prices you approve, asks for a name and a way to reach them, and offers a time to talk.",
+            "who_its_for": "Clinics, shops, coaches, agencies, and local brands that answer the same questions every week.",
+            "timeline": "About 5 to 7 days once your source pages are ready.",
+            "deliverables": [
+                "One website chat agent trained on the pages or FAQs you approve.",
+                "Lead capture: name, contact, and what they asked.",
+                "A path to book a call or send an inquiry when a person should take over.",
+                "A short handoff note so you can update the answers later."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "We list the questions the agent must answer and the ones it must hand to you.", "timeframe": "Day 1"},
+                {"title": "Build", "body": "You review the answers against your own pages before anything goes on the live site.", "timeframe": "Days 2 to 5"},
+                {"title": "Launch", "body": "We install it, test the agreed questions, and show you how to change an answer.", "timeframe": "Days 5 to 7"}
+            ],
+            "faqs": [
+                {"q": "What does the agent know?", "a": "Only the pages, prices, and FAQs you approve. It does not invent offers."},
+                {"q": "What if it cannot answer?", "a": "It asks for a name and a contact, or points the visitor to the booking link."},
+                {"q": "What does the monthly fee cover?", "a": "Hosting, monitoring, and small answer updates for the agent we installed. New workflows are quoted separately."}
+            ],
+            "price_key": "chat_agent_setup",
+            "monthly_key": "chat_agent_monthly",
+            "billing_type": "one_time_plus_monthly",
+            "price_note": "USD {price:chat_agent_setup} to set up. Optional USD {price:chat_agent_monthly} per month for hosting, monitoring, and updates.",
+            "is_price_public": true,
+            "is_featured": true,
+            "is_active": true,
+            "sort_order": 1,
+            "icon": "ai-agents",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=ai-chat-agent",
+            "seo_title": "AI chat agent for your website",
+            "seo_description": "A website agent that answers from your own information, captures leads, and books calls. Setup from USD 299."
+        },
+        {
+            "slug": "ai-automation",
+            "category": "ai-agents",
+            "title": "AI Automation (Basic to Mid)",
+            "tagline": "One repeating workflow, then the next.",
+            "summary": "We automate a lead follow-up, an inbox reply, a spreadsheet entry, or a report so your team stops doing it by hand.",
+            "problem": "The same follow-up, the same copy-paste into a sheet, the same Friday report. It is not hard. It just never ends.",
+            "stakes": "Leads go cold while they wait. The person who knows the sheet becomes a bottleneck. Mistakes show up in invoices and replies.",
+            "outcome": "One workflow runs on its own, with a person still able to step in. You can see what it did.",
+            "who_its_for": "Owners and small teams who can point at one job they repeat every day.",
+            "timeline": "A single workflow is usually about a week. Three to five workflows take about two weeks.",
+            "deliverables": [
+                "A written map of the workflow before we build it.",
+                "The automation itself, using the tools you already have where that is the sensible path.",
+                "A test with your real examples, and a note on what still needs a person.",
+                "A handoff so you can pause it or see the log."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "You show us one job from the moment it starts to the moment it is done.", "timeframe": "Day 1"},
+                {"title": "Build", "body": "We connect the steps and run them against examples you provide.", "timeframe": "This week"},
+                {"title": "Launch", "body": "You watch one real run, then we turn it on.", "timeframe": "About a week, or two for the Pro set"}
+            ],
+            "faqs": [
+                {"q": "What counts as one workflow?", "a": "One trigger and one finished outcome. For example: a new lead gets a follow-up email and a row in your sheet."},
+                {"q": "Which tools can you use?", "a": "Email, WhatsApp, spreadsheets, your existing app, and small internal tools. We name the tools in the scope."},
+                {"q": "What is the difference between Starter and Pro?", "a": "Starter is one workflow from USD {price:automation_starter}. Pro is three to five related workflows from USD {price:automation_pro}."}
+            ],
+            "price_key": "automation_starter",
+            "billing_type": "one_time",
+            "price_note": "Starter from USD {price:automation_starter} for one workflow. Pro from USD {price:automation_pro} for three to five workflows.",
+            "is_price_public": true,
+            "is_featured": true,
+            "is_active": true,
+            "sort_order": 2,
+            "icon": "ai-agents",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=ai-automation",
+            "seo_title": "AI automation for small businesses",
+            "seo_description": "Lead follow-up, inbox replies, data entry, and reports. One workflow from USD 199."
+        },
+        {
+            "slug": "business-management-system",
+            "category": "software",
+            "title": "Business Management System",
+            "tagline": "Replace the spreadsheet and the paper book.",
+            "summary": "A small system for inventory, orders, customers, billing, staff, and the reports you actually open.",
+            "problem": "Orders live in one sheet, stock in another, and the real numbers are in someone's head. Closing the day takes an hour of checking.",
+            "stakes": "You sell what you do not have, or you miss a bill, or a new staff member cannot run the shop without the owner.",
+            "outcome": "One place to see orders, stock, customers, and a daily report. The MVP covers the jobs you do every day, not every job you might do later.",
+            "who_its_for": "Shops, clinics, restaurants, and local brands that have outgrown paper and spreadsheets.",
+            "timeline": "An MVP is usually about three to four weeks after the scope is signed.",
+            "deliverables": [
+                "A written map of inventory, orders, customers, billing, staff, and reports.",
+                "A working MVP for the daily jobs we agree.",
+                "Roles for owner and staff, so not everyone sees everything.",
+                "A short operating note and a handover of the code."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "We follow one real order from the customer to the report.", "timeframe": "The first call, then a short written scope"},
+                {"title": "Build", "body": "You use a staging version with your own sample data before it is the system of record.", "timeframe": "About three to four weeks"},
+                {"title": "Launch", "body": "We move the starting data you approve, train the person who will run it, and stay for the fixes that belong to the scope.", "timeframe": "Launch week"}
+            ],
+            "faqs": [
+                {"q": "Is USD {price:management_mvp} the whole company system?", "a": "It is the MVP: the daily jobs we write down. Extra modules are quoted before we add them."},
+                {"q": "Can you import my spreadsheet?", "a": "Yes, when the columns are clean enough to trust. We agree the import in the scope."},
+                {"q": "Who owns the system?", "a": "You do, on the terms in the agreement. You are not renting a locked platform from us."}
+            ],
+            "price_key": "management_mvp",
+            "billing_type": "one_time",
+            "price_note": "MVP from USD {price:management_mvp}. A larger scope is quoted before we start.",
+            "is_price_public": true,
+            "is_featured": true,
+            "is_active": true,
+            "sort_order": 3,
+            "icon": "software",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=business-management-system",
+            "seo_title": "Business management system for small businesses",
+            "seo_description": "Inventory, orders, customers, billing, staff, and reports. An MVP from USD 799."
+        },
+        {
+            "slug": "web-applications",
+            "category": "software",
+            "title": "Web Application Development",
+            "tagline": "A tool people can sign in to and use.",
+            "summary": "Dashboards, portals, booking tools, and small SaaS MVPs, built to the workflow you describe.",
+            "problem": "The product is still a deck, or the portal you bought does not match how your customers actually book, pay, or check status.",
+            "stakes": "You keep selling around the tool. Staff double-enter data. Customers feel the friction and do not come back.",
+            "outcome": "A web application with one clear job, a login for the people who need it, and a first release you can put in front of real users.",
+            "who_its_for": "Founders and operators who need a dashboard, a client portal, a booking flow, or a marketplace slice.",
+            "timeline": "A first release is often three to six weeks. Larger work is split into milestones.",
+            "deliverables": [
+                "A written scope with the screens and the jobs they cover.",
+                "The application, in a repository you can access.",
+                "A staging site you can click through before launch.",
+                "Deployment notes and a short guide for the person who will run it."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "We name the user, the job, and what the first release must not include.", "timeframe": "The discovery call, then a written scope"},
+                {"title": "Build", "body": "You review the staging site at the milestones we agree.", "timeframe": "Often three to six weeks"},
+                {"title": "Launch", "body": "We deploy, hand over access, and fix defects that belong to the agreed scope.", "timeframe": "Launch week"}
+            ],
+            "faqs": [
+                {"q": "What does from USD {price:web_app} include?", "a": "A first release around one workflow, not a full multi-sided platform. The scope says which screens are in."},
+                {"q": "Can we pay by milestone?", "a": "Yes. Each milestone has a deliverable you can click and a price agreed before that milestone starts."},
+                {"q": "Do you keep the code?", "a": "You receive the repository. Ownership is written in the agreement."}
+            ],
+            "price_key": "web_app",
+            "billing_type": "one_time",
+            "price_note": "From USD {price:web_app}, or split into milestones for a larger build.",
+            "is_price_public": true,
+            "is_featured": false,
+            "is_active": true,
+            "sort_order": 4,
+            "icon": "software",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=web-applications",
+            "seo_title": "Web application development",
+            "seo_description": "Dashboards, portals, booking tools, and SaaS MVPs. First releases from USD 1,200."
+        },
+        {
+            "slug": "custom-software-development",
+            "category": "software",
+            "title": "Custom Software Development",
+            "tagline": "Software shaped around one business.",
+            "summary": "When the job does not fit a package, we scope it in writing. A paid discovery session is credited if you go ahead.",
+            "problem": "You have described the problem to two people and received a vague estimate. You still do not know what would be built.",
+            "stakes": "A fuzzy build burns the budget before the useful part exists, or it never starts because the quote felt like a guess.",
+            "outcome": "A written scope, a price, and a sequence of work. If you continue, the discovery fee comes off the project.",
+            "who_its_for": "Owners who need software that matches a specific operation, and who want the edges of the work written down first.",
+            "timeline": "Discovery is a few days of conversation and a written brief. The build timeline is part of that brief.",
+            "deliverables": [
+                "A discovery brief: the problem, the users, the systems already in place, and what is out of scope.",
+                "A proposed sequence of work with a price for the first slice.",
+                "The build itself, only after you accept the scope.",
+                "The repository, a staging environment, and a handover note."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "The free call tells us if discovery is worth it. Discovery itself is a paid, credited session.", "timeframe": "20 minutes, then a few days of discovery"},
+                {"title": "Build", "body": "We build only the slice you accepted, and you can use a staging version before launch.", "timeframe": "Set in the scope"},
+                {"title": "Launch", "body": "You get the code and a note on how to run it. Further slices are new scopes.", "timeframe": "Set in the scope"}
+            ],
+            "faqs": [
+                {"q": "What does the USD {price:discovery} discovery buy?", "a": "A written brief and a price for the first slice of work. If you hire LamLab for that work, the fee is credited."},
+                {"q": "Is the build price on the site?", "a": "No. Custom work is quoted after we understand the job. The quote arrives before any build."},
+                {"q": "What if we stop after discovery?", "a": "You keep the brief. The discovery fee is not refunded, because that is the work you paid for."}
+            ],
+            "price_key": "discovery",
+            "billing_type": "quote",
+            "price_note": "Scoped by quote. Paid discovery is USD {price:discovery} and is credited to the project if you continue.",
+            "is_price_public": true,
+            "is_featured": false,
+            "is_active": true,
+            "sort_order": 5,
+            "icon": "software",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=custom-software-development",
+            "seo_title": "Custom software development",
+            "seo_description": "Custom software scoped in writing. Paid discovery is USD 99 and is credited to the project."
+        },
+        {
+            "slug": "bug-fix-rescue",
+            "category": "rescue",
+            "title": "Bug Fix and Rescue Sprint",
+            "tagline": "Show the fix working, then talk about the bill.",
+            "summary": "A single broken thing, or a short audit plus up to five fixes, for a codebase that is slow, fragile, or half abandoned.",
+            "problem": "The site errors, the checkout sticks, or the last developer left and nobody wants to touch the repo.",
+            "stakes": "Every day it stays broken is a day of lost orders, or a day you cannot ship the change a customer asked for.",
+            "outcome": "You see the fix working on a preview or on the live bug we agreed. Then you pay the sprint price. If we cannot reproduce it, there is no fee.",
+            "who_its_for": "Owners with a broken feature, a slow page, or a project the previous team did not finish.",
+            "timeline": "A single issue is 48 to 72 hours after we can reproduce it. The audit sprint is about a week.",
+            "deliverables": [
+                "A reproduction of the bug, or a clear note that we could not reproduce it.",
+                "The fix, shown working before the single-issue fee is due.",
+                "For the audit: a short health note and up to five agreed fixes.",
+                "A list of what we did not change."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "You send the URL, the steps, and access if we need it. We try to reproduce the bug.", "timeframe": "Day 1"},
+                {"title": "Build", "body": "We fix the agreed issue and show it to you.", "timeframe": "48 to 72 hours for one issue"},
+                {"title": "Launch", "body": "You pay when you have seen it working. We can then deploy, or hand you the patch.", "timeframe": "The day you accept it"}
+            ],
+            "faqs": [
+                {"q": "When do I pay the USD {price:bug_single}?", "a": "After you see the first fix working. If we cannot reproduce the bug, you do not pay."},
+                {"q": "What is the USD {price:bug_sprint} sprint?", "a": "A code health note plus up to five fixes we agree in writing. It is not an open-ended rescue."},
+                {"q": "Will you rewrite the whole app?", "a": "Not in this offer. If the codebase needs a rebuild, we say so and quote that separately."}
+            ],
+            "price_key": "bug_single",
+            "billing_type": "one_time",
+            "price_note": "USD {price:bug_single} for a single issue, in 48 to 72 hours. USD {price:bug_sprint} for a code health audit plus up to five fixes. You pay the single-issue fee after you see it working.",
+            "is_price_public": true,
+            "is_featured": true,
+            "is_active": true,
+            "sort_order": 6,
+            "icon": "rescue",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=bug-fix-rescue",
+            "seo_title": "Bug fix and project rescue",
+            "seo_description": "A single fix from USD 79, shown working before you pay. An audit plus five fixes from USD 199."
+        },
+        {
+            "slug": "ai-promo-video",
+            "category": "media",
+            "title": "AI Promo Video",
+            "tagline": "A short film of the offer, not a stock montage.",
+            "summary": "A 15 or 30 second promotional video made with LamLab's in-house video generation agent, from your brief and your brand.",
+            "problem": "You need something to post, and a shoot is too slow or too expensive for a single offer.",
+            "stakes": "The offer stays invisible, or you publish a clip that does not look like your business.",
+            "outcome": "A finished MP4 you can post: 15 seconds, or 30 seconds in three cuts or aspect ratios.",
+            "who_its_for": "Shops, restaurants, coaches, agencies, and product launches that need a clip this week.",
+            "timeline": "About 3 business days for 15 seconds. About 5 business days for the 30 second set.",
+            "deliverables": [
+                "A short shot list based on your brief.",
+                "AI-generated visuals assembled into a finished cut, with titles.",
+                "One 15 second 16:9 MP4, or a 30 second cut plus two more aspect ratios.",
+                "Two rounds of grouped feedback inside the agreed story."
+            ],
+            "process_steps": [
+                {"title": "Talk", "body": "You send the offer, any lines we must say, and what the clip must not show.", "timeframe": "Day 1"},
+                {"title": "Build", "body": "You review the first cut and send one batch of notes.", "timeframe": "Days 2 to 4"},
+                {"title": "Launch", "body": "You receive the final files, ready to post.", "timeframe": "Day 3 or day 5"}
+            ],
+            "faqs": [
+                {"q": "Who generates the pictures?", "a": "LamLab's own video generation agent, directed from your brief. This is not a stock-footage edit."},
+                {"q": "What do I get for USD {price:video_30}?", "a": "A 30 second film and three cuts or aspect ratios, so you can post the same story in more than one place."},
+                {"q": "Can I use my logo and product photos?", "a": "Yes, if you have the right to use them. Tell us where they should appear."}
+            ],
+            "price_key": "video_15",
+            "billing_type": "one_time",
+            "price_note": "USD {price:video_15} for 15 seconds. USD {price:video_30} for 30 seconds with three cuts or aspect ratios.",
+            "is_price_public": true,
+            "is_featured": false,
+            "is_active": true,
+            "sort_order": 7,
+            "icon": "media",
+            "cta_label": "Book a free 20-minute call",
+            "cta_url": "/start?service=ai-promo-video",
+            "seo_title": "AI promotional video",
+            "seo_description": "A 15 second promo from USD 149, or 30 seconds with three cuts from USD 299, made with LamLab's video agent."
+        }
+    ],
+    "offers": [
+        {
+            "slug": "founding-client",
+            "title": "Founding Client Offer",
+            "summary": "{price:founding_discount_percent}% off for the first {price:founding_spots} clients, in exchange for permission to publish an honest case study after delivery.",
+            "problem": "You want the work done, and you want a reason to go first.",
+            "stakes": "Waiting does not make the missed leads or the broken page cheaper.",
+            "outcome": "You pay less. After delivery, you approve a plain account of what we built and what changed. We do not publish it without that permission.",
+            "audience": "Owners who will let us tell the truth about the project once it is live.",
+            "exclusions": "The discount does not stack with the Starter Stack price. It applies to one engagement. We only publish a case study you have approved, and we do not invent results.",
+            "demo_category": "Founding",
+            "artwork": "harmonic-knot.webp",
+            "sort_order": 1,
+            "is_active": true,
+            "features": [
+                "{price:founding_discount_percent}% off one engagement while founding spots remain.",
+                "The same written scope every other client gets.",
+                "A case study and a testimonial only after you approve the words.",
+                "A public count of the spots that are left."
+            ],
+            "steps": [
+                {"title": "Talk", "body": "We confirm the offer fits, and that you are willing to review a case study later.", "timeframe": "20 minutes"},
+                {"title": "Build", "body": "The work follows the service you chose, at the discounted price.", "timeframe": "The service timeline"},
+                {"title": "Launch", "body": "You use the result. Then we draft the case study for your approval.", "timeframe": "After delivery"}
+            ],
+            "faqs": [
+                {"q": "Do I have to appear in public?", "a": "Only if you approve the case study. If you decline, you still received the work. We simply do not publish it."},
+                {"q": "Does this stack with the Starter Stack?", "a": "No. The Starter Stack is already a bundle price. The founding discount applies to one other engagement."},
+                {"q": "How many spots are there?", "a": "Five to start. The number on the site is the number we still have open."},
+                {"q": "What will the case study say?", "a": "What we built, how long it took, and what you are willing to say changed. No invented metrics."},
+                {"q": "When is the discount applied?", "a": "On the written scope, before you pay the deposit."}
+            ],
+            "tiers": [
+                {
+                    "booking_key": "founding-client",
+                    "name": "Founding Client",
+                    "summary": "{price:founding_discount_percent}% off one engagement, with an honest case study after you approve it.",
+                    "price": 0,
+                    "price_label": "{price:founding_discount_percent}% off",
+                    "delivery": "While spots last",
+                    "sort_order": 1
+                }
+            ]
+        },
+        {
+            "slug": "starter-stack",
+            "title": "Starter Stack",
+            "summary": "A website chat agent, one automation, and a 15 second promo video, bundled for USD {price:starter_stack}.",
+            "problem": "You need the site to answer, one manual job to stop, and something to post. Buying the three separately is slower to decide.",
+            "stakes": "The site stays quiet, the follow-up stays manual, and the offer has no clip.",
+            "outcome": "In about two weeks you have an agent on the site, one workflow running, and a 15 second video of the offer.",
+            "audience": "A business that wants a visible start, not a six-month rebuild.",
+            "exclusions": "The founding-client discount does not apply on top of this bundle. Extra workflows, a 30 second film, and a management system are separate.",
+            "demo_category": "Bundle",
+            "artwork": "phase-fold.webp",
+            "sort_order": 2,
+            "is_active": true,
+            "features": [
+                "AI Chat Agent setup, using your approved pages.",
+                "One automation workflow.",
+                "One 15 second promo video.",
+                "One written scope that lists all three."
+            ],
+            "steps": [
+                {"title": "Talk", "body": "We pick the questions, the one workflow, and the line the video must land.", "timeframe": "The first call"},
+                {"title": "Build", "body": "The three pieces are built together so they describe the same offer.", "timeframe": "About two weeks"},
+                {"title": "Launch", "body": "Agent on the site, workflow turned on, video files in your hands.", "timeframe": "The end of the second week"}
+            ],
+            "faqs": [
+                {"q": "How is USD {price:starter_stack} a discount?", "a": "On their own, the chat agent starts at USD {price:chat_agent_setup}, one automation at USD {price:automation_starter}, and the 15 second video at USD {price:video_15}. Together they are USD {price:starter_stack}."},
+                {"q": "Does the monthly chat fee sit inside the bundle?", "a": "No. Hosting and monitoring for the agent is still USD {price:chat_agent_monthly} per month if you want us to keep it running."},
+                {"q": "Can I swap the video for a bug fix?", "a": "Not inside this price. Tell us on the call and we will price the combination you actually need."},
+                {"q": "What do you need from me?", "a": "The pages the agent may use, one workflow you can demonstrate, and a sentence the video should leave behind."},
+                {"q": "When does the two weeks start?", "a": "When the scope, the deposit, and those materials are in."}
+            ],
+            "tiers": [
+                {
+                    "booking_key": "starter-stack",
+                    "name": "Starter Stack",
+                    "summary": "Chat agent, one automation, and a 15 second video.",
+                    "price_key": "starter_stack",
+                    "delivery": "About 2 weeks",
+                    "sort_order": 1
+                }
+            ]
+        },
+        {
+            "slug": "fix-it-fast",
+            "title": "Fix It Fast",
+            "summary": "A bug fix you pay for after you see it working, or a short audit with up to five fixes.",
+            "problem": "Something is broken and the person who built it is gone, busy, or quoting a rebuild you do not need yet.",
+            "stakes": "The broken step keeps costing orders or hours while a larger rewrite is still a proposal.",
+            "outcome": "You watch the first fix work. Then you pay. If we cannot reproduce the bug, there is no fee.",
+            "audience": "Owners with one painful bug, or a codebase that needs a short honest look.",
+            "exclusions": "A full rebuild, new features, and design work are out of this offer. We will say so if that is what the code needs.",
+            "demo_category": "Rescue",
+            "artwork": "offer-system.svg",
+            "sort_order": 3,
+            "is_active": true,
+            "features": [
+                "A reproduction of the bug, or a written note that we could not.",
+                "The first fix shown working before the single-issue fee.",
+                "Optional audit: a health note and up to five fixes.",
+                "A list of files we changed."
+            ],
+            "steps": [
+                {"title": "Talk", "body": "You send the steps, the URL, and access. We try to reproduce it.", "timeframe": "Day 1"},
+                {"title": "Build", "body": "We show you the fix on a preview or on the agreed environment.", "timeframe": "48 to 72 hours for one issue"},
+                {"title": "Launch", "body": "You pay the sprint price after you have seen it work, and we deploy or hand you the patch.", "timeframe": "When you accept it"}
+            ],
+            "faqs": [
+                {"q": "What if you cannot reproduce it?", "a": "You do not pay the single-issue fee. We tell you what we tried."},
+                {"q": "Is the audit the same promise?", "a": "The audit is a scoped week: a health note and up to five fixes. The price is USD {price:bug_sprint}, agreed before we start."},
+                {"q": "Do you need the old developer?", "a": "No. We need a repository or a server we are allowed to touch, and a way to see the bug."},
+                {"q": "Will you bill for reading the code?", "a": "Not on the single-issue offer, unless we have shown you a working fix. Reading that leads nowhere is on us."},
+                {"q": "Can this become a larger rescue?", "a": "Yes, as a new written scope. We will not expand the sprint in silence."}
+            ],
+            "tiers": [
+                {
+                    "booking_key": "fix-single",
+                    "name": "Single fix",
+                    "summary": "One reproduced issue, shown working before you pay.",
+                    "price_key": "bug_single",
+                    "delivery": "48 to 72 hours",
+                    "sort_order": 1
+                },
+                {
+                    "booking_key": "fix-audit",
+                    "name": "Audit and five fixes",
+                    "summary": "A code health note plus up to five agreed fixes.",
+                    "price_key": "bug_sprint",
+                    "delivery": "About 1 week",
+                    "sort_order": 2
+                }
+            ]
+        },
+        {
+            "slug": "discovery-call",
+            "title": "Free 20-minute discovery call",
+            "summary": "A short call to name the problem, the budget, and whether LamLab should do the work.",
+            "problem": "You are not sure which offer fits, and you do not want a sales deck.",
+            "stakes": "Guessing the wrong project wastes the first week. Not asking leaves the same job on your desk.",
+            "outcome": "You leave with a recommendation: a priced offer, a paid discovery, or an honest no.",
+            "audience": "Anyone about to hire LamLab, including people who only have a rough description.",
+            "exclusions": "The call is not a build, a bug fix, or a written specification. Paid discovery for custom software is a separate USD {price:discovery} session.",
+            "demo_category": "Call",
+            "artwork": "offer-dialogue.svg",
+            "sort_order": 4,
+            "is_active": true,
+            "features": [
+                "20 minutes with the engineer who would do the work.",
+                "A recommendation of one offer, or a clear no.",
+                "A price range when the fit is obvious.",
+                "A follow-up email with the next step."
+            ],
+            "steps": [
+                {"title": "Book", "body": "Send the form. We reply with a time.", "timeframe": "Within one business day"},
+                {"title": "Talk", "body": "You describe the stuck job. We ask what it costs you now.", "timeframe": "20 minutes"},
+                {"title": "Decide", "body": "You get a next step in writing. You do not owe a deposit for the call.", "timeframe": "The same day"}
+            ],
+            "faqs": [
+                {"q": "Is it actually free?", "a": "Yes. There is no fee and no deposit for the 20 minutes."},
+                {"q": "Who is on the call?", "a": "The engineer who will build the work if you proceed."},
+                {"q": "What should I prepare?", "a": "A link, a screenshot, or a sentence about the job. A polished brief is not required."},
+                {"q": "Will you pitch every service?", "a": "No. We will point at one fit, or tell you if this is not a LamLab project."},
+                {"q": "What if I need a written spec?", "a": "That is the paid discovery session for custom software, USD {price:discovery}, credited if the project goes ahead."}
+            ],
+            "tiers": [
+                {
+                    "booking_key": "discovery-call",
+                    "name": "Discovery call",
+                    "summary": "Twenty minutes to see if there is a fit.",
+                    "price": 0,
+                    "price_label": "Free",
+                    "delivery": "20 minutes",
+                    "sort_order": 1
+                }
+            ]
+        }
+    ],
+    "faqs": [
+        {"slug": "what-happens-on-the-call", "group": "booking", "sort_order": 1, "question": "What happens on the free call?", "answer": "You describe what is stuck. We say whether we can help, which offer fits, and what it would cost. Twenty minutes. No deposit."},
+        {"slug": "when-do-i-pay", "group": "booking", "sort_order": 2, "question": "When do I pay?", "answer": "A 50% deposit starts a scoped engagement. The balance is due on delivery. The single-issue rescue is the exception: you pay after you see the fix working."},
+        {"slug": "how-fast-is-a-small-offer", "group": "booking", "sort_order": 3, "question": "How fast can a small offer ship?", "answer": "A single bug fix is 48 to 72 hours once we can reproduce it. A chat agent is about 5 to 7 days. A 15 second video is about 3 business days. The clock starts when the scope, deposit, and materials are in."},
+        {"slug": "not-sure-which-service", "group": "booking", "sort_order": 4, "question": "What if I am not sure which service I need?", "answer": "Book the free call, or use the three questions on the homepage. We would rather point you at one offer than sell you a pile of them."},
+        {"slug": "will-you-show-my-logo", "group": "booking", "sort_order": 5, "question": "Will you put my logo on the site?", "answer": "Only if you are a founding client and you approve the case study after delivery. We do not invent testimonials or publish names you have not agreed."}
+    ],
+    "legacy": {
+        "categories": ["custom-software", "full-stack-web", "backend-apis", "applied-ai", "product-engineering"],
+        "services": [
+            {"slug": "full-stack-web-development", "redirect_to": "/services/web-applications"},
+            {"slug": "backend-and-api-engineering", "redirect_to": "/services/custom-software-development"},
+            {"slug": "ai-powered-solutions", "redirect_to": "/services/ai-chat-agent"},
+            {"slug": "saas-and-product-engineering", "redirect_to": "/services/web-applications"}
+        ],
+        "offers": [
+            {"slug": "ai-video-trailers", "redirect_to": "/services/ai-promo-video"},
+            {"slug": "website-chatbots", "redirect_to": "/services/ai-chat-agent"},
+            {"slug": "landing-pages", "redirect_to": "/services/web-applications"},
+            {"slug": "custom-systems", "redirect_to": "/services/custom-software-development"}
+        ],
+        "faqs": [
+            {"question": "What will I receive?", "slug": "legacy-what-will-i-receive"},
+            {"question": "When does work start?", "slug": "legacy-when-does-work-start"},
+            {"question": "Can I request changes?", "slug": "legacy-can-i-request-changes"},
+            {"question": "How do payments work?", "slug": "legacy-how-do-payments-work"},
+            {"question": "How is the work delivered?", "slug": "legacy-how-is-the-work-delivered"}
+        ]
+    },
+    "pages": [
+        {
+            "slug": "about",
+            "title": "About LamLab",
+            "summary": "LamLab is a software and AI studio. Intelligence, Engineered.",
+            "footer_group": "company",
+            "sort_order": 1,
+            "is_active": true,
+            "meta_title": "About LamLab",
+            "meta_description": "LamLab is a software and AI studio for small businesses. You talk to the engineer who does the work.",
+            "body": "LamLab is a small studio. The person who answers you is the person who builds the work.\n\nWe take on chat agents, automations, management systems, web applications, custom software, rescues of broken projects, and short promotional videos. The aim of the current offers is simple: a first paid engagement that a small business can understand and use quickly.\n\n## How a project starts\n\nYou book a free 20-minute call. If there is a fit, you get a written scope and a price before any build. We do not publish client names, quotes, or results we do not have. Founding clients can approve an honest case study after delivery. That is how the proof will be earned.\n\n## The name\n\nLamLab. Software & AI Studio. Intelligence, Engineered."
+        },
+        {
+            "slug": "how-we-work",
+            "title": "How we work",
+            "summary": "Talk, build, launch. Three steps, with the time written down.",
+            "footer_group": "company",
+            "sort_order": 2,
+            "is_active": true,
+            "meta_title": "How LamLab works",
+            "meta_description": "A free 20-minute call, a written scope, then a build you can use. Small offers usually land within a week.",
+            "body": "Every engagement follows the same three steps. The clock for a small offer is short on purpose.\n\nYou should always know what is included, what is not, and when you will be able to use the result."
+        },
+        {
+            "slug": "support",
+            "title": "Support",
+            "summary": "Help with a project LamLab has delivered, or a question before you book.",
+            "footer_group": "support",
+            "sort_order": 1,
+            "is_active": true,
+            "meta_title": "Support",
+            "meta_description": "Contact LamLab about a delivered project or a question before you book a call.",
+            "body": "For a project we have already delivered, write with the project name, the email you used, and what you need. Fixes that belong to the written scope are handled inside that agreement.\n\nFor a new job, [book a free 20-minute call](/start).\n\nQuestions about payment, revisions, and delivery are on the [FAQ](/faq)."
+        },
+        {
+            "slug": "licensing",
+            "title": "Ownership and use",
+            "summary": "Who owns the work LamLab delivers.",
+            "footer_group": "legal",
+            "sort_order": 1,
+            "is_active": true,
+            "meta_title": "Ownership and use",
+            "meta_description": "How ownership of custom software, automations, and promotional videos is agreed with LamLab.",
+            "body": "LamLab sells services, not downloadable product kits. Ownership is written in the agreement for each engagement. These notes describe the usual terms. They are not a substitute for that agreement.\n\n## Custom software and web applications\n\nUnless the agreement says otherwise, you own the application code written for your project, and you receive the repository. LamLab keeps the right to reuse general methods, techniques, and tools that are not unique to your business.\n\n## Chat agents and automations\n\nYou own the configuration and the content you supplied. Hosting and monitoring, when you pay the monthly fee, is a service. It is not a sale of LamLab's internal tooling.\n\n## Promotional videos\n\nYou may use the delivered video to promote your business. You are responsible for the claims, logos, and assets you ask us to include. LamLab does not clear music or third-party trademarks unless the scope says so.\n\n## What we do not grant\n\nYou may not resell LamLab's internal agents, prompts, or unpublished tools as your own product unless the agreement says so."
+        },
+        {
+            "slug": "privacy-policy",
+            "title": "Privacy policy",
+            "summary": "What LamLab stores when you write or book a call.",
+            "footer_group": "legal",
+            "sort_order": 2,
+            "is_active": true,
+            "meta_title": "Privacy policy",
+            "meta_description": "How LamLab uses the name, email, phone, and project notes you send.",
+            "body": "This policy describes the LamLab website at the address in your browser. It is a plain account of what the studio stores when you write or book a call.\n\n## What we collect\n\nWhen you book a call or send a message, we store your name, email, phone or WhatsApp number if you give one, the service you asked about, a budget range if you give one, your message, and the page you came from. We also store the IP address and browser string that come with the request, so we can limit spam.\n\nThe site chat, when it is available, sends your question to a model provider so it can answer from LamLab's published offers. Do not put passwords or payment card numbers in that chat.\n\n## Why we keep it\n\nWe use those details to reply, to scope the work, and to keep a record of the inquiry. We do not sell them. We do not use them for an unrelated mailing list unless you subscribe to studio notes and confirm that email.\n\n## How long\n\nInquiry records stay while the conversation is active and for a reasonable period afterward so we can answer follow-ups. You can ask us to delete a message that is not part of a paid agreement.\n\n## Contact\n\nWrite to the studio email published on the contact page."
+        },
+        {
+            "slug": "terms",
+            "title": "Terms of service",
+            "summary": "How a LamLab engagement is agreed.",
+            "footer_group": "legal",
+            "sort_order": 3,
+            "is_active": true,
+            "meta_title": "Terms of service",
+            "meta_description": "LamLab engagements are scoped in writing. A deposit starts the work. The rescue sprint is paid after the fix is shown.",
+            "body": "These terms cover the LamLab website and the services described on it. A project starts when you accept a written scope. If a sentence here conflicts with that scope, the scope wins.\n\n## Offers on the site\n\nPrices are in US dollars and are starting prices unless the page says the figure is the full price of that package. Custom software is quoted. A free 20-minute call does not obligate either of us to continue.\n\n## Payment\n\nA 50% deposit starts the work. The balance is due on delivery. The single-issue rescue sprint is different: you pay after you see the fix working, and you pay nothing if we cannot reproduce the bug. Paid discovery for custom software is credited to the project if you continue, and is kept if you stop after the brief, because the brief is the work.\n\n## Revisions\n\nTwo rounds of grouped feedback are included inside the written scope. A new feature, a new page, or a change of premise is a new scope.\n\n## Your materials\n\nYou confirm you have the right to use the text, logos, and data you send us. We use them only for your project.\n\n## Results\n\nWe build what the scope describes. We do not promise a number of leads, sales, or views.\n\n## The site\n\nThe public pages can change. A price on the site becomes your price when it is written into a scope you accept."
+        },
+        {
+            "slug": "refund-policy",
+            "title": "Refunds",
+            "summary": "When a LamLab fee is refunded, credited, or not charged.",
+            "footer_group": "legal",
+            "sort_order": 4,
+            "is_active": true,
+            "meta_title": "Refunds",
+            "meta_description": "How deposits, the rescue sprint, and paid discovery are handled if a LamLab engagement stops.",
+            "body": "LamLab does not sell downloadable products. These rules cover service fees.\n\n## Before work starts\n\nIf you cancel before we have started the scoped work, the deposit is returned. Booking the free call never creates a fee.\n\n## After work has started\n\nA deposit pays for time already spent inside the scope. If you stop a project midway, we invoice the work done and return the unused portion of the deposit when the work done is less than the deposit. We will show you what was finished.\n\n## Rescue sprint\n\nYou are not charged the single-issue fee if we cannot reproduce the bug. If we have shown you a working fix and you decline to deploy it, the sprint fee is still due.\n\n## Discovery\n\nThe paid discovery fee is credited to a custom software project you start with LamLab from that brief. If you do not continue, the fee stands. You keep the brief.\n\n## Monthly agent fee\n\nYou can stop the optional monthly hosting and monitoring fee at the end of the month you have paid. Setup fees are not a subscription and are not refunded once the agent has been delivered."
+        },
+        {
+            "slug": "delivery-policy",
+            "title": "Delivery",
+            "summary": "What you receive, and when the clock starts.",
+            "footer_group": "legal",
+            "sort_order": 5,
+            "is_active": true,
+            "meta_title": "Delivery",
+            "meta_description": "LamLab delivers files, access, and a handoff note. Timelines start when the scope, deposit, and materials are ready.",
+            "body": "Delivery means you can use the thing we agreed to build.\n\n## What arrives\n\nDepending on the scope, that is some combination of: a repository, a deployed site or agent, video files, login access, and a short note on how to run what you received. We do not deliver through a third-party download store.\n\n## When the clock starts\n\nThe timeline on the service page starts when three things are true: the scope is accepted, the deposit is paid (except for the single-issue sprint, which is paid after the fix is shown), and you have sent the materials the scope names. Days we spend waiting on access or copy do not count against the delivery window.\n\n## Acceptance\n\nYou have a reasonable window, named in the scope, to check the work against that scope. Defects inside the scope are fixed. New ideas are quoted."
+        }
+    ]
+}

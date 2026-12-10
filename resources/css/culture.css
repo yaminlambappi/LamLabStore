@@ -878,6 +878,13 @@ body:has(.studio-announcement) {
     max-width: 100%;
     white-space: normal;
 }
+.origin-brand {
+    margin-top: .85rem;
+    font: 500 .78rem/1 ui-monospace, monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--lime);
+}
 .origin-title em,
 .room-title em,
 .ln-inner em {

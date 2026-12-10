@@ -4,7 +4,7 @@
 @section('room', 'inquiry')
 
 @section('content')
-    <x-storefront.correspondence title="Start a project" eyebrow="Project inquiry" :lead="$studioCopy['inquiry_lead']" :project="true">
+    <x-storefront.correspondence :title="$studioCopy['inquiry_title'] ?? 'Book a free 20-minute call'" eyebrow="Software & AI Studio" :lead="$studioCopy['inquiry_lead']" :project="true">
         @if (session('status'))
             <div class="receipt-plate" role="status">
                 <p class="eyebrow">Received</p>
@@ -16,7 +16,9 @@
                 @csrf
                 <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                 <input type="hidden" name="form_token" value="{{ $formToken }}">
+                <input type="hidden" name="source_page" value="{{ old('source_page', $sourcePage) }}">
                 <h2 class="sheet-title">Your project brief</h2>
+                @include('storefront.partials.direct-contact')
                 <div class="brief-grid">
                     <div>
                         <label class="eyebrow" for="name">Name <span aria-hidden="true">*</span></label>
@@ -28,6 +30,11 @@
                         <input id="email" name="email" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror type="email" value="{{ old('email') }}" required class="input" autocomplete="email">
                         @error('email')<p class="field-error" id="email-error">{{ $message }}</p>@enderror
                     </div>
+                    <div>
+                        <label class="eyebrow" for="phone">Phone or WhatsApp <span class="normal-case tracking-normal">(optional)</span></label>
+                        <input id="phone" name="phone" @error('phone') aria-invalid="true" aria-describedby="phone-error" @enderror value="{{ old('phone') }}" class="input" autocomplete="tel" maxlength="40">
+                        @error('phone')<p class="field-error" id="phone-error">{{ $message }}</p>@enderror
+                    </div>
                 </div>
                 <div class="brief-block">
                     <label class="eyebrow" for="description">Project description <span aria-hidden="true">*</span></label>
@@ -35,7 +42,7 @@
                     <textarea id="description" name="description" @error('description') aria-invalid="true" @enderror rows="4" placeholder="What would you like to build or change?" required minlength="20" maxlength="5000" aria-describedby="description-help{{ $errors->has('description') ? ' description-error' : '' }}" class="input">{{ old('description', request()->boolean('sample') ? 'I would like a free 10-second sample. ' : $assistantBrief) }}</textarea>
                     @error('description')<p class="field-error" id="description-error">{{ $message }}</p>@enderror
                 </div>
-                <details class="brief-options" @if (request()->filled('offer') || request()->filled('service') || collect(['offer','service_id','company','budget','timeline','deadline','reference_url'])->contains(fn ($field) => filled(old($field)) || $errors->has($field))) open @endif>
+                <details class="brief-options" @if (request()->filled('offer') || request()->filled('service') || collect(['offer','service_id','company','budget','timeline','deadline','reference_url','phone'])->contains(fn ($field) => filled(old($field)) || $errors->has($field))) open @endif>
                     <summary>Offers, budget &amp; timing <span>Optional</span></summary>
                     <div class="brief-grid">
                         <div>
@@ -53,7 +60,7 @@
                             <select id="service_id" name="service_id" @error('service_id') aria-invalid="true" aria-describedby="service_id-error" @enderror class="input">
                                 <option value="">Not sure yet</option>
                                 @foreach ($services as $service)
-                                    <option value="{{ $service->id }}" @selected(old('service_id', request('service')) == $service->id)>{{ $service->name }}</option>
+                                    <option value="{{ $service->id }}" @selected((string) old('service_id', $selectedServiceId) === (string) $service->id)>{{ $service->name }}</option>
                                 @endforeach
                             </select>
                             @error('service_id')<p class="field-error" id="service_id-error">{{ $message }}</p>@enderror

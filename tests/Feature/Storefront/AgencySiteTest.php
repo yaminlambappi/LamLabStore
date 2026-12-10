@@ -15,7 +15,7 @@ it('publishes the software services and the engineer portfolio', function () {
         ->assertSee('Laravel')
         ->assertDontSee('years of experience');
 
-    $this->get('/start')->assertOk()->assertSee('Start a project');
+    $this->get('/start')->assertOk()->assertSee('Book a free 20-minute call');
 });
 
 it('stores a project inquiry and ignores a hidden honeypot', function () {

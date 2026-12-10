@@ -3,6 +3,12 @@
 
 **{{ $lead->name }}** @if ($lead->company) ({{ $lead->company }}) @endif
 {{ $lead->email }}
+@if ($lead->phone)
+Phone: {{ $lead->phone }}
+@endif
+@if ($lead->source_page)
+From: {{ $lead->source_page }}
+@endif
 
 @if ($lead->service_name)
 Service: {{ $lead->service_name }}

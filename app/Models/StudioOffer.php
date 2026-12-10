@@ -8,11 +8,11 @@ use Illuminate\Support\Facades\Storage;
 
 class StudioOffer extends Model
 {
-    protected $fillable = ['slug', 'title', 'summary', 'audience', 'exclusions', 'features', 'steps', 'faqs', 'demo_category', 'artwork', 'media_path', 'media_type', 'media_alt', 'show_in_gallery', 'clip_duration', 'orientation', 'is_published', 'sort_order'];
+    protected $fillable = ['slug', 'title', 'summary', 'audience', 'exclusions', 'features', 'steps', 'faqs', 'demo_category', 'artwork', 'media_path', 'media_type', 'media_alt', 'show_in_gallery', 'clip_duration', 'orientation', 'is_published', 'sort_order', 'problem', 'stakes', 'outcome', 'redirect_to', 'managed_by', 'content_hash'];
 
     protected function casts(): array
     {
-        return ['features' => 'array', 'steps' => 'array', 'faqs' => 'array', 'is_published' => 'boolean'];
+        return ['features' => 'array', 'steps' => 'array', 'faqs' => 'array', 'is_published' => 'boolean', 'show_in_gallery' => 'boolean'];
     }
 
     public function tiers(): HasMany

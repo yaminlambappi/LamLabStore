@@ -27,7 +27,7 @@ class Faq extends Model
         'support' => 'Support & updates',
     ];
 
-    protected $fillable = ['question', 'answer', 'group', 'sort_order', 'is_published'];
+    protected $fillable = ['question', 'answer', 'group', 'sort_order', 'is_published', 'slug', 'managed_by', 'content_hash'];
 
     protected function casts(): array
     {

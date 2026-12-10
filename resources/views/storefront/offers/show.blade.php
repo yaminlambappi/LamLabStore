@@ -45,6 +45,7 @@
                             <span class="mono">Stage {{ sprintf('%02d', $loop->iteration) }}</span>
                             <h3>{{ $step['title'] }}</h3>
                             <p>{{ $step['body'] }}</p>
+                            @if (! empty($step['timeframe']))<p class="mono">{{ $step['timeframe'] }}</p>@endif
                         </li>
                     @endforeach
                 </ol>
@@ -65,8 +66,16 @@
                 @endif
             </div>
         </section>
-        @if ($slug === 'website-chatbots')
-            @include('storefront.offers.chatbot')
+        @if ($slug === 'founding-client')
+            @php($spots = (int) \App\Models\StudioSetting::query()->value('founding_spots_remaining'))
+            @if ($spots > 0)
+                <section class="scene service-body" aria-labelledby="founding-count">
+                    <div class="container-page">
+                        <h2 id="founding-count" class="chapter-title">{{ $spots }} founding {{ \Illuminate\Support\Str::plural('spot', $spots) }} left</h2>
+                        <p>The discount is for permission to publish an honest case study after delivery.</p>
+                    </div>
+                </section>
+            @endif
         @endif
 
         <section class="scene service-body" id="pricing" aria-labelledby="pricing-title">

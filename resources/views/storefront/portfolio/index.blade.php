@@ -192,7 +192,7 @@
             <h2 id="invite-heading" class="close-title">Have a project in mind?</h2>
             <div class="close-brief">
                 <p>Send a short brief. If the work is a fit, you will get a written scope and a price.</p>
-                <a href="{{ route('storefront.inquiry') }}" class="transmit transmit-light"><span>Start a project</span><i aria-hidden="true"></i></a>
+                <a href="{{ route('storefront.inquiry') }}" class="transmit transmit-light"><span>Book a free 20-minute call</span><i aria-hidden="true"></i></a>
             </div>
         </div>
         <i class="stage-anchor close-anchor" data-anchor aria-hidden="true"></i>

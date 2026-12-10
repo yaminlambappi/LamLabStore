@@ -30,9 +30,9 @@ class Page extends Model
     public const FOOTER_GROUPS = ['company' => 'Company', 'support' => 'Support', 'legal' => 'Legal'];
 
     /** Slugs served at the site root (e.g. /about) instead of /pages/{slug}. */
-    public const ROOT_SLUGS = ['about', 'support', 'licensing', 'privacy-policy', 'terms', 'refund-policy', 'delivery-policy'];
+    public const ROOT_SLUGS = ['about', 'support', 'licensing', 'privacy-policy', 'terms', 'refund-policy', 'delivery-policy', 'how-we-work'];
 
-    protected $fillable = ['title', 'slug', 'summary', 'body', 'meta_title', 'meta_description', 'is_published', 'footer_group', 'sort_order', 'updated_by'];
+    protected $fillable = ['title', 'slug', 'summary', 'body', 'meta_title', 'meta_description', 'is_published', 'footer_group', 'sort_order', 'updated_by', 'managed_by', 'content_hash'];
 
     protected function casts(): array
     {
