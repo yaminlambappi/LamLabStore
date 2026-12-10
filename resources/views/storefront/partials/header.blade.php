@@ -5,6 +5,7 @@
         ['label' => 'Services', 'url' => route('storefront.services.index'), 'active' => request()->routeIs('storefront.services.*')],
         in_array('how-we-work', $publishedPages, true) ? ['label' => 'How we work', 'url' => url('/how-we-work'), 'active' => request()->is('how-we-work')] : null,
         ['label' => 'Portfolio', 'url' => route('storefront.portfolio'), 'active' => request()->routeIs('storefront.portfolio*')],
+        config('storefront_launch.insights_enabled') ? ['label' => 'Blog', 'url' => route('storefront.blog.index'), 'active' => request()->routeIs('storefront.blog.*')] : null,
         in_array('about', $publishedPages, true) ? ['label' => 'About', 'url' => url('/about'), 'active' => request()->is('about', 'pages/about')] : null,
         ['label' => 'Contact', 'url' => route('storefront.contact'), 'active' => request()->routeIs('storefront.contact')],
     ]));
@@ -12,8 +13,11 @@
 <header @class(['studio-header', 'header-ink' => ($tone ?? 'paper') === 'ink'])>
     <div class="studio-navbar">
         <a class="wordmark" href="{{ route('storefront.home') }}" aria-label="{{ $store->brand_name }} home">
-            <img src="{{ $logoUrl }}" alt="" decoding="async" fetchpriority="low" width="32" height="32">
-            <span>{{ $store->brand_name }}</span>
+            <span class="wordmark-mark">
+                <img src="{{ $logoUrl }}" alt="" decoding="async" fetchpriority="low" width="32" height="32">
+            </span>
+            <span class="wordmark-text">{{ $store->brand_name }}</span>
+            <span class="wordmark-pulse" aria-hidden="true"></span>
         </a>
         <nav class="studio-nav" aria-label="Main">
             @foreach ($links as $link)
