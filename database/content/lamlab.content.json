@@ -1,6 +1,6 @@
 {
     "version": "2026-12-10.1",
-    "inbox": "hello@lamlab.me",
+    "inbox": "connect@lamlab.me",
     "prices": {
         "chat_agent_setup": 299,
         "chat_agent_monthly": 39,
@@ -698,7 +698,7 @@
             "is_active": true,
             "meta_title": "Privacy policy",
             "meta_description": "How LamLab uses the name, email, phone, and project notes you send.",
-            "body": "This policy describes the LamLab website at the address in your browser. It is a plain account of what the studio stores when you write or book a call.\n\n## What we collect\n\nWhen you book a call or send a message, we store your name, email, phone or WhatsApp number if you give one, the service you asked about, a budget range if you give one, your message, and the page you came from. We also store the IP address and browser string that come with the request, so we can limit spam.\n\nThe site chat, when it is available, sends your question to a model provider so it can answer from LamLab's published offers. Do not put passwords or payment card numbers in that chat.\n\n## Why we keep it\n\nWe use those details to reply, to scope the work, and to keep a record of the inquiry. We do not sell them. We do not use them for an unrelated mailing list unless you subscribe to studio notes and confirm that email.\n\n## How long\n\nInquiry records stay while the conversation is active and for a reasonable period afterward so we can answer follow-ups. You can ask us to delete a message that is not part of a paid agreement.\n\n## Contact\n\nWrite to the studio email published on the contact page."
+            "body": "This policy describes the LamLab website at the address in your browser. It is a plain account of what the studio stores when you write or book a call.\n\n## What we collect\n\nWhen you book a call or send a message, we store your name, email, phone or WhatsApp number if you give one, the service you asked about, a budget range if you give one, your message, and the page you came from. We also store the IP address and browser string that come with the request, so we can limit spam.\n\nThe site chat, when it is available, sends your question to a model provider so it can answer from LamLab's published offers. Do not put passwords or payment card numbers in that chat.\n\n## Why we keep it\n\nWe use those details to reply, to scope the work, and to keep a record of the inquiry. We do not sell them. We do not use them for an unrelated mailing list unless you subscribe to studio notes and confirm that email.\n\n## How long\n\nInquiry records stay while the conversation is active and for a reasonable period afterward so we can answer follow-ups. You can ask us to delete a message that is not part of a paid agreement.\n\n## Contact\n\nWrite to connect@lamlab.me."
         },
         {
             "slug": "terms",

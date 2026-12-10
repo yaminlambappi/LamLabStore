@@ -5,6 +5,7 @@ namespace App\Mail;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -18,7 +19,10 @@ class NewsletterConfirmationMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Confirm your ' . config('app.name') . ' subscription');
+        return new Envelope(
+            replyTo: [new Address(config('storefront_launch.project_inquiries_to'))],
+            subject: 'Confirm your ' . config('app.name') . ' subscription',
+        );
     }
 
     public function content(): Content

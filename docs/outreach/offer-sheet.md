@@ -4,7 +4,7 @@ Software & AI Studio. Intelligence, Engineered.
 
 We build the thing your business is still doing by hand. You get a written scope, a price, and a first version you can use.
 
-**Book a free 20-minute call.** hello@lamlab.me
+**Book a free 20-minute call.** connect@lamlab.me
 
 ## Launch offers
 

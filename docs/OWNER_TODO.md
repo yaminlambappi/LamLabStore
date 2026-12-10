@@ -6,7 +6,7 @@ Fill these before you rely on the public site. None of them are printed as `[[OW
 
 - [ ] **Prices.** Chat agent $299 setup + $39/month. Automation $199 / $449. Management MVP $799. Web app from $1,200. Discovery $99, credited to custom software. Bug fix $79 / $199. Video $149 / $299. Starter Stack $549. Founding discount 15% for 5 spots. Starter Stack does not stack with the founding discount.
 - [ ] **Founding spots.** Starts at 5. After you close one, lower `prices.founding_spots` and reseed. The site does not count leads for you.
-- [ ] **Inbox.** Empty contact and notification emails were set to `hello@lamlab.me` only when they were blank. Confirm that inbox is the one you read.
+- [x] **Inbox.** Public contact, staff notifications, and reply-to use `connect@lamlab.me`. On the server, set `MAIL_FROM_ADDRESS=connect@lamlab.me` and `MAIL_FROM_NAME=LamLab`.
 - [ ] **Phone and WhatsApp.** Add them in Admin → Store settings. Leave WhatsApp blank to hide the link. Include the country code.
 - [ ] **Demo links.** Each service has an empty `demo_url`. Add a URL in the content file when a demo exists. The page hides the link until then.
 

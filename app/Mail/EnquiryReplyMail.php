@@ -4,7 +4,6 @@ namespace App\Mail;
 
 use App\Models\ContactEnquiry;
 use App\Models\EnquiryReply;
-use App\Settings\GeneralSettings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -21,10 +20,8 @@ class EnquiryReplyMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $replyTo = app(GeneralSettings::class)->support_email ?: app(GeneralSettings::class)->contact_email;
-
         return new Envelope(
-            replyTo: $replyTo ? [new Address($replyTo)] : [],
+            replyTo: [new Address(config('storefront_launch.project_inquiries_to'))],
             subject: 'Re: ' . $this->enquiry->subject,
         );
     }

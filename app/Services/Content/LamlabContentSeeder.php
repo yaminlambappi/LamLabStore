@@ -82,7 +82,7 @@ class LamlabContentSeeder
             if (isset($document['studio']) && is_array($document['studio'])) {
                 $this->syncStudio($document);
             }
-            $this->syncMarketingSettings($document['settings'] ?? [], (string) ($document['inbox'] ?? 'hello@lamlab.me'));
+            $this->syncMarketingSettings($document['settings'] ?? [], (string) ($document['inbox'] ?? 'connect@lamlab.me'));
             $this->syncVersion((string) ($document['version'] ?? 'unversioned'), hash('sha256', $raw));
             $this->deactivateMissing(ServiceCategory::class, 'service_categories', $this->slugs($document, 'categories', 'categories'));
             $this->deactivateMissing(Service::class, 'services', $this->slugs($document, 'services', 'services'));
@@ -471,16 +471,23 @@ class LamlabContentSeeder
         app()->forgetInstance(GeneralSettings::class);
         $general = app(GeneralSettings::class);
         $emails = [];
-        if (blank($general->contact_email)) {
-            $emails['contact_email'] = $inbox;
-        }
-        $notification = (string) $general->notification_email;
-        if (blank($notification) || str_ends_with(strtolower($notification), '@example.com')) {
-            $emails['notification_email'] = $inbox;
+        foreach (['contact_email', 'notification_email', 'support_email'] as $field) {
+            if ($this->shouldUseStudioInbox($general->{$field} ?? null)) {
+                $emails[$field] = $inbox;
+            }
         }
         if ($emails !== []) {
             $this->syncSettingsObject($general, $emails);
         }
+    }
+
+    private function shouldUseStudioInbox(mixed $current): bool
+    {
+        $current = strtolower(trim((string) $current));
+
+        return $current === ''
+            || str_ends_with($current, '@example.com')
+            || $current === 'hello@lamlab.me';
     }
 
     /**
