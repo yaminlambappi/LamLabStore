@@ -822,15 +822,27 @@ body:has(.studio-announcement) {
     min-height: calc(80svh - var(--header-h) - var(--announce-h, 0px));
     padding-inline: var(--gutter);
 }
+.origin-video {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .64;
+    mask-image: linear-gradient(100deg, rgba(0,0,0,.35), #000 75%);
+    pointer-events: none;
+}
 .origin-anchor {
-    left: 58%;
+    left: 73%;
     top: 48%;
 }
 .origin-poster {
     position: absolute;
-    left: 58%;
+    left: 73%;
     top: 48%;
-    width: min(110vh, 92vw);
+    width: min(85vh, 70vw);
+    opacity: .45;
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
@@ -1679,11 +1691,12 @@ html.js .article-field {
     }
     .origin-anchor,
     .origin-poster {
-        left: 56%;
+        left: 76%;
         top: 30%;
     }
     .origin-poster {
-        width: 150vw;
+        width: 105vw;
+        opacity: .32;
     }
     .origin-plate {
         top: 1rem;

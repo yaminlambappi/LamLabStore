@@ -25,8 +25,9 @@
     @endphp
 
     {{-- 01 · Origin. The knot, woven through the headline. --}}
-    <section class="scene origin" data-cycle-knot data-palette="ink" data-scene="knot" data-scene-place="-0.08 0.02 0.78 0" data-scene-place-sm="0.12 0.18 0.58 0"
+    <section class="scene origin" data-cycle-knot data-palette="ink" data-scene="knot" data-scene-tone="0.52 0" data-scene-tone-sm="0.38 0" data-scene-place="-0.08 0.02 0.58 0" data-scene-place-sm="0.12 0.18 0.44 0"
         data-scene-turn="0.42 -0.62 0.18 0.05" data-scene-shape="3 5 3.2 0.38" aria-labelledby="studio-title">
+        <video class="origin-video" data-hero-video="{{ $studio->heroVideoUrl() }}" muted loop playsinline preload="none" aria-hidden="true"></video>
         <span class="index-numeral" aria-hidden="true">01</span>
         <i class="stage-anchor origin-anchor" data-anchor aria-hidden="true"></i>
         <img class="stage-poster origin-poster" src="{{ asset('img/threads/knot-ink.svg') }}" alt="" width="1200" height="1200" decoding="async">
@@ -101,27 +102,25 @@
                     $serviceCount = $availableServiceCategories->sum(fn ($category) => $category->services->count());
                     $serviceIndex = -1;
                 @endphp
-                <div class="service-slider" data-service-slider>
+                <div class="service-slider" data-service-slider data-gallery aria-labelledby="services-heading" role="region" aria-roledescription="carousel">
                     <div class="service-slider-tabs" role="group" aria-label="Filter services by category">
-                        <button class="service-slider-tab is-active" type="button" data-service-filter="all" aria-pressed="true">All services</button>
+                        <button class="service-slider-tab is-active" type="button" data-gallery-filter data-service-filter="all" aria-pressed="true">All services</button>
                         @foreach ($availableServiceCategories as $category)
-                            <button class="service-slider-tab" type="button" data-service-filter="{{ $category->slug }}" aria-pressed="false">{{ $category->name }}</button>
+                            <button class="service-slider-tab" type="button" data-gallery-filter data-service-filter="{{ $category->slug }}" aria-pressed="false">{{ $category->name }}</button>
                         @endforeach
                     </div>
-                    <div class="service-slider-shell">
-                        <button class="service-slider-control service-slider-prev" type="button" data-service-prev aria-label="Previous service">
-                            <x-storefront.icon name="arrow-left" stroke="2" />
-                        </button>
-                        <div class="service-slider-track" data-service-track>
+                    <div class="service-slider-track" data-service-track data-gallery-track>
                     @foreach ($availableServiceCategories as $category)
                         @foreach ($category->services as $service)
                             @php($serviceIndex++)
-                            <article class="service-panel{{ $serviceIndex === intdiv($serviceCount - 1, 2) ? ' is-active' : '' }}" data-service-panel data-category="{{ $category->slug }}">
-                                @if ($image = $service->imageUrl())
-                                    <img class="service-panel-image" src="{{ $image }}" alt="" width="960" height="540" loading="lazy" decoding="async">
-                                @else
-                                    <div class="service-panel-art"><x-storefront.service-symbol :category="$category->slug" /></div>
-                                @endif
+                            <article class="service-panel{{ $serviceIndex === intdiv($serviceCount - 1, 2) ? ' is-active' : '' }}" data-service-panel data-gallery-slide data-category="{{ $category->slug }}">
+                                <div class="service-panel-art">
+                                    @if ($image = $service->imageUrl())
+                                        <img class="service-panel-image" src="{{ $image }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+                                    @else
+                                        <x-storefront.service-symbol :category="$category->slug" />
+                                    @endif
+                                </div>
                                 <div class="service-panel-shade">
                                     <span class="service-panel-count">{{ $category->services->count() }} {{ \Illuminate\Support\Str::plural('service', $category->services->count()) }}</span>
                                     <div class="service-panel-copy">
@@ -130,18 +129,12 @@
                                         <p class="service-panel-summary">{{ $service->summary }}</p>
                                         <a class="service-panel-link" href="{{ $service->url() }}">Explore service <span aria-hidden="true">↗</span></a>
                                     </div>
-                                    <a class="service-panel-arrow" href="{{ $service->url() }}" aria-label="Explore {{ $service->name }}">
-                                        <x-storefront.icon name="arrow-up-right" stroke="2" />
-                                    </a>
                                 </div>
                             </article>
                         @endforeach
                     @endforeach
-                        </div>
-                        <button class="service-slider-control service-slider-next" type="button" data-service-next aria-label="Next service">
-                            <x-storefront.icon name="arrow-right" stroke="2" />
-                        </button>
                     </div>
+                    @include('storefront.partials.gallery-controls', ['item' => 'service'])
                 </div>
             </div>
         </section>

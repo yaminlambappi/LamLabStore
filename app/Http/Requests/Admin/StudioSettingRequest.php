@@ -16,6 +16,8 @@ class StudioSettingRequest extends FormRequest
         return [
             'page_copy' => ['sometimes', 'array:' . implode(',', array_keys(config('studio_stories')))],
             'page_copy.*' => ['required', 'string', 'max:1500'],
+            'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:36864'],
+            'reset_hero_video' => ['sometimes', 'boolean'],
             'hero_eyebrow' => ['required', 'string', 'max:120'],
             'hero_title' => ['required', 'string', 'max:180'],
             'hero_body' => ['required', 'string', 'max:2000'],

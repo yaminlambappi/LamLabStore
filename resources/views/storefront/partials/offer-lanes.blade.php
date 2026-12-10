@@ -12,21 +12,17 @@
             <p class="works-note">{{ $studioCopy['offers_lead'] }}</p>
         </header>
         @if ($carousel)
-            <div class="offer-carousel" data-offer-carousel>
+            <div class="offer-carousel" data-offer-carousel data-gallery aria-labelledby="offers-heading" role="region" aria-roledescription="carousel">
                 <div class="service-slider-tabs offer-carousel-tabs" role="group" aria-label="Filter offers by category">
-                    <button class="service-slider-tab is-active" type="button" data-offer-filter="all" aria-pressed="true">All offers</button>
+                    <button class="service-slider-tab is-active" type="button" data-gallery-filter data-offer-filter="all" aria-pressed="true">All offers</button>
                     @foreach ($offerCategories as $category)
-                        <button class="service-slider-tab" type="button" data-offer-filter="{{ $category }}" aria-pressed="false">{{ $category }}</button>
+                        <button class="service-slider-tab" type="button" data-gallery-filter data-offer-filter="{{ $category }}" aria-pressed="false">{{ $category }}</button>
                     @endforeach
                 </div>
-                <div class="offer-carousel-shell">
-                <button class="offer-carousel-control offer-carousel-prev" type="button" data-offer-prev aria-label="Previous offer">
-                    <x-storefront.icon name="arrow-left" stroke="2" />
-                </button>
         @endif
-        <div class="{{ $carousel ? 'offer-carousel-track' : 'offer-grid' }}" @if ($carousel) data-offer-track @endif>
+        <div class="{{ $carousel ? 'offer-carousel-track' : 'offer-grid' }}" @if ($carousel) data-offer-track data-gallery-track @endif>
             @forelse ($offers as $pageSlug => $offer)
-                <article class="offer-object{{ $carousel ? ' offer-slide' : '' }}{{ $carousel && $pageSlug === $initialOfferSlug ? ' is-active' : '' }}" @if ($carousel) data-offer-slide data-category="{{ $offer['demo_category'] }}" @endif>
+                <article class="offer-object{{ $carousel ? ' offer-slide' : '' }}{{ $carousel && $pageSlug === $initialOfferSlug ? ' is-active' : '' }}" @if ($carousel) data-offer-slide data-gallery-slide data-category="{{ $offer['demo_category'] }}" @endif>
                     <div class="offer-frame" data-format="{{ $offer['demo_category'] }}" data-orientation="{{ $offer['orientation'] }}">@include('storefront.offers.media')</div>
                     <div class="offer-caption">
                         <div class="offer-copy">
@@ -60,10 +56,7 @@
             @endforelse
         </div>
         @if ($carousel)
-                <button class="offer-carousel-control offer-carousel-next" type="button" data-offer-next aria-label="Next offer">
-                    <x-storefront.icon name="arrow-right" stroke="2" />
-                </button>
-                </div>
+                @include('storefront.partials.gallery-controls', ['item' => 'offer'])
             </div>
         @endif
     </div>

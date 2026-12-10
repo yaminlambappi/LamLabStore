@@ -7,225 +7,115 @@ const onReady = (fn) => (document.readyState === 'loading' ? document.addEventLi
 
 const scrollBehavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
-const mountOfferCarousels = () => {
-    document.querySelectorAll('[data-offer-carousel]').forEach((carousel) => {
-        const track = carousel.querySelector('[data-offer-track]');
-        let slides = [...carousel.querySelectorAll('[data-offer-slide]')];
-        const filters = [...carousel.querySelectorAll('[data-offer-filter]')];
-        if (!track || !slides.length) return;
+function mountStageAndVideo() {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const preference = () => !reduced.matches && localStorage.getItem('lamlab:motion') !== 'off';
+    let motionOn = preference();
+    const stage = mountDirector(motionOn);
+    const video = navigator.connection?.saveData ? null : document.querySelector('[data-hero-video]');
+    if (!stage && !video) return;
 
-        let activeSlide = slides.find((slide) => slide.classList.contains('is-active')) || slides[0];
-        let activeFilter = 'all';
-        let framePending = false;
-        let moving = false;
-        let moveTimer;
-        let scrollEndHandler;
-        const matchingSlides = () => slides.filter((slide) => activeFilter === 'all' || slide.dataset.category === activeFilter);
-        const visibleSlides = () => matchingSlides().filter((slide) => !slide.hidden);
+    let visible = false;
+    const syncVideo = () => {
+        if (!video) return;
+        if (motionOn && visible && !document.hidden) {
+            if (!video.hasAttribute('src')) video.src = video.dataset.heroVideo;
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+    };
+    if (video) {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            syncVideo();
+        }).observe(video);
+        document.addEventListener('visibilitychange', syncVideo);
+    }
 
-        const cancelPendingMove = () => {
-            if (moveTimer) clearTimeout(moveTimer);
-            if (scrollEndHandler) track.removeEventListener('scrollend', scrollEndHandler);
-            moveTimer = undefined;
-            scrollEndHandler = undefined;
-            moving = false;
-        };
-
-        const placeSlideAtStart = (slide) => {
-            const visible = visibleSlides();
-            const index = visible.indexOf(slide);
-            if (index < 0 || visible.length < 2) return;
-            [...visible.slice(index), ...visible.slice(0, index)].forEach((item) => track.append(item));
-            slides = [...track.querySelectorAll('[data-offer-slide]')];
-        };
-
-        const moveToSlide = (slide) => {
-            if (!slide) return;
-            cancelPendingMove();
-            moving = true;
-            activate(slide, true);
-
-            const finishMove = () => {
-                cancelPendingMove();
-                placeSlideAtStart(slide);
-                alignSlide(slide, 'instant');
-            };
-
-            if (scrollBehavior() === 'auto') {
-                finishMove();
-                return;
-            }
-            scrollEndHandler = finishMove;
-            track.addEventListener('scrollend', finishMove, {once: true});
-            moveTimer = setTimeout(finishMove, 700);
-        };
-
-        const alignSlide = (slide, behavior) => {
-            const trackRect = track.getBoundingClientRect();
-            const slideRect = slide.getBoundingClientRect();
-            const left = track.scrollLeft + slideRect.left - trackRect.left;
-            track.scrollTo({left, behavior});
-        };
-
-        const activate = (slide, shouldScroll = false) => {
-            if (!slide || slide.hidden) return;
-            activeSlide = slide;
-            slides.forEach((item) => item.classList.toggle('is-active', item === slide));
-            if (shouldScroll) alignSlide(slide, scrollBehavior());
-        };
-
-        const syncActive = () => {
-            framePending = false;
-            if (moving) return;
-            const visible = visibleSlides();
-            if (!visible.length) return;
-            const trackLeft = track.getBoundingClientRect().left + track.clientLeft;
-            const closest = visible.reduce((best, slide) => {
-                const rect = slide.getBoundingClientRect();
-                const bestRect = best.getBoundingClientRect();
-                return Math.abs(rect.left - trackLeft) < Math.abs(bestRect.left - trackLeft) ? slide : best;
-            }, visible[0]);
-            activate(closest);
-        };
-
-        const setFilter = (filter, shouldScroll = true) => {
-            cancelPendingMove();
-            activeFilter = filter;
-            filters.forEach((button) => {
-                const selected = button.dataset.offerFilter === filter;
-                button.classList.toggle('is-active', selected);
-                button.setAttribute('aria-pressed', String(selected));
-            });
-            slides.forEach((slide) => {
-                slide.hidden = filter !== 'all' && slide.dataset.category !== filter;
-            });
-            const firstVisible = visibleSlides()[0];
-            if (firstVisible) placeSlideAtStart(firstVisible);
-            activate(firstVisible);
-            if (shouldScroll && firstVisible) alignSlide(firstVisible, scrollBehavior());
-        };
-
-        filters.forEach((button) => {
-            button.addEventListener('click', () => setFilter(button.dataset.offerFilter || 'all'));
+    const toggles = [...document.querySelectorAll('[data-motion-toggle]')];
+    const syncToggles = () => {
+        toggles.forEach((button) => {
+            button.hidden = reduced.matches;
+            button.setAttribute('aria-pressed', String(!motionOn));
+            button.setAttribute('aria-label', motionOn ? 'Pause motion' : 'Play motion');
+            const label = button.querySelector('[data-motion-label]');
+            if (label) label.textContent = motionOn ? 'Motion on' : 'Motion off';
         });
-        carousel.querySelector('[data-offer-prev]')?.addEventListener('click', () => {
-            const visible = visibleSlides();
-            const currentIndex = visible.indexOf(activeSlide);
-            const target = visible[(currentIndex - 1 + visible.length) % visible.length];
-            moveToSlide(target);
+    };
+    const updateMotion = () => {
+        motionOn = preference();
+        stage?.setMotion(motionOn);
+        syncVideo();
+        syncToggles();
+    };
+    toggles.forEach((button) => button.addEventListener('click', () => {
+        localStorage.setItem('lamlab:motion', motionOn ? 'off' : 'on');
+        updateMotion();
+    }));
+    reduced.addEventListener('change', updateMotion);
+    syncToggles();
+    return stage;
+}
+
+function mountGallery(gallery) {
+    const track = gallery.querySelector('[data-gallery-track]');
+    const slides = [...track.querySelectorAll('[data-gallery-slide]')];
+    const filters = [...gallery.querySelectorAll('[data-gallery-filter]')];
+    const previous = gallery.querySelector('[data-gallery-prev]');
+    const next = gallery.querySelector('[data-gallery-next]');
+    const position = gallery.querySelector('[data-gallery-position]');
+    let visible = slides;
+    let active = slides.find(slide => slide.classList.contains('is-active')) || slides[0];
+
+    function select(slide) {
+        active = slide;
+        const index = visible.indexOf(slide);
+        for (const item of slides) {
+            item.classList.toggle('is-active', item === slide);
+            item.inert = item !== slide;
+            if (item !== slide) item.querySelector('video')?.pause();
+        }
+        position.textContent = [index + 1, visible.length].map(n => String(n).padStart(2, '0')).join(' / ');
+        gallery.style.setProperty('--gallery-progress', (index + 1) / visible.length);
+        previous.disabled = next.disabled = visible.length < 2;
+    }
+
+    function go(slide, behavior = scrollBehavior()) {
+        select(slide);
+        track.scrollTo({left: slide.offsetLeft, behavior});
+    }
+
+    function step(direction) {
+        go(visible[(visible.indexOf(active) + direction + visible.length) % visible.length]);
+    }
+
+    previous.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    for (const button of filters) {
+        button.addEventListener('click', () => {
+            for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+            const category = button.dataset.offerFilter ?? button.dataset.serviceFilter;
+            visible = slides.filter(slide => category === 'all' || slide.dataset.category === category);
+            for (const slide of slides) slide.hidden = !visible.includes(slide);
+            go(visible[0], 'instant');
         });
-        carousel.querySelector('[data-offer-next]')?.addEventListener('click', () => {
-            const visible = visibleSlides();
-            const currentIndex = visible.indexOf(activeSlide);
-            const target = visible[(currentIndex + 1) % visible.length];
-            moveToSlide(target);
-        });
-        slides.forEach((slide) => {
-            slide.addEventListener('focusin', () => {
-                placeSlideAtStart(slide);
-                activate(slide, true);
-            });
-        });
-        track.addEventListener('scroll', () => {
-            if (framePending) return;
-            framePending = true;
-            requestAnimationFrame(syncActive);
-        }, {passive: true});
-        window.addEventListener('resize', syncActive, {passive: true});
+    }
 
-        const initialSlide = activeSlide;
-        setFilter(activeFilter, false);
-        placeSlideAtStart(initialSlide);
-        activate(initialSlide);
-        alignSlide(activeSlide, 'auto');
-    });
-};
-
-const mountServiceSliders = () => {
-    document.querySelectorAll('[data-service-slider]').forEach((slider) => {
-        const track = slider.querySelector('[data-service-track]');
-        const panels = [...slider.querySelectorAll('[data-service-panel]')];
-        const filters = [...slider.querySelectorAll('[data-service-filter]')];
-        if (!track || !panels.length) return;
-
-        let activePanel = panels.find((panel) => panel.classList.contains('is-active')) || panels[0];
-        let activeFilter = 'all';
-        const matchingPanels = () => panels.filter((panel) => activeFilter === 'all' || panel.dataset.category === activeFilter);
-        const visiblePanels = () => matchingPanels().filter((panel) => !panel.hidden);
-
-        const activate = (panel, shouldScroll = false) => {
-            if (!panel || panel.hidden) return;
-            activePanel = panel;
-            panels.forEach((item) => item.classList.toggle('is-active', item === panel));
-            if (shouldScroll) centerPanel(panel, scrollBehavior());
-        };
-
-        const centerPanel = (panel, behavior) => {
-            const trackRect = track.getBoundingClientRect();
-            const panelRect = panel.getBoundingClientRect();
-            const left = track.scrollLeft + panelRect.left - trackRect.left + panelRect.width / 2 - track.clientWidth / 2;
-            track.scrollTo({left, behavior});
-        };
-
-        let framePending = false;
-        const syncActive = () => {
-            framePending = false;
-            const visible = visiblePanels();
-            if (!visible.length) return;
-            const trackRect = track.getBoundingClientRect();
-            const center = trackRect.left + track.clientWidth / 2;
-            const closest = visible.reduce((best, panel) => {
-                const rect = panel.getBoundingClientRect();
-                const bestRect = best.getBoundingClientRect();
-                return Math.abs(rect.left + rect.width / 2 - center) < Math.abs(bestRect.left + bestRect.width / 2 - center) ? panel : best;
-            }, visible[0]);
-            activate(closest);
-        };
-
-        const setFilter = (filter, shouldScroll = true) => {
-            activeFilter = filter;
-            filters.forEach((button) => {
-                const selected = button.dataset.serviceFilter === filter;
-                button.classList.toggle('is-active', selected);
-                button.setAttribute('aria-pressed', String(selected));
-            });
-            panels.forEach((panel) => {
-                panel.hidden = filter !== 'all' && panel.dataset.category !== filter;
-            });
-            const firstVisible = visiblePanels()[0];
-            activate(firstVisible);
-            if (shouldScroll && firstVisible) centerPanel(firstVisible, scrollBehavior());
-        };
-
-        filters.forEach((button) => {
-            button.addEventListener('click', () => setFilter(button.dataset.serviceFilter || 'all'));
-        });
-        slider.querySelector('[data-service-prev]')?.addEventListener('click', () => {
-            const visible = visiblePanels();
-            const currentIndex = visible.indexOf(activePanel);
-            activate(visible[(currentIndex - 1 + visible.length) % visible.length], true);
-        });
-        slider.querySelector('[data-service-next]')?.addEventListener('click', () => {
-            const visible = visiblePanels();
-            const currentIndex = visible.indexOf(activePanel);
-            activate(visible[(currentIndex + 1) % visible.length], true);
-        });
-        panels.forEach((panel) => {
-            panel.addEventListener('focusin', () => activate(panel, true));
-        });
-
-        const initialPanel = activePanel;
-        setFilter(activeFilter, false);
-        activate(initialPanel);
-        track.addEventListener('scroll', () => {
-            if (framePending) return;
-            framePending = true;
-            requestAnimationFrame(syncActive);
-        }, {passive: true});
-        window.addEventListener('resize', syncActive, {passive: true});
-        centerPanel(activePanel, 'auto');
-    });
-};
+    // Native scroll snapping handles touch and trackpads. Update the controls when it settles.
+    let settle;
+    track.addEventListener('scroll', () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+            const nearest = visible.reduce((best, slide) =>
+                Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(best.offsetLeft - track.scrollLeft) ? slide : best);
+            if (nearest !== active) select(nearest);
+        }, 120);
+    }, {passive: true});
+    new ResizeObserver(() => go(active, 'instant')).observe(track);
+    gallery.dataset.ready = '';
+    go(active, 'instant');
+}
 
 onReady(() => {
     try {
@@ -235,8 +125,7 @@ onReady(() => {
         console.error(error);
     }
 
-    mountOfferCarousels();
-    mountServiceSliders();
+    document.querySelectorAll('[data-gallery]').forEach(mountGallery);
 
     // Navigation: a full-height index on small screens.
     const navToggle = document.querySelector('[data-nav-toggle]');
@@ -303,7 +192,7 @@ onReady(() => {
     mountContours();
     mountResolve();
 
-    if (mountDirector()) return;
+    if (mountStageAndVideo()) return;
 
     // Without the stage, the header still follows the ground beneath it.
     const header = document.querySelector('.studio-header');

@@ -7,7 +7,6 @@
 import {createRenderer, DEFAULTS, FORMS, rotation} from './stage.js';
 
 const STORE = 'lamlab:stage';
-const MOTION = 'lamlab:motion';
 
 function ease(x) {
     const t = Math.min(1, Math.max(0, x));
@@ -21,14 +20,13 @@ function readList(el, key, fallback, small) {
     return fallback.map((value, index) => (Number.isFinite(values[index]) ? values[index] : value));
 }
 
-export function mountDirector() {
+export function mountDirector(initialMotion) {
     const elements = [...document.querySelectorAll('[data-scene]')];
     if (!elements.length || !('WebGLRenderingContext' in window) || navigator.connection?.saveData) return null;
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(pointer: fine)');
     const header = document.querySelector('.studio-header');
-    const toggles = [...document.querySelectorAll('[data-motion-toggle]')];
     let small = innerWidth < 768;
 
     const back = document.createElement('canvas');
@@ -89,7 +87,7 @@ export function mountDirector() {
     const palettes = [...document.querySelectorAll('[data-palette]')];
     const defaultInk = document.body.dataset.paletteDefault === 'ink' ? 1 : 0;
 
-    let motionOn = !reduced.matches && localStorage.getItem(MOTION) !== 'off';
+    let motionOn = initialMotion;
     const pointer = {x: 0, y: 0, tx: 0, ty: 0};
     let time = 0;
     let intro = null;
@@ -102,17 +100,6 @@ export function mountDirector() {
     } catch {
         // Session storage can be unavailable; the stage simply starts fresh.
     }
-
-    const syncToggles = () => {
-        toggles.forEach((button) => {
-            button.hidden = reduced.matches;
-            button.setAttribute('aria-pressed', String(!motionOn));
-            button.setAttribute('aria-label', motionOn ? 'Pause motion' : 'Play motion');
-            const label = button.querySelector('[data-motion-label]');
-            if (label) label.textContent = motionOn ? 'Motion on' : 'Motion off';
-        });
-    };
-    syncToggles();
 
     const anchorPoints = (scene, vw, vh) => {
         const points = [];
@@ -391,20 +378,6 @@ export function mountDirector() {
         measure();
     });
 
-    toggles.forEach((button) => button.addEventListener('click', () => {
-        motionOn = !motionOn;
-        localStorage.setItem(MOTION, motionOn ? 'on' : 'off');
-        last = 0;
-        syncToggles();
-        invalidate();
-    }));
-
-    reduced.addEventListener('change', () => {
-        motionOn = !reduced.matches && localStorage.getItem(MOTION) !== 'off';
-        syncToggles();
-        invalidate();
-    });
-
     window.addEventListener('pointermove', (event) => {
         if (!finePointer.matches) return;
         pointer.tx = (event.clientX / innerWidth) * 2 - 1;
@@ -443,5 +416,11 @@ export function mountDirector() {
     });
 
     invalidate();
-    return {invalidate};
+    return {
+        setMotion(enabled) {
+            motionOn = enabled;
+            last = 0;
+            invalidate();
+        },
+    };
 }

@@ -3,8 +3,18 @@
 @php $breadcrumb = [['title' => 'Studio'], ['title' => 'Homepage']]; @endphp
 @section('content')
     <div class="row"><div class="col-lg-10 offset-lg-1"><x-alert /><div class="card"><div class="card-body">
-        <form method="POST" action="{{ route('studio-settings.update') }}">
+        <form method="POST" enctype="multipart/form-data" action="{{ route('studio-settings.update') }}">
             @csrf @method('PUT')
+            <div class="mb-5">
+                <label class="form-label" for="hero_video">Hero background video</label>
+                <video class="d-block rounded mb-3 w-100" style="max-width: 28rem" src="{{ $studio->heroVideoUrl() }}" controls muted playsinline preload="metadata" aria-label="Current hero background video"></video>
+                <input type="file" class="form-control" id="hero_video" name="hero_video" accept="video/mp4,video/webm" aria-describedby="hero_video_help">
+                <div class="form-text" id="hero_video_help">Upload an MP4 or WebM up to 36 MB. The homepage plays it silently on a loop.</div>
+                @include('admin.partials.field-error', ['name' => 'hero_video'])
+                @if ($studio->hero_video_path)
+                    <label class="form-check mt-2"><input class="form-check-input" type="checkbox" name="reset_hero_video" value="1"> Restore Intelligence Engineered</label>
+                @endif
+            </div>
             @foreach (['hero_eyebrow' => 'Eyebrow', 'hero_title' => 'Hero title', 'cta_title' => 'CTA title', 'cta_label' => 'CTA button', 'seo_title' => 'SEO title'] as $name => $label)
                 <div class="mb-4"><label class="form-label" for="{{ $name }}">{{ $label }}</label>
                     <input class="form-control" id="{{ $name }}" name="{{ $name }}" value="{{ old($name, $studio->$name) }}"></div>

@@ -25,6 +25,6 @@ class PageController extends Controller
             ? \App\Models\PortfolioSkill::visible()->get()->groupBy('category')
             : collect();
 
-        return view('storefront.pages.show', compact('page', 'seo', 'preview', 'studio', 'skills'));
+        return view($slug === 'about' ? 'storefront.pages.about' : 'storefront.pages.show', compact('page', 'seo', 'preview', 'studio', 'skills'));
     }
 }
