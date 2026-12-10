@@ -24,7 +24,7 @@ class GeneralSettings extends Settings
 
     public ?string $phone;
 
-    public string $whatsapp_number;
+    public ?string $whatsapp_number;
 
     public ?string $address;
 

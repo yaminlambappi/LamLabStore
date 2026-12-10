@@ -115,6 +115,8 @@ it('updates store settings per group with validation', function () {
     $this->actingAs($this->admin)->put(route('settings.update', 'general'), [
         'brand_name' => 'LamLab Studio', 'tagline' => 'Tools for builders', 'currency' => 'USD', 'tax_note' => 'USD prices.',
         'footer_text' => 'Independent studio.', 'support_email' => 'support@lamlab.me',
+        'phone' => null, 'whatsapp_number' => null, 'address' => null,
+        'support_hours' => null, 'support_response_time' => null, 'announcement_url' => null,
         'social_links' => ['x' => 'https://x.com/lamlab', 'github' => '', 'evil' => 'https://evil.test'],
         'logo' => UploadedFile::fake()->image('logo.png', 200, 200),
     ])->assertRedirect(route('settings.edit', ['tab' => 'general']));
@@ -122,7 +124,8 @@ it('updates store settings per group with validation', function () {
     $general = app(GeneralSettings::class)->refresh();
     expect($general->brand_name)->toBe('LamLab Studio')
         ->and($general->social_links)->toBe(['x' => 'https://x.com/lamlab'])
-        ->and($general->logo_path)->toStartWith('branding/');
+        ->and($general->logo_path)->toStartWith('branding/')
+        ->and($general->whatsapp_number)->toBeNull();
     Storage::disk('public')->assertExists($general->logo_path);
 
     $this->actingAs($this->admin)->put(route('settings.update', 'general'), ['brand_name' => '', 'currency' => 'EUR'])->assertSessionHasErrors(['brand_name', 'currency']);
