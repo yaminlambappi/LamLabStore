@@ -14,6 +14,9 @@
         <header class="works-head">
             <h2 id="offers-heading" class="works-title">{{ ($catalog ?? false) ? 'Explore packages' : 'Offers' }}<span class="accent-stop">.</span></h2>
             <p class="works-note">{{ $studioCopy['offers_lead'] }}</p>
+            @if (($foundingSpots ?? 0) > 0)
+                <p class="mono">{{ $foundingSpots }} founding {{ \Illuminate\Support\Str::plural('spot', $foundingSpots) }} left</p>
+            @endif
         </header>
         @if ($carousel)
             <div class="offer-carousel" data-offer-carousel data-gallery aria-labelledby="offers-heading" role="region" aria-roledescription="carousel">
