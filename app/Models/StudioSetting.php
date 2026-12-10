@@ -20,6 +20,7 @@ class StudioSetting extends Model
         'cta_title', 'cta_body', 'cta_label',
         'show_services', 'show_projects', 'show_skills', 'show_founder', 'show_insights', 'show_products', 'show_testimonials',
         'seo_title', 'seo_description',
+        'founding_spots_remaining', 'content_version', 'managed_by', 'content_hash',
     ];
 
     protected function casts(): array

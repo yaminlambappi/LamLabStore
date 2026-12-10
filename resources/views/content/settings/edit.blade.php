@@ -70,6 +70,11 @@
                                         <label class="form-label" for="phone">Phone</label>
                                         <input type="text" name="phone" id="phone" class="form-control" value="{{ old('phone', $general->phone) }}" maxlength="40">
                                     </div>
+                                    <div class="col-md-6 mb-5">
+                                        <label class="form-label" for="whatsapp_number">WhatsApp number</label>
+                                        <input type="text" name="whatsapp_number" id="whatsapp_number" class="form-control" value="{{ old('whatsapp_number', $general->whatsapp_number) }}" maxlength="40" placeholder="+1 202 555 0101">
+                                        <div class="form-text">Include the country code. Leave blank to hide the WhatsApp link.</div>
+                                    </div>
                                     <div class="col-md-8 mb-5">
                                         <label class="form-label" for="address">Business address</label>
                                         <input type="text" name="address" id="address" class="form-control" value="{{ old('address', $general->address) }}" maxlength="300">

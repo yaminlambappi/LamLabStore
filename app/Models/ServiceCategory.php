@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ServiceCategory extends Model
 {
-    protected $fillable = ['name', 'slug', 'summary', 'sort_order', 'is_published'];
+    protected $fillable = ['name', 'slug', 'summary', 'sort_order', 'is_published', 'managed_by', 'content_hash'];
 
     protected function casts(): array
     {

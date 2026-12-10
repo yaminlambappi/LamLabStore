@@ -28,9 +28,9 @@ class ContactEnquiry extends Model
 
     public const TYPES = [
         'general' => 'General question',
-        'support' => 'Product support',
-        'sales' => 'Pre-sales question',
-        'licensing' => 'Licensing',
+        'support' => 'Help with work already delivered',
+        'sales' => 'A new project',
+        'licensing' => 'A written agreement',
     ];
 
     public const STATUSES = [
@@ -41,7 +41,7 @@ class ContactEnquiry extends Model
         'spam' => 'Spam',
     ];
 
-    protected $fillable = ['customer_id', 'name', 'email', 'type', 'subject', 'order_reference', 'message', 'status', 'ip_address', 'user_agent', 'responded_at'];
+    protected $fillable = ['customer_id', 'name', 'email', 'type', 'subject', 'order_reference', 'message', 'status', 'ip_address', 'user_agent', 'responded_at', 'phone', 'service_name', 'budget', 'source_page'];
 
     protected function casts(): array
     {

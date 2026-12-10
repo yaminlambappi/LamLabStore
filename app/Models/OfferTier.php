@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class OfferTier extends Model
 {
-    protected $fillable = ['booking_key', 'name', 'format', 'summary', 'price', 'monthly', 'from', 'delivery', 'sort_order'];
+    protected $fillable = ['studio_offer_id', 'booking_key', 'name', 'format', 'summary', 'price', 'monthly', 'from', 'delivery', 'sort_order', 'price_label', 'managed_by', 'content_hash'];
+
+    protected function casts(): array
+    {
+        return ['from' => 'boolean'];
+    }
 }

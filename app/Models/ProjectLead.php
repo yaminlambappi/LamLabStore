@@ -38,6 +38,7 @@ class ProjectLead extends Model
     protected $fillable = [
         'name', 'email', 'company', 'service_id', 'service_name', 'description', 'budget', 'timeline',
         'offer_slug', 'offer_name', 'deadline', 'reference_url',
+        'phone', 'source_page',
         'status', 'notes', 'ip_address', 'user_agent',
     ];
 

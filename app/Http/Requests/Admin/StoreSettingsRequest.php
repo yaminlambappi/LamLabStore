@@ -52,6 +52,7 @@ class StoreSettingsRequest extends FormRequest
                 'support_email' => ['nullable', 'email', 'max:190'],
                 'notification_email' => ['nullable', 'email', 'max:190'],
                 'phone' => ['nullable', 'string', 'max:40'],
+                'whatsapp_number' => ['nullable', 'string', 'max:40'],
                 'address' => ['nullable', 'string', 'max:300'],
                 'currency' => ['required', Rule::in(['USD'])],
                 'tax_note' => ['required', 'string', 'max:300'],
