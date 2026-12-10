@@ -3,7 +3,7 @@
 return [
     'insights_enabled' => env('INSIGHTS_ENABLED', false),
     'engineer_availability_line' => env('ENGINEER_AVAILABILITY_LINE'),
-    'project_inquiries_to' => 'hello@lamlab.me',
+    'project_inquiries_to' => 'connect@lamlab.me',
 
     'assistant' => [
         'enabled' => env('STUDIO_ASSISTANT_ENABLED', true),

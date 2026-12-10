@@ -16,7 +16,7 @@ If it is useful, I can look for 20 minutes this week. No deck.
 
 Yamin
 LamLab
-hello@lamlab.me
+connect@lamlab.me
 
 ## 2. Repetitive manual work
 
@@ -32,7 +32,7 @@ Worth 20 minutes only if that job is eating a morning every week.
 
 Yamin
 LamLab
-hello@lamlab.me
+connect@lamlab.me
 
 ## 3. No video
 
@@ -48,4 +48,4 @@ Happy to spend 20 minutes on which one is actually worth it.
 
 Yamin
 LamLab
-hello@lamlab.me
+connect@lamlab.me

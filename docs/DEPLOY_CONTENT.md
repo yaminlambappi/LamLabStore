@@ -38,7 +38,7 @@ If Cloudflare is caching HTML, purge the home page, `/services`, `/offers`, and 
 - `/services/ai-chat-agent` shows $299 and a booking link.
 - `/offers/landing-pages` redirects to web applications.
 - `/start?service=ai-chat-agent` pre-selects that service.
-- Submit a test inquiry. It should arrive at `hello@lamlab.me` only if a queue worker is running.
+- Submit a test inquiry. It should arrive at `connect@lamlab.me` only if a queue worker is running. A visitor who replies to the acknowledgement reaches that same address.
 
 ## Rollback
 

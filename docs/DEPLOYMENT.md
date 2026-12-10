@@ -84,7 +84,7 @@ Secrets live only in `/var/www/lamlab/shared/.env`, never in git or the database
 | `QUEUE_CONNECTION` | `database` (or `redis`) |
 | `CACHE_STORE` | `database` (or `redis`) |
 | `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION` | your transactional email provider (Postmark, SES, Mailgun, SMTP, …) |
-| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | a verified sender on `lamlab.me` (configure SPF/DKIM/DMARC in Cloudflare DNS) |
+| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | `connect@lamlab.me` and `LamLab` (configure SPF/DKIM/DMARC in Cloudflare DNS for that sender) |
 | `MEDIA_DISK` | `gcs` (or `public` for local media) |
 | `ASSETS_DISK` | `gcs_private` (or `assets` for private local storage) |
 | `GCS_PROJECT_ID` | your GCP project ID |

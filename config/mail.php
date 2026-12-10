@@ -96,8 +96,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        'address' => env('MAIL_FROM_ADDRESS', 'connect@lamlab.me'),
+        'name' => env('MAIL_FROM_NAME', 'LamLab'),
     ],
 
 ];

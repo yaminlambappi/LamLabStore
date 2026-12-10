@@ -29,7 +29,7 @@ Seeders: `ContentSeeder` (pages, first-or-create), `StudioOfferSeeder` (`databas
 - Homepage hero is “Give your idea a working form.” The brand lines “Intelligence, Engineered.” and “Software & AI Studio” are not on the site.
 - Public offers are a 15s/30s video ($149/$249), a website chatbot ($450 + $49/month), a landing page ($400), and a custom system (from $1,500). Booking keys are still `sci-fi-teaser` and `sci-fi-trailer`.
 - Services have no public prices: custom software, full-stack web, backend and APIs, AI solutions, SaaS and product engineering. Landing pages are sold; the launch catalog does not include them.
-- Support and legal pages still describe Gumroad downloads and digital products. The contact form can notify `hello@example.com` when `notification_email` is empty. Project inquiries already go to `hello@lamlab.me`.
+- Support and legal pages still describe Gumroad downloads and digital products. The contact form can notify `hello@example.com` when `notification_email` is empty. Project inquiries were addressed to `hello@lamlab.me`; the studio address is `connect@lamlab.me`.
 - Testimonials are empty. Nothing fake is published. `/demos` is an empty state until real files exist. The portfolio page is the real engineer page and should stay.
 - SEO title on the homepage repeats “LamLab” because the stored title already contains the brand and the layout appends it again.
 

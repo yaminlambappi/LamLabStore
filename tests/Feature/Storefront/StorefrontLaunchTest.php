@@ -167,8 +167,8 @@ it('prefills the offer, saves the booking and queues both emails', function () {
         ->and($lead->deadline)->toBe($deadline)
         ->and($lead->reference_url)->toBe('https://example.com/brief');
 
-    Mail::assertQueued(ProjectLeadReceivedMail::class, fn ($mail) => $mail->hasTo('hello@lamlab.me') && $mail->lead->is($lead));
-    Mail::assertQueued(ProjectLeadAcknowledgementMail::class, fn ($mail) => $mail->hasTo($lead->email));
+    Mail::assertQueued(ProjectLeadReceivedMail::class, fn ($mail) => $mail->hasTo('connect@lamlab.me') && $mail->lead->is($lead));
+    Mail::assertQueued(ProjectLeadAcknowledgementMail::class, fn ($mail) => $mail->hasTo($lead->email) && $mail->envelope()->replyTo[0]->address === 'connect@lamlab.me');
     (new ProjectLeadAcknowledgementMail)->assertSeeInText('reply within 24 hours');
 });
 
