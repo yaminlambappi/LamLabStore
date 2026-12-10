@@ -34,5 +34,8 @@
     </main>
 
     @include('storefront.partials.footer')
+    @if (empty($preview) && empty($private) && \App\Support\StudioAssistant::enabled())
+        @include('storefront.partials.assistant')
+    @endif
 </body>
 </html>

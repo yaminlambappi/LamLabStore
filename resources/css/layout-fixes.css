@@ -749,3 +749,74 @@ html.js .scene :is(.reason-list,.method-track) li h3 { opacity: 1; }
     transform: translateX(var(--slide-distance,0));
 }
 .write-slide:hover { border-color: var(--lime); }
+
+.studio-agent {
+    position: fixed;
+    z-index: 60;
+    right: max(1rem,env(safe-area-inset-right));
+    bottom: max(1rem,env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: end;
+    gap: .6rem;
+    color: var(--cream);
+    font-family: var(--sans);
+}
+.studio-agent [hidden], .studio-agent[hidden] { display: none; }
+.agent-launch, .agent-panel header { display: flex; align-items: center; gap: .7rem; }
+.agent-launch {
+    min-height: 3rem;
+    padding: .4rem 1.05rem .4rem .55rem;
+    border: 1px solid var(--lime);
+    border-radius: 3rem;
+    color: var(--ink-2);
+    background: var(--lime);
+    box-shadow: 0 .4rem 1.8rem #12170f55;
+    font-weight: 700;
+}
+.agent-mark {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--ink-2);
+}
+.agent-nudge, .agent-panel {
+    width: min(24rem,calc(100vw - 2rem));
+    border: 1px solid var(--rule-strong);
+    background: var(--ink-2);
+    box-shadow: 0 .8rem 3rem #12170f55;
+}
+.agent-nudge { display: flex; align-items: flex-start; max-width: 18rem; border-radius: 1rem 1rem .2rem 1rem; }
+.agent-nudge button:first-child { padding: .85rem 0 .85rem 1rem; text-align: left; font-size: .9rem; }
+.agent-nudge button:last-child, .agent-panel header button { flex: none; width: 2.75rem; height: 2.75rem; font-size: 1.4rem; }
+.agent-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: min(37rem,calc(100dvh - 6rem));
+    overflow: hidden;
+    border-top: 3px solid var(--lime);
+    border-radius: .4rem .4rem 1.2rem .4rem;
+}
+.agent-panel header { flex: none; padding: .55rem .75rem; border-bottom: 1px solid var(--rule); }
+.agent-panel h2 { flex: 1; color: var(--cream); font: 700 1rem/1.15 var(--sans); }
+.agent-scroll { padding: 1rem; overflow: auto; overscroll-behavior: contain; }
+.agent-intro { max-width: 20ch; font: 400 1.45rem/1.1 var(--serif); letter-spacing: -.04em; }
+.agent-prompts { display: grid; justify-items: start; gap: .45rem; margin-top: 1rem; }
+.agent-prompts button { border: 1px solid var(--rule-strong); border-radius: 1.2rem; padding: .5rem .8rem; color: var(--lilac); text-align: left; font-size: .85rem; }
+.agent-bubble { margin: .8rem 0 0; padding: .7rem .85rem; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 .95rem/1.5 var(--sans); }
+.agent-user { margin-left: 1.8rem; background: var(--paper-2); border-radius: .9rem .9rem 0 .9rem; }
+.agent-reply { border-left: 2px solid var(--lime); }
+.agent-panel a { display: block; margin-top: .55rem; color: var(--lime); text-decoration: underline; }
+.agent-compose { display: flex; gap: .4rem; border-top: 1px solid var(--rule); padding: .7rem .8rem .35rem; }
+.agent-compose input { min-width: 0; flex: 1; padding: .6rem; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--cream); font-size: 1rem; }
+.agent-compose button { padding: 0 .9rem; border-radius: 2rem; background: var(--lime); color: var(--ink); font-weight: 700; }
+.agent-panel button:disabled { opacity: .55; }
+.agent-panel small, [data-agent-status] { color: var(--muted); font-size: .78rem; }
+.agent-panel small { padding: .3rem .9rem .7rem; }
+[data-agent-status]:not(:empty) { margin-top: .8rem; }
+@media (max-width: 48rem) {
+    body:has(.offer-booking) .studio-agent { bottom: calc(4.8rem + env(safe-area-inset-bottom)); }
+    body:has(.offer-booking) .agent-panel { max-height: calc(100dvh - 10rem); }
+}
+body:has(.phpdebugbar-minimized) .studio-agent { margin-bottom: 5rem; }

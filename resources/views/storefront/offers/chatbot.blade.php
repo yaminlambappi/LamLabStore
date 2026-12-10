@@ -1,4 +1,7 @@
-@php($chatbotEnabled = \App\Support\LamLabChatbot::enabled())
+@php
+    $assistantEnabled = \App\Support\StudioAssistant::enabled();
+    $chatbotEnabled = ! $assistantEnabled && \App\Support\LamLabChatbot::enabled();
+@endphp
 @if ($chatbotEnabled)
     @push('head')
         <script type="module" src="{{ asset('js/storefront-chatbot.js') }}"></script>
@@ -20,6 +23,9 @@
                     <ol class="cut-list" role="log" aria-label="Chat transcript" data-chat-log hidden></ol>
                 </form>
                 <noscript><p>Enable JavaScript to try the demo.</p></noscript>
+            @elseif ($assistantEnabled)
+                <p class="service-price">Try the studio assistant with a question from your own customers. See how it moves from a conversation to a project brief.</p>
+                <button type="button" class="transmit" data-open-assistant>Try the AI assistant</button>
             @else
                 <p class="service-price">{{ \App\Support\LamLabChatbot::UNAVAILABLE }}</p>
             @endif

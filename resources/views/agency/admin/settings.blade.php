@@ -23,6 +23,16 @@
                 <div class="mb-4"><label class="form-label" for="{{ $name }}">{{ $label }}</label>
                     <textarea class="form-control" id="{{ $name }}" name="{{ $name }}" rows="3">{{ old($name, $studio->$name) }}</textarea></div>
             @endforeach
+            <fieldset class="mt-6" id="assistant-knowledge">
+                <legend>AI assistant knowledge</legend>
+                <p>Published offers, prices, services and FAQs are included automatically. Add visitor-facing guidance here. Do not enter credentials or private client information.</p>
+                @foreach (\App\Models\StudioSetting::KNOWLEDGE_FIELDS as $key => $label)
+                    <label class="d-block mb-4">{{ $label }}
+                        <textarea class="form-control" name="assistant_knowledge[{{ $key }}]" rows="3" maxlength="6000">{{ old('assistant_knowledge.'.$key, $studio->assistant_knowledge[$key] ?? '') }}</textarea>
+                    </label>
+                    @include('admin.partials.field-error', ['name' => 'assistant_knowledge.'.$key])
+                @endforeach
+            </fieldset>
             <h3 class="h5 mt-6">Storefront page stories</h3>
             @foreach(config('studio_stories') as $key => $default)
                 <label class="d-block mb-4">{{ ucfirst(str_replace('_',' ',$key)) }}

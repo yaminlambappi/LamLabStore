@@ -7,8 +7,16 @@ use Illuminate\Support\Facades\Storage;
 
 class StudioSetting extends Model
 {
+    public const KNOWLEDGE_FIELDS = [
+        'business' => 'Business, ideal clients and industries',
+        'solutions' => 'Solutions, use cases and examples',
+        'qualification' => 'Discovery questions and package fit',
+        'delivery' => 'Delivery process, policies and limitations',
+        'handoff' => 'When and how to involve the studio',
+    ];
+
     protected $fillable = [
-        'hero_video_path', 'page_copy', 'hero_eyebrow', 'hero_title', 'hero_body', 'intro', 'why_items', 'process_steps',
+        'assistant_knowledge', 'hero_video_path', 'page_copy', 'hero_eyebrow', 'hero_title', 'hero_body', 'intro', 'why_items', 'process_steps',
         'cta_title', 'cta_body', 'cta_label',
         'show_services', 'show_projects', 'show_skills', 'show_founder', 'show_insights', 'show_products', 'show_testimonials',
         'seo_title', 'seo_description',
@@ -17,6 +25,7 @@ class StudioSetting extends Model
     protected function casts(): array
     {
         return [
+            'assistant_knowledge' => 'array',
             'page_copy' => 'array',
             'why_items' => 'array',
             'process_steps' => 'array',

@@ -172,3 +172,11 @@ To roll back:
 3. Send a Gumroad test ping and confirm a processed event plus a *Test* order.
 4. Submit the contact form and confirm the notification email arrives.
 5. Request a library sign-in link for a customer email and confirm the email arrives.
+
+### Studio AI assistant
+
+The public assistant uses Vertex AI in `vidgen-504817`. The PHP runtime needs Google Application Default Credentials with permission to call Vertex AI in that project. On Google Cloud, attach a service account with the Vertex AI User role to the workload. For local development, `gcloud auth application-default login` supplies ADC. Credentials stay on the server.
+
+`GOOGLE_CLOUD_PROJECT` and `STUDIO_ASSISTANT_MODEL` override the project and model. `STUDIO_ASSISTANT_ENABLED=false` disables the public assistant. `CHATBOT_DAILY_CAP` sets the shared daily model-call budget for the assistant and legacy demo. The greeting makes no model call. Conversation context and editable inquiry drafts use the configured Laravel cache and expire after two hours of inactivity for conversations, or two hours from creation for drafts.
+
+Under **Studio → Homepage → AI assistant knowledge**, edit visitor-facing business guidance. Published packages, prices, services, payment terms and FAQs are read at reply time.

@@ -32,7 +32,7 @@
                 <div class="brief-block">
                     <label class="eyebrow" for="description">Project description <span aria-hidden="true">*</span></label>
                     <p class="brief-help" id="description-help">Describe the work in at least 20 characters.</p>
-                    <textarea id="description" name="description" @error('description') aria-invalid="true" @enderror rows="4" placeholder="What would you like to build or change?" required minlength="20" maxlength="5000" aria-describedby="description-help{{ $errors->has('description') ? ' description-error' : '' }}" class="input">{{ old('description', request()->boolean('sample') ? 'I would like a free 10-second sample. ' : '') }}</textarea>
+                    <textarea id="description" name="description" @error('description') aria-invalid="true" @enderror rows="4" placeholder="What would you like to build or change?" required minlength="20" maxlength="5000" aria-describedby="description-help{{ $errors->has('description') ? ' description-error' : '' }}" class="input">{{ old('description', request()->boolean('sample') ? 'I would like a free 10-second sample. ' : $assistantBrief) }}</textarea>
                     @error('description')<p class="field-error" id="description-error">{{ $message }}</p>@enderror
                 </div>
                 <details class="brief-options" @if (request()->filled('offer') || request()->filled('service') || collect(['offer','service_id','company','budget','timeline','deadline','reference_url'])->contains(fn ($field) => filled(old($field)) || $errors->has($field))) open @endif>

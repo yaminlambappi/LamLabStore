@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Support\OfferCatalog;
 use App\Support\Seo;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -24,6 +25,7 @@ class ProjectInquiryController extends Controller
             ->breadcrumbs([['Home', route('storefront.home')], ['Start a project', route('storefront.inquiry')]]);
 
         return view('storefront.inquiry', [
+            'assistantBrief' => Str::isUuid(request()->query('assistant')) ? Cache::get('assistant:draft:' . session()->getId() . ':' . request()->query('assistant'), '') : '',
             'seo' => $seo,
             'services' => Service::published()->orderBy('sort_order')->get(),
             'packages' => OfferCatalog::packages(),

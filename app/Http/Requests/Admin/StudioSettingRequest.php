@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\StudioSetting;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StudioSettingRequest extends FormRequest
@@ -14,6 +15,8 @@ class StudioSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'assistant_knowledge' => ['sometimes', 'array:' . implode(',', array_keys(StudioSetting::KNOWLEDGE_FIELDS))],
+            'assistant_knowledge.*' => ['nullable', 'string', 'max:6000'],
             'page_copy' => ['sometimes', 'array:' . implode(',', array_keys(config('studio_stories')))],
             'page_copy.*' => ['required', 'string', 'max:1500'],
             'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:36864'],
@@ -54,7 +57,7 @@ class StudioSettingRequest extends FormRequest
         };
 
         return [
-            ...$this->safe()->only('page_copy'),
+            ...$this->safe()->only(['page_copy', 'assistant_knowledge']),
             'hero_eyebrow' => $this->input('hero_eyebrow'),
             'hero_title' => $this->input('hero_title'),
             'hero_body' => $this->input('hero_body'),

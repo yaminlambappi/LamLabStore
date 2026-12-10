@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
     config([
+        'storefront_launch.assistant.enabled' => false,
         'storefront_launch.chatbot.enabled' => true,
         'storefront_launch.chatbot.api_key' => 'test-key',
         'storefront_launch.chatbot.daily_cap' => 200,

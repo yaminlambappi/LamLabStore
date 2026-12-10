@@ -5,6 +5,12 @@ return [
     'engineer_availability_line' => env('ENGINEER_AVAILABILITY_LINE'),
     'project_inquiries_to' => 'hello@lamlab.me',
 
+    'assistant' => [
+        'enabled' => env('STUDIO_ASSISTANT_ENABLED', true),
+        'project' => env('GOOGLE_CLOUD_PROJECT', 'vidgen-504817'),
+        'model' => env('STUDIO_ASSISTANT_MODEL', 'gemini-3.1-flash-lite'),
+    ],
+
     'chatbot' => [
         'enabled' => env('CHATBOT_ENABLED', false),
         'api_key' => env('GEMINI_API_KEY'),
