@@ -30,7 +30,7 @@ class SeedLamlabContent extends Command
                 'snapshot' => ! $dry && ! $this->option('no-snapshot'),
                 'rollback' => $this->option('rollback') ?: null,
                 'path' => $this->option('path') ?: null,
-                'write_report' => true,
+                'write_report' => ! $dry,
             ]);
         } catch (\Throwable $exception) {
             $this->error($exception->getMessage());
