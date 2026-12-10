@@ -4,33 +4,14 @@
 @section('room', 'service')
 
 @section('content')
-    @php
-        $form = match ($service->category?->slug) {
-            'applied-ai' => 'knot',
-            'backend-apis' => 'bus',
-            'product-engineering' => 'ruled',
-            'custom-software' => 'pinch',
-            default => 'signal',
-        };
-        $shape = match ($form) {
-            'knot' => '3 5 2.4 0.3',
-            'bus' => '-1.02 -0.5 7 16',
-            'ruled' => '3 1.8 0.45 1.3',
-            'pinch' => '1 90 0 0',
-            default => '10 0.07 1.2 0',
-        };
-    @endphp
     <article>
-        <section class="scene room-open room-ink" data-palette="ink" data-scene="{{ $form }}" data-scene-place="0.22 0 0.58 0" data-scene-place-sm="0 0.05 0.42 0" data-scene-shape="{{ $shape }}" data-scene-tone="1 0.7" aria-labelledby="service-title">
-            <i class="stage-anchor room-anchor" data-anchor aria-hidden="true"></i>
-            <div class="container-page room-open-grid">
-                <p class="eyebrow">{{ $service->category?->name }}</p>
-                <h1 id="service-title" class="room-title is-narrow">{{ $service->name }}</h1>
-                <p class="room-lead">{{ $service->summary }}</p>
-                <x-storefront.plate number="01" :title="ucfirst($form).' form'" :lines="['Category '.$service->category?->slug, 'Scoped and quoted in writing']" class="room-plate" />
-            </div>
-            <div class="room-measure" aria-hidden="true"><x-storefront.signature :text="$service->name" /></div>
-        </section>
+        <x-storefront.catalog-hero :eyebrow="$service->category?->name ?? 'Software engineering'" :title="$service->name" study="standing-wave">
+            {{ $service->summary }}
+            <x-slot:actions>
+                <a class="catalog-button" href="{{ route('storefront.inquiry', ['service' => $service->id]) }}">Discuss this service ↗</a>
+                <a class="catalog-link" href="{{ route('storefront.services.index') }}">All services</a>
+            </x-slot:actions>
+        </x-storefront.catalog-hero>
 
         <section class="scene service-body" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 16 3 0" data-scene-tone="0.32 0" aria-label="Service brief">
             <div class="container-page service-anatomy">

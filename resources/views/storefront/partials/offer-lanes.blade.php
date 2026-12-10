@@ -1,5 +1,8 @@
 @php
     $offers = \App\Support\OfferCatalog::pages();
+    if ($catalog ?? false) {
+        $offers = collect($offers)->sortBy(fn ($offer) => $offer['demo_category'] === 'Promo video' ? 1 : 0)->all();
+    }
     $carousel = ($carousel ?? false) && count($offers) > 1;
     $offerCategories = collect($offers)->pluck('demo_category')->unique()->values();
     $initialOfferSlug = array_key_exists('landing-pages', $offers) ? 'landing-pages' : array_key_first($offers);
@@ -8,7 +11,7 @@
     @isset($number)<span class="index-numeral" aria-hidden="true">{{ sprintf('%02d', $number) }}</span>@endisset
     <div class="container-page">
         <header class="works-head">
-            <h2 id="offers-heading" class="works-title">Offers<span class="accent-stop">.</span></h2>
+            <h2 id="offers-heading" class="works-title">{{ ($catalog ?? false) ? 'Explore packages' : 'Offers' }}<span class="accent-stop">.</span></h2>
             <p class="works-note">{{ $studioCopy['offers_lead'] }}</p>
         </header>
         @if ($carousel)
@@ -34,10 +37,11 @@
                             @foreach ($offer['tiers'] as $key => $tier)
                                 <div class="offer-ticket">
                                     <span class="offer-ticket-symbol" aria-hidden="true">
-                                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-                                            <path d="M5 11h22v17H5zM5 11l3-7h22l-3 7M12 4l-3 7m10-7-3 7m10-7-3 7" />
-                                            <path d="m14 16 6 3.5-6 3.5z" />
-                                        </svg>
+                                        <x-storefront.service-symbol :category="match ($offer['demo_category']) {
+                                            'Chatbot', 'Promo video' => 'applied-ai',
+                                            'Web' => 'full-stack-web',
+                                            default => 'custom-software',
+                                        }" />
                                     </span>
                                     <span class="offer-ticket-divider" aria-hidden="true"></span>
                                     <div class="offer-ticket-copy">

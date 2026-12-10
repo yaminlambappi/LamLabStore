@@ -117,7 +117,40 @@ function mountGallery(gallery) {
     go(active, 'instant');
 }
 
+function mountWriteSlide(link) {
+    const thumb = link.querySelector('.write-slide-thumb');
+    const field = document.querySelector(link.hash);
+    const focusField = () => field.focus();
+    let startX = null;
+    let travel = 0;
+
+    link.addEventListener('dragstart', event => event.preventDefault());
+    link.addEventListener('click', event => {
+        event.preventDefault();
+        focusField();
+    });
+    link.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        startX = event.clientX;
+        travel = link.clientWidth - thumb.offsetWidth - 8;
+        link.setPointerCapture(event.pointerId);
+    });
+    link.addEventListener('pointermove', event => {
+        if (startX === null || !event.isPrimary) return;
+        const distance = Math.max(0, Math.min(travel, event.clientX - startX));
+        link.style.setProperty('--slide-distance', distance + 'px');
+    });
+    link.addEventListener('pointerup', event => {
+        if (startX !== null && event.isPrimary && event.clientX - startX >= travel * .8) focusField();
+    });
+    link.addEventListener('lostpointercapture', () => {
+        startX = null;
+        link.style.removeProperty('--slide-distance');
+    });
+}
+
 onReady(() => {
+    document.querySelectorAll('[data-write-slide]').forEach(mountWriteSlide);
     try {
         mountArrivals();
     } catch (error) {

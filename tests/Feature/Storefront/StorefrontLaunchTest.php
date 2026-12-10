@@ -116,11 +116,11 @@ it('keeps the configured engineer line on the portfolio', function () {
 
 it('offers a comparison index and routes old library links to support', function () {
     $this->get('/offers')->assertOk()
-        ->assertSeeInOrder(['$149', '$249', '$450', '$400', '$1,500'])
+        ->assertSeeInOrder(['$450', '$400', '$1,500', '$149', '$249'])
         ->assertDontSee('data-offer-carousel', false);
     $this->get('/account')->assertRedirect('/contact?type=support');
     $this->get('/account/library')->assertRedirect('/contact?type=support');
-    $this->get('/offers/custom-systems')->assertSee('Free 10-second sample on request');
+    $this->get('/offers/custom-systems')->assertSee('Free 10-second workflow walkthrough on request');
     $this->get('/start?offer=custom-system&sample=1')->assertSee('I would like a free 10-second sample.');
 });
 

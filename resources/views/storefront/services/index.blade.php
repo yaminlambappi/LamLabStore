@@ -4,40 +4,40 @@
 @section('room', 'services')
 
 @section('content')
-    <section class="scene room-open room-ink" data-palette="ink" data-scene="bus" data-scene-shape="-1.02 -0.7 5 12" data-scene-shape-sm="-1.02 -0.82 4 8" data-scene-tone="0.7 0.55" aria-labelledby="services-title">
-        <span class="index-numeral" aria-hidden="true">01</span>
-        <div class="container-page room-open-grid">
-            <p class="eyebrow">Services</p>
-            <h1 id="services-title" class="room-title">
-                {{ $studioCopy['services_title'] }}
-            </h1>
-            <p class="room-lead">{{ $studioCopy['services_lead'] }}</p>
-            <x-storefront.plate number="01" title="Service bus" :lines="['One lane per capability', 'Hover a lane to isolate it']" class="room-plate" />
-        </div>
-        <div class="room-measure" aria-hidden="true"><x-storefront.signature text="services" /></div>
-    </section>
+    <x-storefront.catalog-hero eyebrow="Software engineering & AI agents" :title="$studioCopy['services_title']" study="phase-fold">
+        {{ $studioCopy['services_lead'] }}
+        <x-slot:actions>
+            <a href="#capabilities" class="catalog-button">Explore services <span aria-hidden="true">↓</span></a>
+            <a href="{{ route('storefront.inquiry') }}" class="catalog-link">Start a project ↗</a>
+        </x-slot:actions>
+    </x-storefront.catalog-hero>
 
-    <section class="scene works architecture-room" data-palette="paper" data-scene="bus" data-scene-shape="-1.02 -0.82 4 10" data-scene-shape-sm="-1.02 -0.88 3 8" data-scene-tone="0.38 0.45" aria-label="Service catalogue">
+    <section class="catalog-directory" id="capabilities" aria-labelledby="directory-heading">
         <div class="container-page">
-            @php($lane = 0)
-            @forelse ($categories as $category)
-                <section class="category-band" aria-labelledby="cat-{{ $category->slug }}">
-                    <header class="category-band-head">
-                        <p class="eyebrow">Category {{ sprintf('%02d', $loop->iteration) }}</p>
-                        <h2 id="cat-{{ $category->slug }}" class="category-title">{{ $category->name }}</h2>
-                        <i class="stage-anchor" data-anchor aria-hidden="true"></i>
-                    </header>
-                    <ol class="lane-list">
-                        @foreach ($category->services as $service)
-                            <li>@include('storefront.partials.service-row', ['index' => ++$lane, 'categorySlug' => $category->slug])</li>
-                        @endforeach
-                    </ol>
-                </section>
-            @empty
-                <x-storefront.empty-state icon="layers" title="No services published yet">
-                    <a href="{{ route('storefront.inquiry') }}" class="transmit"><span>Start a project</span><i aria-hidden="true"></i></a>
-                </x-storefront.empty-state>
-            @endforelse
+            <h2 class="works-title" id="directory-heading">Engineering services<span class="accent-stop">.</span></h2>
+            <div class="capability-grid">
+                @forelse ($categories as $category)
+                    <section class="capability-card" aria-labelledby="cat-{{ $category->slug }}">
+                        <header class="capability-head">
+                            <span class="capability-symbol" aria-hidden="true"><x-storefront.service-symbol :category="$category->slug" /></span>
+                            <h3 id="cat-{{ $category->slug }}">{{ $category->name }}</h3>
+                        </header>
+                        <ol class="capability-list">
+                            @foreach ($category->services as $service)
+                                <li><a href="{{ $service->url() }}">
+                                    <strong>{{ $service->name }}</strong>
+                                    <span>{{ $service->summary }}</span>
+                                    <i aria-hidden="true">↗</i>
+                                </a></li>
+                            @endforeach
+                        </ol>
+                    </section>
+                @empty
+                    <x-storefront.empty-state icon="layers" title="No services published yet">
+                        <a href="{{ route('storefront.inquiry') }}" class="transmit"><span>Start a project</span><i aria-hidden="true"></i></a>
+                    </x-storefront.empty-state>
+                @endforelse
+            </div>
         </div>
     </section>
 

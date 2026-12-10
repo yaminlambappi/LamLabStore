@@ -1,8 +1,15 @@
 @extends('storefront.layouts.app')
 
+@section('tone', 'ink')
+@section('room', 'offers')
+
 @section('content')
-    <x-storefront.page-header title="Offers and prices" eyebrow="Studio services" narrow>
+    <x-storefront.catalog-hero eyebrow="Studio offers" title="Software & AI agents.">
         {{ $studioCopy['offers_intro'] }}
-    </x-storefront.page-header>
-    @include('storefront.partials.offer-lanes')
+        <x-slot:actions>
+            <a href="#offers" class="catalog-button">Explore packages <span aria-hidden="true">↓</span></a>
+            <a class="catalog-link" href="{{ route('storefront.services.index') }}">Custom services ↗</a>
+        </x-slot:actions>
+    </x-storefront.catalog-hero>
+    @include('storefront.partials.offer-lanes', ['catalog' => true])
 @endsection

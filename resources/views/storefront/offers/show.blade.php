@@ -10,16 +10,15 @@
         $booking = route('storefront.inquiry', ['offer' => $firstKey]);
     @endphp
     <article class="offer-detail">
-        <div class="offer-intro">
-            <x-storefront.page-header :title="$offer['title']" eyebrow="Offers" narrow>
-                <p>{{ $offer['summary'] }}</p>
-                <p class="service-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}
-                    @if (count($packages) > 1) · {{ $first['format'] ?? $first['name'] }} <a class="text-link" href="#pricing">Compare tiers</a>@endif
-                </p>
-                <x-slot:actions><a href="{{ $booking }}" class="transmit"><span>Book this</span><i aria-hidden="true"></i></a></x-slot:actions>
-            </x-storefront.page-header>
-            <figure class="offer-frame" data-format="{{ $offer['demo_category'] }}" data-orientation="{{ $offer['orientation'] }}">@include('storefront.offers.media')</figure>
-        </div>
+        <x-storefront.catalog-hero :eyebrow="$offer['demo_category'].' / Studio offer'" :title="$offer['title']">
+            <p>{{ $offer['summary'] }}</p>
+            <p class="catalog-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}</p>
+            <x-slot:actions>
+                <a href="{{ $booking }}" class="catalog-button">Book this ↗</a>
+                <a href="#pricing" class="catalog-link">{{ count($packages) > 1 ? 'Compare tiers' : 'Pricing details' }} ↓</a>
+            </x-slot:actions>
+            <x-slot:media><figure class="offer-frame" data-orientation="{{ $offer['orientation'] }}">@include('storefront.offers.media')</figure></x-slot:media>
+        </x-storefront.catalog-hero>
 
         <section class="scene service-body" aria-labelledby="deliverables">
             <div class="container-page service-anatomy">
@@ -59,7 +58,7 @@
                     @include('storefront.demos.tiles')
                 @else
                     <div class="desk-plate">
-                        <h3>Free 10-second sample on request</h3>
+                        <h3>{{ $offer['demo_category'] === 'Promo video' ? 'Free 10-second sample on request' : 'Free 10-second workflow walkthrough on request' }}</h3>
                         <p>{{ $offer['demo_category'] === 'Promo video' ? 'Send your concept and references for a short preview.' : 'Request a short walkthrough of your proposed workflow.' }}</p>
                         <a class="text-link" href="{{ route('storefront.inquiry', ['offer' => $firstKey, 'sample' => 1]) }}">Request a sample</a>
                     </div>
