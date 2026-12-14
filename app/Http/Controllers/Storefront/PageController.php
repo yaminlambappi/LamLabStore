@@ -19,7 +19,8 @@ class PageController extends Controller
         $seo = Seo::make($page->meta_title ?: $page->title, $page->meta_description ?: ($page->summary ?: Markdown::plain($page->body)))
             ->canonical($page->url())
             ->noindex($preview)
-            ->breadcrumbs([['Home', route('storefront.home')], [$page->title, $page->url()]]);
+            ->breadcrumbs([['Home', route('storefront.home')], [$page->title, $page->url()]])
+            ->webpage();
 
         $studio = in_array($slug, ['about', 'how-we-work'], true) ? \App\Models\StudioSetting::query()->first() : null;
         $skills = $slug === 'about' && ($studio->show_skills ?? true)

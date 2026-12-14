@@ -1,7 +1,7 @@
 <a href="{{ $project->url() }}" class="exhibit">
     <figure class="exhibit-plate" data-resolve>
         @if ($cover = $project->coverUrl())
-            <img src="{{ $cover }}" alt="" loading="lazy" width="960" height="600">
+            <img src="{{ $cover }}" alt="{{ $project->title }}" loading="lazy" width="960" height="600">
         @else
             <canvas data-contour="{{ $project->slug }}" data-contour-levels="-0.8 -0.3 0.2 0.7" data-contour-period="160" aria-hidden="true"></canvas>
         @endif

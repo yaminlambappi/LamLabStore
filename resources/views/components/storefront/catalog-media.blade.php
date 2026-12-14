@@ -7,5 +7,5 @@
         @if ($controls)<a href="{{ $url }}">Open video</a>@endif
     </video>
 @else
-    <img {{ $attributes }} src="{{ $url }}" alt="{{ $controls ? $item['description'] : '' }}" loading="lazy" decoding="async">
+    <img {{ $attributes }} src="{{ $url }}" alt="{{ $item['description'] ?: ($controls ? $label : '') }}" loading="lazy" decoding="async">
 @endif

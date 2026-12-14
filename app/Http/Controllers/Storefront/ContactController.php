@@ -33,7 +33,14 @@ class ContactController extends Controller
         }
         $seo = Seo::make($copy['contact_seo_title'], $copy['contact_seo_description'])
             ->canonical(route('storefront.contact'))
-            ->breadcrumbs([['Home', route('storefront.home')], ['Contact', route('storefront.contact')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], ['Contact', route('storefront.contact')]])
+            ->webpage()
+            ->schema([
+                '@type' => 'ContactPage',
+                'name' => $copy['contact_seo_title'],
+                'description' => $copy['contact_seo_description'],
+                'url' => route('storefront.contact'),
+            ]);
 
         return view('storefront.contact', [
             'seo' => $seo,

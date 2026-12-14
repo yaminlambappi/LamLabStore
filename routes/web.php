@@ -125,6 +125,7 @@ Route::name('storefront.')->group(function () {
 
     Route::get('sitemap.xml', [Storefront\SeoController::class, 'sitemap'])->name('sitemap');
     Route::get('robots.txt', [Storefront\SeoController::class, 'robots'])->name('robots');
+    Route::get('llms.txt', [Storefront\SeoController::class, 'llms'])->name('llms');
 
     Route::get('pages/{slug}', [Storefront\PageController::class, 'show'])->name('pages.show');
     Route::get('{slug}', [Storefront\PageController::class, 'show'])

@@ -43,7 +43,7 @@
         </section>
         <section class="scene track-stats" aria-label="Studio capabilities" data-palette="ink">
             @if (filled($studioCopy['services_directory_image']))
-                <img src="{{ url($studioCopy['services_directory_image']) }}" alt="" loading="lazy" decoding="async" width="750" height="314">
+                <img src="{{ url($studioCopy['services_directory_image']) }}" alt="{{ $store->brand_name }} services" loading="lazy" decoding="async" width="750" height="314">
             @endif
             <dl class="container-page">
                 <div>

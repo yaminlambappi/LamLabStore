@@ -28,6 +28,7 @@ class PortfolioController extends Controller
             ->image($profile->photoUrl())
             ->type('profile')
             ->breadcrumbs([['Home', route('storefront.home')], ['Portfolio', route('storefront.portfolio')]])
+            ->webpage()
             ->schema(array_filter([
                 '@type' => 'Person',
                 'name' => $profile->name,
@@ -55,7 +56,17 @@ class PortfolioController extends Controller
                 ['Home', route('storefront.home')],
                 ['Portfolio', route('storefront.portfolio')],
                 [$project->title, $project->url()],
-            ]);
+            ])
+            ->webpage()
+            ->schema(array_filter([
+                '@type' => 'CreativeWork',
+                'name' => $project->title,
+                'description' => $project->summary,
+                'url' => $project->url(),
+                'image' => $project->coverUrl(),
+                'author' => $profile?->name ? ['@type' => 'Person', 'name' => $profile->name] : null,
+                'keywords' => filled($project->stack) ? implode(', ', (array) $project->stack) : null,
+            ]));
 
         return view('storefront.portfolio.show', compact('project', 'profile', 'seo'));
     }

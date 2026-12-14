@@ -31,15 +31,21 @@ class HomeController extends Controller
         $foundingSpots = (int) $studio?->founding_spots_remaining;
         $clips = DemoGallery::clips();
 
+        $logo = Seo::organizationLogoUrl($store->logoUrl());
         $seo = Seo::make($studio?->seo_title, $studio?->seo_description ?: $seoSettings->default_description)
             ->canonical(route('storefront.home'))
+            ->image($seoSettings->og_image_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($seoSettings->og_image_path) : null)
+            ->breadcrumbs([['Home', route('storefront.home')]])
+            ->webpage()
             ->schema(array_filter([
                 '@type' => 'Organization',
                 'name' => $store->brand_name,
                 'description' => $studio?->intro,
                 'url' => route('storefront.home'),
-            'logo' => $store->logoUrl(),
-                'email' => $profile?->email,
+                'logo' => $logo ? ['@type' => 'ImageObject', 'url' => $logo] : null,
+                'email' => $profile?->email ?: $store->contact_email,
+                'telephone' => $store->phone,
+                'address' => $store->address ? ['@type' => 'PostalAddress', 'streetAddress' => $store->address] : null,
                 'sameAs' => array_values(array_filter(array_merge(
                     array_values($store->social_links ?: []),
                     array_column($profile->social_links ?? [], 'url'),
@@ -49,6 +55,7 @@ class HomeController extends Controller
                 '@type' => 'WebSite',
                 'name' => $store->brand_name,
                 'url' => route('storefront.home'),
+                'publisher' => ['@type' => 'Organization', 'name' => $store->brand_name, 'url' => route('storefront.home')],
             ]);
 
         return view('storefront.home', compact('studio', 'profile', 'clips', 'seo', 'offers', 'startingPrice', 'bookingQuestions', 'serviceCategories', 'foundingSpots'));

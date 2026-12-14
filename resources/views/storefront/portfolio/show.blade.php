@@ -18,7 +18,7 @@
             <section class="scene" data-palette="paper">
                 <div class="container-page py-10">
                     <figure class="specimen-frame" data-resolve>
-                        <img src="{{ $project->coverUrl() }}" alt="" width="1600" height="800" fetchpriority="high">
+                        <img src="{{ $project->coverUrl() }}" alt="{{ $project->title }}" width="1600" height="800" fetchpriority="high">
                         <x-storefront.quadtree :seed="$project->slug" />
                         <figcaption><span>Plate</span><span>{{ $project->title }}</span></figcaption>
                     </figure>
@@ -86,13 +86,13 @@
                     <div class="case-gallery" data-case-gallery>
                         @foreach ($project->galleryUrls() as $url)
                             <a href="{{ $url }}" aria-label="Enlarge {{ $project->title }} image {{ $loop->iteration }}" data-resolve>
-                                <img src="{{ $url }}" alt="" loading="lazy">
+                                <img src="{{ $url }}" alt="{{ $project->title }} — plate {{ $loop->iteration }}" loading="lazy">
                                 <x-storefront.quadtree :seed="$project->slug.'-'.$loop->iteration" />
                             </a>
                         @endforeach
                         <dialog class="case-viewer" aria-label="{{ $project->title }} image viewer">
                             <form method="dialog"><button class="transmit transmit-light" autofocus><span>Close</span><i aria-hidden="true"></i></button></form>
-                            <img alt="">
+                            <img alt="{{ $project->title }}">
                         </dialog>
                     </div>
                 </div>

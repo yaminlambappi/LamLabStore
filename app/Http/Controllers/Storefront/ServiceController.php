@@ -24,7 +24,23 @@ class ServiceController extends Controller
         $copy = StudioSetting::publicCopy();
         $seo = Seo::make($copy['services_seo_title'], $copy['services_seo_description'])
             ->canonical(route('storefront.services.index'))
-            ->breadcrumbs([['Home', route('storefront.home')], ['Services', route('storefront.services.index')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], ['Services', route('storefront.services.index')]])
+            ->webpage()
+            ->schema([
+                '@type' => 'CollectionPage',
+                'name' => $copy['services_seo_title'],
+                'description' => $copy['services_seo_description'],
+                'url' => route('storefront.services.index'),
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'itemListElement' => $categories->flatMap->services->values()->map(fn ($service, $index) => [
+                        '@type' => 'ListItem',
+                        'position' => $index + 1,
+                        'name' => $service->name,
+                        'item' => $service->url(),
+                    ])->all(),
+                ],
+            ]);
 
         return view('storefront.services.index', compact('categories', 'seo'));
     }
@@ -65,6 +81,7 @@ class ServiceController extends Controller
                 ['Services', route('storefront.services.index')],
                 [$service->name, $service->url()],
             ])
+            ->webpage()
             ->schema($schema);
 
         if ($service->faqs) {

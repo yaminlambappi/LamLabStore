@@ -1,5 +1,6 @@
 import {mountStudioAssistant} from './studio-assistant.js';
 // Storefront interactions. Everything degrades gracefully without JavaScript.
+import {mountAnalyticsEvents} from './analytics-events.js';
 import {mountContours, mountResolve} from './graphics.js';
 import {mountArrivals} from './arrive.js';
 import {mountThreadStudies} from './thread-study.js';
@@ -210,6 +211,7 @@ function mountWriteSlide(link) {
 onReady(() => {
     mountNavigation();
     mountMotion();
+    mountAnalyticsEvents();
     mountStudioEssay();
     mountStudioAssistant();
     document.querySelectorAll('[data-write-slide]').forEach(mountWriteSlide);

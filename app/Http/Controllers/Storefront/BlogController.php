@@ -25,7 +25,8 @@ class BlogController extends Controller
         $seo = Seo::make($copy['journal_seo_title'], $copy['journal_seo_description'])
             ->canonical(route('storefront.blog.index'))
             ->noindex($posts->currentPage() > 1 || $search !== '')
-            ->breadcrumbs([['Home', route('storefront.home')], [$copy['journal_seo_title'], route('storefront.blog.index')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], [$copy['journal_seo_title'], route('storefront.blog.index')]])
+            ->webpage();
 
         return view('storefront.blog.index', compact('posts', 'seo', 'search'));
     }
@@ -40,6 +41,12 @@ class BlogController extends Controller
 
         $cover = $post->getFirstMedia('cover');
         $description = $post->meta_description ?: ($post->excerpt ?: Markdown::plain($post->body));
+        $logo = Seo::organizationLogoUrl(app(\App\Settings\GeneralSettings::class)->logoUrl());
+        $publisher = array_filter([
+            '@type' => 'Organization',
+            'name' => config('app.name'),
+            'logo' => $logo ? ['@type' => 'ImageObject', 'url' => $logo] : null,
+        ]);
 
         $seo = Seo::make($post->meta_title ?: $post->title, $description)
             ->canonical($post->url())
@@ -47,6 +54,7 @@ class BlogController extends Controller
             ->type('article')
             ->noindex($preview)
             ->breadcrumbs([['Home', route('storefront.home')], ['Journal', route('storefront.blog.index')], [$post->title, $post->url()]])
+            ->webpage()
             ->schema(array_filter([
                 '@type' => 'Article',
                 'headline' => $post->title,
@@ -55,7 +63,7 @@ class BlogController extends Controller
                 'datePublished' => $post->published_at?->toIso8601String(),
                 'dateModified' => $post->updated_at?->toIso8601String(),
                 'author' => $post->author ? ['@type' => 'Person', 'name' => $post->author->name] : ['@type' => 'Organization', 'name' => config('app.name')],
-                'publisher' => ['@type' => 'Organization', 'name' => config('app.name'), 'logo' => ['@type' => 'ImageObject', 'url' => asset('img/logo.svg')]],
+                'publisher' => $publisher,
                 'mainEntityOfPage' => $post->url(),
             ]));
 

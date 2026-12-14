@@ -222,9 +222,19 @@
                                 <h4 class="mb-4">Analytics</h4>
                                 <div class="row">
                                     <div class="col-md-6 mb-5"><label class="form-label" for="ga4_measurement_id">Google Analytics 4 measurement ID</label><input type="text" name="ga4_measurement_id" id="ga4_measurement_id" class="form-control" value="{{ old('ga4_measurement_id', $integrations->ga4_measurement_id) }}" placeholder="G-XXXXXXXXXX">@include('admin.partials.field-error', ['name' => 'ga4_measurement_id'])</div>
+                                    <div class="col-md-6 mb-5"><label class="form-label" for="gtm_container_id">Google Tag Manager container ID</label><input type="text" name="gtm_container_id" id="gtm_container_id" class="form-control" value="{{ old('gtm_container_id', $integrations->gtm_container_id) }}" placeholder="GTM-XXXXXXX">@include('admin.partials.field-error', ['name' => 'gtm_container_id'])</div>
                                     <div class="col-md-6 mb-5"><label class="form-label" for="plausible_domain">Plausible domain</label><input type="text" name="plausible_domain" id="plausible_domain" class="form-control" value="{{ old('plausible_domain', $integrations->plausible_domain) }}" placeholder="lamlab.me">@include('admin.partials.field-error', ['name' => 'plausible_domain'])</div>
+                                    <div class="col-md-6 mb-5 d-flex align-items-end">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" name="analytics_require_consent" value="1" id="analytics_require_consent" @checked(old('analytics_require_consent', $integrations->analytics_require_consent))>
+                                            <label class="form-check-label" for="analytics_require_consent">Require consent before analytics storage</label>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="form-text mb-5">Analytics scripts are loaded on public pages only — never in the admin or customer library.</div>
+                                <div class="form-text mb-5">
+                                    Analytics load on public pages only. If a GTM container is set, the standalone GA4 snippet is skipped so page views are not double-counted — configure GA4 inside GTM instead.
+                                    Enable consent mode when a cookie banner or CMP will call <code>window.lamlabGrantAnalyticsConsent()</code>. Never send names, emails, or phone numbers to analytics.
+                                </div>
                                 <h4 class="mb-4">Newsletter</h4>
                                 <div class="row">
                                     <div class="col-md-12 mb-5"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="newsletter_enabled" value="1" id="newsletter_enabled" @checked(old('newsletter_enabled', $integrations->newsletter_enabled))><label class="form-check-label" for="newsletter_enabled">Accept newsletter sign-ups</label></div></div>

@@ -9,7 +9,7 @@
         $first = $packages[$firstKey];
         $booking = route('storefront.inquiry', ['offer' => $firstKey]);
     @endphp
-    <article class="offer-detail">
+    <article class="offer-detail" data-track-view="view_item" data-track-type="offer" data-track-id="{{ $slug }}" data-track-label="{{ $offer['title'] }}">
         <x-storefront.catalog-hero class="offer-detail-hero" :eyebrow="$offer['demo_category'].' / Studio offer'" :title="$offer['title']">
             <p>{{ $offer['summary'] }}</p>
             <p class="catalog-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}</p>

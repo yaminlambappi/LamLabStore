@@ -10,7 +10,7 @@
             : route('storefront.inquiry', ['service' => $service->slug, 'from' => url()->current()]);
         $cta = $service->cta_label ?: $studioCopy['services_cta'];
     @endphp
-    <article>
+    <article data-track-view="view_item" data-track-type="service" data-track-id="{{ $service->slug }}" data-track-label="{{ $service->name }}">
         <x-storefront.catalog-hero :eyebrow="$service->category?->name ?? $studioCopy['studio_eyebrow']" :title="$service->name" study="signal">
             {{ $service->tagline ?: $service->summary }}
             <x-slot:actions>

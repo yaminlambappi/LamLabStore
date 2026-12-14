@@ -20,7 +20,26 @@ class DemoController extends Controller
         $copy = StudioSetting::publicCopy();
         $seo = Seo::make($copy['demos_title'], $copy['demos_seo_description'])
             ->canonical(route('storefront.demos'))
-            ->noindex($clips === []);
+            ->noindex($clips === [])
+            ->breadcrumbs([['Home', route('storefront.home')], [$copy['demos_title'], route('storefront.demos')]])
+            ->webpage();
+
+        if ($clips !== []) {
+            $seo->schema([
+                '@type' => 'CollectionPage',
+                'name' => $copy['demos_title'],
+                'description' => $copy['demos_seo_description'],
+                'url' => route('storefront.demos'),
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'itemListElement' => collect(array_values($filtered))->map(fn ($clip, $index) => [
+                        '@type' => 'ListItem',
+                        'position' => $index + 1,
+                        'name' => $clip['title'] ?? $clip['label'] ?? 'Demo',
+                    ])->all(),
+                ],
+            ]);
+        }
 
         return view('storefront.demos.index', compact('clips', 'filtered', 'category', 'categories', 'seo'));
     }

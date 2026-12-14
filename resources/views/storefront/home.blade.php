@@ -141,7 +141,7 @@
                     <li>
                         <a href="{{ url($choice['url']) }}" class="route-choice">
                             @if (!empty($choice['image']))
-                                <img src="{{ $studioImage($choice['image']) }}" alt="" width="640" height="640" loading="lazy">
+                                <img src="{{ $studioImage($choice['image']) }}" alt="{{ $choice['title'] }}" width="640" height="640" loading="lazy">
                             @endif
                             <h3>{{ $choice['title'] }}</h3>
                             @if (!empty($choice['caption']))<p>{{ $choice['caption'] }}</p>@endif

@@ -24,7 +24,8 @@ class ProjectInquiryController extends Controller
         $copy = StudioSetting::publicCopy();
         $seo = Seo::make($copy['inquiry_seo_title'], $copy['inquiry_seo_description'])
             ->canonical(route('storefront.inquiry'))
-            ->breadcrumbs([['Home', route('storefront.home')], ['Book a call', route('storefront.inquiry')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], ['Book a call', route('storefront.inquiry')]])
+            ->webpage();
 
         $services = Service::published()->orderBy('sort_order')->get();
 

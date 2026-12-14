@@ -28,7 +28,7 @@
             <section class="scene" data-palette="paper">
                 <div class="container-page mt-10 max-w-5xl">
                     <figure class="specimen-frame" data-resolve>
-                        <img src="{{ $cover->hasGeneratedConversion('large') ? $cover->getUrl('large') : $cover->getUrl() }}" alt="" width="1600" height="900">
+                        <img src="{{ $cover->hasGeneratedConversion('large') ? $cover->getUrl('large') : $cover->getUrl() }}" alt="{{ $cover->getCustomProperty('alt') ?: $post->title }}" width="1600" height="900">
                         <x-storefront.quadtree :seed="$post->slug" />
                         <figcaption><span>Cover</span><span>{{ $post->readingMinutes() }} min read</span></figcaption>
                     </figure>

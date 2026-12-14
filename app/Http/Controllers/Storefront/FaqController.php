@@ -19,7 +19,8 @@ class FaqController extends Controller
         $copy = StudioSetting::publicCopy();
         $seo = Seo::make($copy['faq_page_title'], $copy['faq_seo_description'])
             ->canonical(route('storefront.faq'))
-            ->breadcrumbs([['Home', route('storefront.home')], ['FAQ', route('storefront.faq')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], ['FAQ', route('storefront.faq')]])
+            ->webpage();
 
         $answers = $faqs->pluck('answer', 'question');
         $seo->schema([

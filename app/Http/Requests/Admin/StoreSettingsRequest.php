@@ -21,7 +21,7 @@ class StoreSettingsRequest extends FormRequest
         $booleans = [
             'general' => ['announcement_enabled'],
             'homepage' => ['show_testimonials', 'show_newsletter'],
-            'integrations' => ['newsletter_enabled'],
+            'integrations' => ['newsletter_enabled', 'analytics_require_consent'],
         ][$this->route('group')] ?? [];
 
         foreach ($booleans as $field) {
@@ -104,7 +104,9 @@ class StoreSettingsRequest extends FormRequest
             ],
             'integrations' => [
                 'ga4_measurement_id' => ['nullable', 'string', 'max:20', 'regex:/^G-[A-Z0-9]{4,12}$/'],
+                'gtm_container_id' => ['nullable', 'string', 'max:20', 'regex:/^GTM-[A-Z0-9]+$/'],
                 'plausible_domain' => ['nullable', 'string', 'max:120', 'regex:/^[a-z0-9.\-]+$/i'],
+                'analytics_require_consent' => ['boolean'],
                 'newsletter_enabled' => ['boolean'],
                 'newsletter_title' => ['required', 'string', 'max:120'],
                 'newsletter_body' => ['required', 'string', 'max:300'],

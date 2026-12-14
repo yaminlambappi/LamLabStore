@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/inter-regular.woff2') }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/inter-semibold.woff2') }}" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/archivo-black.woff2') }}" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/instrument-serif-regular.woff2') }}" crossorigin>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#171b13">
     @include('storefront.partials.seo', ['seo' => $seo ?? \App\Support\Seo::make()])

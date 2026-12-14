@@ -12,7 +12,7 @@
                 <p>{{ session('status') }}</p>
             </div>
         @else
-            <form method="POST" action="{{ route('storefront.inquiry.store') }}" id="studio-message" class="brief-form" data-loading-form>
+            <form method="POST" action="{{ route('storefront.inquiry.store') }}" id="studio-message" class="brief-form" data-loading-form data-track-form="generate_lead">
                 @csrf
                 <div class="absolute -left-[9999px]" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                 <input type="hidden" name="form_token" value="{{ $formToken }}">

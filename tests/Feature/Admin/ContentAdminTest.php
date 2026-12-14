@@ -140,8 +140,19 @@ it('updates store settings per group with validation', function () {
     expect(app(SeoSettings::class)->refresh()->twitter_handle)->toBe('lamlab');
 
     $this->actingAs($this->admin)->put(route('settings.update', 'integrations'), ['ga4_measurement_id' => 'not-an-id', 'newsletter_title' => 'x', 'newsletter_body' => 'y'])->assertSessionHasErrors('ga4_measurement_id');
-    $this->actingAs($this->admin)->put(route('settings.update', 'integrations'), ['ga4_measurement_id' => 'G-ABC123XYZ', 'newsletter_enabled' => '1', 'newsletter_title' => 'x', 'newsletter_body' => 'y'])->assertRedirect();
-    expect(app(IntegrationSettings::class)->refresh()->ga4_measurement_id)->toBe('G-ABC123XYZ');
+    $this->actingAs($this->admin)->put(route('settings.update', 'integrations'), ['gtm_container_id' => 'bad', 'newsletter_title' => 'x', 'newsletter_body' => 'y'])->assertSessionHasErrors('gtm_container_id');
+    $this->actingAs($this->admin)->put(route('settings.update', 'integrations'), [
+        'ga4_measurement_id' => 'G-ABC123XYZ',
+        'gtm_container_id' => 'GTM-ABC1234',
+        'analytics_require_consent' => '1',
+        'newsletter_enabled' => '1',
+        'newsletter_title' => 'x',
+        'newsletter_body' => 'y',
+    ])->assertRedirect();
+    expect(app(IntegrationSettings::class)->refresh())
+        ->ga4_measurement_id->toBe('G-ABC123XYZ')
+        ->gtm_container_id->toBe('GTM-ABC1234')
+        ->analytics_require_consent->toBeTrue();
 
     $this->actingAs($this->admin)->put(route('settings.update', 'unknown'), [])->assertForbidden();
 });

@@ -56,7 +56,7 @@
                     <aside class="about-editorial-media" aria-label="From the studio">
                         @if ($photoUrl)
                             <figure data-chapter-arrival>
-                                <img src="{{ $photoUrl }}" alt="" width="640" height="800" loading="lazy" decoding="async">
+                                <img src="{{ $photoUrl }}" alt="{{ $profile->name }}" width="640" height="800" loading="lazy" decoding="async">
                                 <figcaption>
                                     <strong>{{ $profile->name }}</strong>
                                     @if ($profile->title)<span>{{ $profile->title }}</span>@endif

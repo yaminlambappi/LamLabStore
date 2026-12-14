@@ -39,9 +39,9 @@
             </div>
             <figure class="portfolio-feature-image" data-chapter-arrival>
                 @if ($portrait = $profile->photoUrl())
-                    <img src="{{ $portrait }}" alt="" width="640" height="800" fetchpriority="high">
+                    <img src="{{ $portrait }}" alt="{{ $profile->name }}" width="640" height="800" fetchpriority="high">
                 @else
-                    @if (filled($studioCopy['studio_film_poster']))<img src="{{ url($studioCopy['studio_film_poster']) }}" alt="" width="1200" height="502">@endif
+                    @if (filled($studioCopy['studio_film_poster']))<img src="{{ url($studioCopy['studio_film_poster']) }}" alt="{{ $store->brand_name }} studio" width="1200" height="502">@endif
                 @endif
             </figure>
         </div>

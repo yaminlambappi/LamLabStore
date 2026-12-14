@@ -1,23 +1,35 @@
 @php
     $siteName = $store->brand_name ?? config('app.name');
-    $title = $seo->title ? $seo->title . ' ' . $seoDefaults->title_separator . ' ' . $siteName : $seoDefaults->default_title;
+    $documentTitle = $seo->title ? $seo->title . ' ' . $seoDefaults->title_separator . ' ' . $siteName : $seoDefaults->default_title;
+    $socialTitle = $seo->title ?: $seoDefaults->default_title;
     $description = $seo->description ?: $seoDefaults->default_description;
     $canonical = $seo->canonical ?: url()->current();
     $image = $seo->image ?: ($seoDefaults->og_image_path ? Storage::disk('public')->url($seoDefaults->og_image_path) : null);
+    $ogType = match ($seo->type) {
+        'article' => 'article',
+        'product' => 'product',
+        'profile' => 'profile',
+        default => 'website',
+    };
 @endphp
-<title>{{ $title }}</title>
+<title>{{ $documentTitle }}</title>
 <meta name="description" content="{{ \Illuminate\Support\Str::limit($description, 300) }}">
 <link rel="canonical" href="{{ $canonical }}">
 <meta name="robots" content="{{ $seo->noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large' }}">
 <meta property="og:site_name" content="{{ $siteName }}">
-<meta property="og:type" content="{{ $seo->type === 'article' ? 'article' : ($seo->type === 'product' ? 'product' : 'website') }}">
-<meta property="og:title" content="{{ $seo->title ?: $seoDefaults->default_title }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:title" content="{{ $socialTitle }}">
 <meta property="og:description" content="{{ \Illuminate\Support\Str::limit($description, 300) }}">
 <meta property="og:url" content="{{ $canonical }}">
 @if ($image)
     <meta property="og:image" content="{{ $image }}">
 @endif
 <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
+<meta name="twitter:title" content="{{ $socialTitle }}">
+<meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit($description, 300) }}">
+@if ($image)
+    <meta name="twitter:image" content="{{ $image }}">
+@endif
 @if ($seoDefaults->twitter_handle)
     <meta name="twitter:site" content="{{ '@' . $seoDefaults->twitter_handle }}">
 @endif

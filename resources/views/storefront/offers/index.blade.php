@@ -7,7 +7,7 @@
     <section class="scene specimen-hero" data-palette="ink" aria-labelledby="offers-title">
         @if (filled($studioCopy['studio_film_poster']))
             <div class="specimen-hero-media" aria-hidden="true">
-                <img src="{{ url($studioCopy['studio_film_poster']) }}" alt="" width="1200" height="502" fetchpriority="high">
+                <img src="{{ url($studioCopy['studio_film_poster']) }}" alt="{{ $store->brand_name }} studio film" width="1200" height="502" fetchpriority="high">
             </div>
         @endif
         <div class="reference-collection-inner specimen-intro">

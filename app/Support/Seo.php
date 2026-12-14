@@ -70,6 +70,21 @@ class Seo
     }
 
     /**
+     * WebPage entity derived from the current title, description and canonical URL.
+     */
+    public function webpage(?string $url = null): self
+    {
+        return $this->schema(array_filter([
+            '@type' => 'WebPage',
+            'name' => $this->title,
+            'description' => $this->description,
+            'url' => $url ?: $this->canonical,
+            'isPartOf' => ['@type' => 'WebSite', 'url' => route('storefront.home')],
+            'primaryImageOfPage' => $this->image ? ['@type' => 'ImageObject', 'url' => $this->image] : null,
+        ], fn ($value) => $value !== null && $value !== ''));
+    }
+
+    /**
      * @param  array<int, array{0: string, 1: ?string}>  $items  [name, url] pairs, home first
      */
     public function breadcrumbs(array $items): self
@@ -85,5 +100,19 @@ class Seo
                 'item' => $item['url'],
             ]), $this->breadcrumbs, array_keys($this->breadcrumbs)),
         ]);
+    }
+
+    /**
+     * Prefer a raster logo for Organization rich results; omit SVG defaults.
+     */
+    public static function organizationLogoUrl(?string $logoUrl): ?string
+    {
+        if (! $logoUrl) {
+            return null;
+        }
+
+        $path = parse_url($logoUrl, PHP_URL_PATH) ?: $logoUrl;
+
+        return str_ends_with(strtolower($path), '.svg') ? null : $logoUrl;
     }
 }

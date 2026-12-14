@@ -16,7 +16,7 @@
             <div class="notice-error mb-6" role="alert"><x-storefront.icon name="alert" class="mt-0.5 h-5 w-5 shrink-0" />Please check the highlighted fields.</div>
         @endif
 
-        <form method="POST" action="{{ route('storefront.contact.store') }}" class="brief-form space-y-5" id="studio-message" novalidate data-loading-form>
+        <form method="POST" action="{{ route('storefront.contact.store') }}" class="brief-form space-y-5" id="studio-message" novalidate data-loading-form data-track-form="generate_lead">
             @csrf
             <input type="hidden" name="form_token" value="{{ $formToken }}">
             <input type="hidden" name="source_page" value="{{ old('source_page', $sourcePage) }}">
