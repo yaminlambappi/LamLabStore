@@ -49,29 +49,41 @@
         </section>
 
         <section class="scene offer-comparison" id="compare-packages" data-palette="ink" aria-labelledby="offer-comparison-heading">
-            <div class="reference-collection-inner">
+            <div class="container-page">
                 <h2 class="works-title" id="offer-comparison-heading">{{ $studioCopy['offers_compare_title'] }}<span class="accent-stop">.</span></h2>
-                @foreach ($offerCatalog as $slug => $offer)
-                    <article class="compare-offer" aria-labelledby="offer-{{ $slug }}">
-                        <header>
-                            <h3 id="offer-{{ $slug }}"><a href="{{ route('storefront.offers.show', $slug) }}">{{ $offer['title'] }} <span aria-hidden="true">↗</span></a></h3>
-                            <p>{{ $offer['summary'] }}</p>
-                            @if ($slug === 'founding-client' && $foundingSpots > 0)
-                                <p class="offer-availability">{{ $foundingSpots }} founding {{ \Illuminate\Support\Str::plural('spot', $foundingSpots) }} left</p>
-                            @endif
-                        </header>
-                        <ul>
-                            @foreach ($offer['tiers'] as $key => $tier)
-                                @php($name = \App\Support\OfferCatalog::name($tier))
-                                <li class="compare-offer-tier">
-                                    <span><strong>{{ $name }}</strong><span>{{ $tier['delivery'] }}</span></span>
-                                    <span class="compare-price">{{ \App\Support\OfferCatalog::price($tier) }}</span>
-                                    <a class="offer-tier-action" href="{{ route('storefront.inquiry', ['offer' => $key]) }}" aria-label="Book {{ $name }}">Book <span aria-hidden="true">↗</span></a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </article>
-                @endforeach
+                <div class="comparison-grid">
+                    @foreach ($offerCatalog as $slug => $offer)
+                        <article class="compare-offer" aria-labelledby="offer-{{ $slug }}" data-chapter-arrival>
+                            <header>
+                                <canvas class="chapter-contours" data-contour="{{ $slug }}" data-contour-period="235" aria-hidden="true"></canvas>
+                                <div class="ticket-mark">
+                                    <span>{{ sprintf('%02d', $loop->iteration) }} / {{ $offer['demo_category'] }}</span>
+                                    <x-storefront.signature :text="$offer['title']" :caption="false" />
+                                </div>
+                                <h3 id="offer-{{ $slug }}">{{ $offer['title'] }}</h3>
+                                <p>{{ $offer['summary'] }}</p>
+                                @if ($slug === 'founding-client' && $foundingSpots > 0)
+                                    <p class="offer-availability">{{ $foundingSpots }} founding {{ \Illuminate\Support\Str::plural('spot', $foundingSpots) }} left</p>
+                                @endif
+                                <a href="{{ route('storefront.offers.show', $slug) }}">View details<span class="sr-only"> for {{ $offer['title'] }}</span> <span aria-hidden="true">↗</span></a>
+                            </header>
+                            <ul>
+                                @foreach ($offer['tiers'] as $key => $tier)
+                                    @php($name = \App\Support\OfferCatalog::name($tier))
+                                    @php($price = \App\Support\OfferCatalog::price($tier))
+                                    <li class="compare-offer-tier">
+                                        <div>
+                                            @if ($name !== $offer['title'])<strong>{{ $name }}</strong>@endif
+                                            <span @class(['compare-price', 'compare-price-long' => Str::length($price) > 9])>{{ $price }}</span>
+                                            <span>{{ $tier['delivery'] }}</span>
+                                        </div>
+                                        <a class="offer-tier-action" href="{{ route('storefront.inquiry', ['offer' => $key]) }}" aria-label="Book {{ $name }}">Book <span aria-hidden="true">↗</span></a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </section>
     @else

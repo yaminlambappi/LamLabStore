@@ -41,34 +41,33 @@
             <x-storefront.signature :text="$studioCopy['brand_line'] ?? $store->brand_name" :caption="false" />
             <p data-chapter-arrival>{{ $studioCopy['services_seo_description'] }}</p>
         </section>
-        <section class="scene track-feature-stat" data-palette="ink" aria-label="{{ $serviceCount }} engineering services">
-            <strong aria-hidden="true">{{ sprintf('%02d', $serviceCount) }}</strong>
-            @if (filled($studioCopy['services_directory_image']))<img src="{{ url($studioCopy['services_directory_image']) }}" alt="" loading="lazy" decoding="async" width="750" height="314">@endif
-            <p aria-hidden="true">Services</p>
-        </section>
         <section class="scene track-stats" aria-label="Studio capabilities" data-palette="ink">
-            <div class="container-page">
-                <dl>
-                    <div>
-                        <dt>Services</dt>
-                        <dd>{{ $serviceCount }}</dd>
-                    </div>
-                    <div>
-                        <dt>Specialisms</dt>
-                        <dd>{{ $categories->count() }}</dd>
-                    </div>
-                </dl>
-            </div>
+            @if (filled($studioCopy['services_directory_image']))
+                <img src="{{ url($studioCopy['services_directory_image']) }}" alt="" loading="lazy" decoding="async" width="750" height="314">
+            @endif
+            <dl class="container-page">
+                <div>
+                    <dt>{{ Str::plural('Service', $serviceCount) }}</dt>
+                    <dd>{{ sprintf('%02d', $serviceCount) }}</dd>
+                </div>
+                <div>
+                    <dt>{{ Str::plural('Specialism', $categories->count()) }}</dt>
+                    <dd>{{ sprintf('%02d', $categories->count()) }}</dd>
+                </div>
+            </dl>
         </section>
     @endif
 
-    <section class="catalog-directory track-directory" id="capabilities" aria-labelledby="directory-heading">
+    <section class="catalog-directory track-directory" data-palette="ink" id="capabilities" aria-labelledby="directory-heading">
         <div class="container-page">
             <h2 class="works-title" id="directory-heading">{{ $studioCopy['services_directory_title'] }}<span class="accent-stop">.</span></h2>
             @if ($categories->isNotEmpty())
                 <nav class="directory-jumps" aria-label="Service categories">
                     @foreach ($categories as $category)
-                        <a href="#cat-{{ $category->slug }}">{{ $category->name }} <span aria-hidden="true">↓</span></a>
+                        <a href="#cat-{{ $category->slug }}">
+                            <x-storefront.service-symbol :category="$category->slug" />
+                            {{ $category->name }} <span aria-hidden="true">↓</span>
+                        </a>
                     @endforeach
                 </nav>
             @endif
@@ -76,22 +75,27 @@
                 @forelse ($categories as $category)
                     <section class="capability-group" id="cat-{{ $category->slug }}" aria-labelledby="cat-{{ $category->slug }}-heading">
                         <header class="capability-head">
-                            <span class="capability-symbol" aria-hidden="true"><x-storefront.service-symbol :category="$category->slug" /></span>
+                            <span class="mono" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }} / {{ sprintf('%02d', $loop->count) }}</span>
+                            <x-storefront.specialism-art :category="$category->slug" />
                             <h3 id="cat-{{ $category->slug }}-heading">{{ $category->name }}</h3>
                         </header>
-                        <div class="track-table-labels" aria-hidden="true"><span>Service</span><span>Pricing</span></div>
                         <ul class="capability-list">
                             @foreach ($category->services as $service)
-                                <li><a href="{{ $service->url() }}">
-                                    <span class="capability-brief">
-                                        <strong>{{ $service->name }}</strong>
-                                        <span>{{ $service->summary }}</span>
-                                    </span>
-                                    <span class="capability-price">
-                                        {{ ($service->is_price_public ? ($service->price_note ?: $service->pricing_note) : null) ?: $studioCopy['services_quote_label'] }}
-                                    </span>
-                                    <i aria-hidden="true">↗</i>
-                                </a></li>
+                                <li data-chapter-arrival>
+                                    <h4>
+                                        <a href="{{ $service->url() }}">{{ $service->name }} <span aria-hidden="true">↗</span></a>
+                                    </h4>
+                                    <p>{{ $service->summary }}</p>
+                                    <div class="capability-terms">
+                                        <p>
+                                            <x-storefront.icon name="tag" />
+                                            {{ ($service->is_price_public ? ($service->price_note ?: $service->pricing_note) : null) ?: $studioCopy['services_quote_label'] }}
+                                        </p>
+                                        <a class="capability-inquiry" href="{{ route('storefront.inquiry', ['service' => $service->slug]) }}">
+                                            Start a project<span class="sr-only"> for {{ $service->name }}</span> <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </li>
                             @endforeach
                         </ul>
                     </section>

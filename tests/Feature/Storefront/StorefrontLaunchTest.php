@@ -2,6 +2,7 @@
 
 use App\Mail\ProjectLeadAcknowledgementMail;
 use App\Mail\ProjectLeadReceivedMail;
+use App\Models\OfferTier;
 use App\Models\Post;
 use App\Models\ProjectLead;
 use App\Models\Service;
@@ -126,6 +127,30 @@ it('keeps the configured engineer line on the portfolio', function () {
     config(['storefront_launch.engineer_availability_line' => 'New project availability is confirmed by email.']);
     $this->get('/portfolio')->assertSee('New project availability is confirmed by email.')
         ->assertDontSee('only when they are ready to be published');
+});
+
+it('links each service to its own brief and respects unpublished pricing', function () {
+    $service = Service::where('slug', 'ai-chat-agent')->firstOrFail();
+    $service->update(['is_price_public' => false, 'price_note' => 'Private pricing note']);
+
+    $this->get('/services')->assertOk()
+        ->assertSee($service->url(), false)
+        ->assertSee(route('storefront.inquiry', ['service' => $service->slug]), false)
+        ->assertSee('Request a quote')
+        ->assertDontSee('Private pricing note');
+});
+
+it('keeps the price, delivery and booking key together for each package tier', function () {
+    OfferTier::where('booking_key', 'fix-audit')->firstOrFail()->update([
+        'price' => 321, 'delivery' => 'Within nine days',
+    ]);
+
+    $this->get('/offers')->assertOk()->assertSeeInOrder([
+        'id="compare-packages"',
+        route('storefront.offers.show', 'fix-it-fast'),
+        'Single fix', '$79', route('storefront.inquiry', ['offer' => 'fix-single']),
+        'Audit and five fixes', '$321', 'Within nine days', route('storefront.inquiry', ['offer' => 'fix-audit']),
+    ], false);
 });
 
 it('offers a comparison index and routes old library links to support', function () {

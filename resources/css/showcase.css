@@ -616,7 +616,7 @@ html { scroll-padding-top: 4.8rem; }
     letter-spacing: -.078em;
 }
 .specimen-intro h1 { margin-top: .55rem; }
-.specimen-intro p:not(.eyebrow), .collection-head p, .compare-offer header p {
+.specimen-intro p:not(.eyebrow), .collection-head p {
     font: 400 clamp(.9rem, 1.25vw, 1.12rem)/1.55 var(--sans);
     color: #cecec5;
     max-width: 45ch;
@@ -799,42 +799,131 @@ html { scroll-padding-top: 4.8rem; }
 }
 .offer-gallery .works-title { color: var(--reference-paper); }
 .offer-gallery .works-note { color: #cecec5; }
+/* Keep each package and its bookable tiers together, like a two-part ticket. */
 .offer-comparison { border-top: 1px solid #535450; }
 .offer-comparison .works-title {
     color: inherit;
-    margin-bottom: 1.4rem;
-    font-size: clamp(2.1rem, 7vw, 6.2rem);
+    margin-bottom: clamp(1.6rem, 4vw, 4rem);
+    font-size: clamp(2rem, 5vw, 5.2rem);
+}
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+    gap: clamp(1rem, 1.8vw, 2rem);
 }
 .compare-offer {
+    --ticket-pad: clamp(1.25rem, 2vw, 2.2rem);
     display: grid;
-    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-    gap: 1rem clamp(1rem, 6vw, 7rem);
-    padding-block: clamp(1.15rem, 3vw, 2.7rem);
-    border-top: 1px solid #535450;
+    grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
+    border-radius: 1rem;
+    overflow: clip;
+    overflow-wrap: anywhere;
+    background: #282c20;
+    box-shadow: inset 0 0 0 1px #474c3d;
 }
-.compare-offer h3 { margin-bottom: .45rem; font: 750 clamp(1.35rem, 3vw, 2.9rem)/1 var(--sans); }
-.compare-offer h3 a:hover { color: var(--reference-lime); }
-.compare-offer h3 a span { color: var(--reference-lime); font-size: .65em; }
-.compare-offer header .offer-availability { color: var(--reference-lime); }
-.compare-offer-tier {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+.compare-offer header {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    background: #edf0e4;
+    color: var(--reference-ink);
+    padding: var(--ticket-pad);
+}
+.compare-offer .chapter-contours { color: #626f4b40; }
+.ticket-mark {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: .25rem clamp(.35rem, 2vw, 1.6rem);
-    min-height: 3.6rem;
-    padding-block: .45rem;
+    width: 100%;
+    gap: .75rem;
+    margin-bottom: clamp(1.4rem, 2.4vw, 2.4rem);
+    font: 750 .7rem/1.3 var(--sans);
+    letter-spacing: .09em;
+    text-transform: uppercase;
 }
-.compare-offer-tier + .compare-offer-tier { border-top: 1px solid #535450; }
-.compare-offer-tier > span:first-child { display: grid; overflow-wrap: anywhere; }
-.compare-offer-tier > span:first-child > span { color: #cecec5; font-size: .82rem; }
-.compare-price { color: var(--reference-lime); font-variant-numeric: tabular-nums; }
-.compare-offer-tier .offer-tier-action { border-radius: .45rem; padding-inline: .7rem; }
-@media (width < 768px) {
-    .compare-offer { grid-template-columns: 1fr; }
+.ticket-mark .signature { width: 4rem; }
+.ticket-mark .signature svg { opacity: .9; }
+.compare-offer h3 {
+    font: 750 clamp(1.8rem, 2.65vw, 3rem)/.98 var(--sans);
+    letter-spacing: -.06em;
+    text-wrap: balance;
 }
-@media (width < 390px) {
-    .compare-offer-tier { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) auto; }
-    .compare-offer-tier .offer-tier-action span { display: none; }
+.compare-offer header p { margin-top: .85rem; font-size: .95rem; line-height: 1.48; }
+.compare-offer header .offer-availability { font-size: .85rem; font-weight: 700; color: #425019; }
+.compare-offer header a {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    margin-top: auto;
+    padding-top: 1.4rem;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+}
+.compare-offer header a:focus-visible { outline-color: var(--reference-black); }
+.compare-offer header a::after { content: ''; position: absolute; inset: 0; }
+.compare-offer ul {
+    position: relative;
+    display: grid;
+    padding-inline: clamp(1rem, 1.6vw, 1.7rem);
+    border-left: 1px dashed #a3ad8b;
+}
+.compare-offer ul::before, .compare-offer ul::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    background: var(--reference-black);
+    translate: -50% -50%;
+}
+.compare-offer ul::before { top: 0; }
+.compare-offer ul::after { top: 100%; }
+.compare-offer-tier {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding-block: 1.35rem;
+    font-size: .85rem;
+    line-height: 1.35;
+    color: #d9ddce;
+}
+.compare-offer-tier + .compare-offer-tier { border-top: 1px dashed #838977; }
+.compare-offer-tier strong { display: block; color: var(--reference-paper); }
+.compare-offer-tier > div { min-width: 0; }
+.compare-price {
+    display: block;
+    margin-block: .35rem;
+    font: 650 clamp(1.9rem, 3vw, 3.25rem)/1 var(--sans);
+    letter-spacing: -.055em;
+    font-variant-numeric: tabular-nums;
+    color: var(--reference-lime);
+}
+.compare-price-long { font-size: clamp(1.25rem, 1.65vw, 1.6rem); line-height: 1.13; }
+.compare-offer-tier .offer-tier-action {
+    justify-content: space-between;
+    border-radius: .45rem;
+    padding-inline: .95rem;
+    font-size: .98rem;
+}
+.compare-offer-tier .offer-tier-action:not(:hover) { background: var(--reference-lime); }
+.compare-offer header:is(:hover, :focus-within, :active) { background: #e1edbc; }
+@media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-off) :is(.compare-offer header, .compare-offer-tier .offer-tier-action, .capability-list h4 span, .capability-inquiry, .directory-jumps a) {
+        transition: background-color .3s var(--ease), color .3s var(--ease);
+    }
+}
+@media (max-width: 600px) {
+    .compare-offer { grid-template-columns: minmax(0, 1fr); }
+    .compare-offer ul { border-left: 0; border-top: 1px dashed #a3ad8b; padding-inline: var(--ticket-pad); }
+    .compare-offer ul::after { left: 100%; top: 0; }
+    .compare-offer-tier { flex-direction: row; align-items: center; justify-content: space-between; }
+    .compare-offer-tier .offer-tier-action { flex: none; }
 }
 
 .offer-detail-hero {
@@ -894,17 +983,6 @@ html { scroll-padding-top: 4.8rem; }
 }
 .track-intro h2 { max-width: 24ch; font: 550 clamp(1.32rem, 3.3vw, 3.6rem)/1.02 var(--sans); letter-spacing: -.045em; }
 .track-intro p { max-width: 43ch; margin-top: 1rem; line-height: 1.55; color: var(--muted); }
-.track-stats dl { display: grid; grid-template-columns: 1fr 1fr; text-transform: uppercase; }
-.track-stats dl div {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: .15rem;
-    padding: clamp(1.5rem, 4vw, 4.5rem) 0;
-    border-top: 1px solid #555a4c;
-}
-.track-stats dl div + div { border-left: 1px solid #555a4c; padding-left: clamp(1.35rem, 4vw, 4rem); }
-.track-stats dt { grid-row: 2; font: 800 clamp(.88rem, 2.7vw, 2.8rem)/1.1 var(--sans); color: var(--reference-lime); }
-.track-stats dd { grid-row: 1; font: 800 clamp(4.2rem, 17vw, 16.5rem)/.77 var(--sans); letter-spacing: -.09em; }
 
 .studio-fan {
     background: var(--reference-black);
