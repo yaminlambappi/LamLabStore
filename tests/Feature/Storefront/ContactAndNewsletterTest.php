@@ -25,6 +25,10 @@ function contactPayload(array $overrides = []): array
     ], $overrides);
 }
 
+beforeEach(function () {
+    $this->seed();
+});
+
 it('renders the contact page', function () {
     $this->get('/contact')->assertOk()->assertSee('Send message');
 });

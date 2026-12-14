@@ -22,17 +22,14 @@
             @foreach (array_pad($service->faqs ?? [], 3, ['q' => '', 'a' => '']) as $faq)
                 <div class="mb-2"><input class="form-control mb-2" name="faq_q[]" value="{{ $faq['q'] ?? '' }}" placeholder="Question"><textarea class="form-control" name="faq_a[]" rows="2" placeholder="Answer">{{ $faq['a'] ?? '' }}</textarea></div>
             @endforeach
-            <div class="mb-4 mt-4"><label class="form-label">Image</label><input type="file" name="image" class="form-control" accept="image/*"></div>
+            <x-admin.catalog-media-fields :items="$service->mediaItems()" :title="$service->name ?? 'Service'" />
             <div class="row">
                 <div class="col-md-3 mb-4"><label class="form-label">Order</label><input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', $service->sort_order ?? 0) }}"></div>
                 <div class="col-md-3 mb-4 d-flex align-items-end"><label class="form-check"><input type="checkbox" class="form-check-input" name="is_published" value="1" @checked(old('is_published', $service->is_published))> Published</label></div>
             </div>
             <div class="mb-4"><label class="form-label">SEO title</label><input class="form-control" name="seo_title" value="{{ old('seo_title', $service->seo_title) }}"></div>
             <div class="mb-4"><label class="form-label">SEO description</label><textarea class="form-control" name="seo_description" rows="2">{{ old('seo_description', $service->seo_description) }}</textarea></div>
-            <button class="btn btn-primary">Save</button>
-            @if ($service->exists)
-                <button class="btn btn-light-danger" form="delete-service">Delete</button>
-            @endif
+            <x-admin.form-actions save-label="Save service" :delete-form="$service->exists ? 'delete-service' : null" delete-label="Delete service" />
         </form>
         @if ($service->exists)
             <form id="delete-service" method="POST" action="{{ route('services.destroy', $service) }}" onsubmit="return confirm('Delete this service?')">@csrf @method('DELETE')</form>

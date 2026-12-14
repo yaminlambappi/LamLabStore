@@ -1,6 +1,7 @@
 <?php
 
 it('serves the storefront at the site root', function () {
+    $this->seed();
     $this->get('/')->assertOk()->assertSee('LamLab');
 });
 

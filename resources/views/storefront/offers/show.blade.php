@@ -10,7 +10,7 @@
         $booking = route('storefront.inquiry', ['offer' => $firstKey]);
     @endphp
     <article class="offer-detail">
-        <x-storefront.catalog-hero :eyebrow="$offer['demo_category'].' / Studio offer'" :title="$offer['title']">
+        <x-storefront.catalog-hero class="offer-detail-hero" :eyebrow="$offer['demo_category'].' / Studio offer'" :title="$offer['title']">
             <p>{{ $offer['summary'] }}</p>
             <p class="catalog-price"><strong>@if (count($packages) > 1)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}</p>
             <x-slot:actions>
@@ -19,6 +19,8 @@
             </x-slot:actions>
             <x-slot:media><figure class="offer-frame" data-orientation="{{ $offer['orientation'] }}">@include('storefront.offers.media')</figure></x-slot:media>
         </x-storefront.catalog-hero>
+
+        <x-storefront.catalog-gallery :items="array_slice($offer['media_items'], 1)" />
 
         <section class="scene service-body" aria-labelledby="deliverables">
             <div class="container-page service-anatomy">
@@ -35,7 +37,7 @@
             </div>
         </section>
 
-        <section class="scene method" data-palette="ink" data-scene="pinch" aria-labelledby="offer-process">
+        <section class="scene method" data-palette="ink" aria-labelledby="offer-process">
             <div class="container-page">
                 <h2 class="chapter-title" id="offer-process">How it works</h2>
                 <ol class="method-track">
@@ -72,7 +74,7 @@
                 <section class="scene service-body" aria-labelledby="founding-count">
                     <div class="container-page">
                         <h2 id="founding-count" class="chapter-title">{{ $spots }} founding {{ \Illuminate\Support\Str::plural('spot', $spots) }} left</h2>
-                        <p>The discount is for permission to publish an honest case study after delivery.</p>
+                        <p>{{ $studioCopy['founding_case_study'] }}</p>
                     </div>
                 </section>
             @endif
@@ -94,15 +96,15 @@
                     </tbody>
                 </table>
                 <div class="case-prose">
-                    <h3>What’s included</h3><p>The deliverables listed above, review and handoff within the agreed scope.</p>
+                    <h3>What’s included</h3><p>{{ $studioCopy['offer_scope_note'] }}</p>
                     <h3>Outside this offer</h3><p>{{ $offer['exclusions'] }}</p>
                     <h3>Revisions, payment and delivery</h3>
                     <p>{{ $studioCopy['revision_policy'] }} {{ $studioCopy['payment_terms'] }}</p>
-                    <p>Delivery starts once scope, deposit and required materials are ready.</p>
+                    <p>{{ $studioCopy['offer_delivery_note'] }}</p>
                     @if ($paymentUrl)
                         <a class="text-link" href="{{ $paymentUrl }}">View payment instructions</a>
                     @else
-                        <p>Payment details are sent with your written scope.</p>
+                        <p>{{ $studioCopy['offer_payment_note'] }}</p>
                     @endif
                 </div>
             </div>

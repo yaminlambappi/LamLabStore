@@ -42,15 +42,12 @@ cp .env.example /var/www/lamlab/shared/.env   # then edit, see section 4
 # First release
 REPO_URL=git@github.com:<you>/lamlab.git deploy/scripts/deploy.sh main
 
-# Generate the key once and seed baseline data (roles, menus, permissions,
-# superadmin, starter pages and FAQs). Seeders never overwrite existing records.
+# Generate the key once and initialize staff access and launch content.
 cd /var/www/lamlab/current
 php artisan key:generate --force
 php artisan db:seed --force
 php artisan optimize
 
-# Optional: create the ten launch product families as unpriced drafts
-php artisan db:seed --class=ProductFamilySeeder --force
 ```
 
 Then install the system services:

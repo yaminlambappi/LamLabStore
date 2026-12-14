@@ -8,7 +8,7 @@
 @section('room', 'contact')
 
 @section('content')
-    <x-storefront.correspondence :title="$studioCopy['contact_title']" eyebrow="Correspondence" :lead="$studioCopy['contact_lead']">
+    <x-storefront.correspondence :title="$studioCopy['contact_title']" :eyebrow="$studioCopy['contact_eyebrow']" :lead="$studioCopy['contact_lead']">
         @if (session('status'))
             <div class="notice-success mb-6" role="status"><x-storefront.icon name="check-circle" class="mt-0.5 h-5 w-5 shrink-0" />{{ session('status') }}</div>
         @endif
@@ -82,7 +82,7 @@
             </div>
             <div>
                 <label for="message" class="eyebrow">Message</label>
-                <textarea id="message" name="message" rows="4" minlength="10" placeholder="What would you like to ask?" required maxlength="5000" class="input" {!! $field('message') !!}>{{ old('message') }}</textarea>
+                <textarea id="message" name="message" rows="4" minlength="10" placeholder="{{ $studioCopy['contact_placeholder'] }}" required maxlength="5000" class="input" {!! $field('message') !!}>{{ old('message') }}</textarea>
                 @error('message')<p id="message-error" class="field-error"><x-storefront.icon name="alert" class="h-4 w-4" />{{ $message }}</p>@enderror
                 @error('form_token')<p class="field-error"><x-storefront.icon name="alert" class="h-4 w-4" />{{ $message }}</p>@enderror
             </div>
@@ -90,7 +90,7 @@
                 @if (in_array('privacy-policy', $publishedPages, true))
                     <p class="text-sm text-muted">By sending this form you agree to our <a href="{{ url('/privacy-policy') }}" class="text-link">privacy policy</a>.</p>
                 @else
-                    <p class="text-sm text-muted">We only use your details to reply to you.</p>
+                    <p class="text-sm text-muted">{{ $studioCopy['contact_privacy_note'] }}</p>
                 @endif
                 <button type="submit" class="transmit" data-loading-text="Sending…"><span data-button-label>Send message</span><i aria-hidden="true"></i></button>
             </div>
@@ -99,11 +99,11 @@
         <x-slot:aside>
             <aside class="desk-aside">
                 <div class="desk-plate">
-                    <h2>Before you write</h2>
+                    <h2>{{ $studioCopy['contact_write_title'] }}</h2>
                     <ul class="desk-list">
-                        <li><a href="{{ route('storefront.faq') }}">Read the FAQ</a> for quick answers.</li>
-                        <li>Need something built? <a href="{{ route('storefront.inquiry') }}">Book a free 20-minute call</a>.</li>
-                        <li>For a service question, name the service and give a short description of the work.</li>
+                        <li><a href="{{ route('storefront.faq') }}">Read the FAQ</a> {{ $studioCopy['contact_faq_note'] }}</li>
+                        <li>{{ $studioCopy['contact_inquiry_note'] }} <a href="{{ route('storefront.inquiry') }}">{{ $studioCopy['inquiry_title'] }}</a>.</li>
+                        <li>{{ $studioCopy['contact_write_note'] }}</li>
                     </ul>
                     @include('storefront.partials.direct-contact')
                 </div>

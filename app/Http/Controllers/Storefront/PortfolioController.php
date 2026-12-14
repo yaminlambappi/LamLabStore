@@ -8,11 +8,12 @@ use App\Models\PortfolioProfile;
 use App\Models\PortfolioProject;
 use App\Models\PortfolioSkill;
 use App\Models\WorkExperience;
+use App\Settings\GeneralSettings;
 use App\Support\Seo;
 
 class PortfolioController extends Controller
 {
-    public function index()
+    public function index(GeneralSettings $store)
     {
         $profile = PortfolioProfile::current();
         abort_unless($profile->is_published, 404);
@@ -36,7 +37,7 @@ class PortfolioController extends Controller
                 'image' => $profile->photoUrl(),
                 'address' => $profile->location ? ['@type' => 'PostalAddress', 'addressLocality' => $profile->location] : null,
                 'sameAs' => array_values(array_filter(array_column($profile->social_links ?? [], 'url'))) ?: null,
-                'worksFor' => ['@type' => 'Organization', 'name' => 'LamLab', 'url' => route('storefront.home')],
+                'worksFor' => ['@type' => 'Organization', 'name' => $store->brand_name, 'url' => route('storefront.home')],
             ]));
 
         return view('storefront.portfolio.index', compact('profile', 'skills', 'experience', 'education', 'projects', 'seo'));

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Models\Faq;
+use App\Models\StudioSetting;
 use App\Support\Markdown;
 use App\Support\Seo;
 
@@ -15,7 +16,8 @@ class FaqController extends Controller
         $groups = collect(Faq::GROUPS)->map(fn ($label, $key) => ['label' => $label, 'items' => $faqs->where('group', $key)->values()])
             ->filter(fn ($group) => $group['items']->isNotEmpty());
 
-        $seo = Seo::make('Frequently asked questions', 'Answers about booking, payment, delivery, revisions and support for LamLab projects.')
+        $copy = StudioSetting::publicCopy();
+        $seo = Seo::make($copy['faq_page_title'], $copy['faq_seo_description'])
             ->canonical(route('storefront.faq'))
             ->breadcrumbs([['Home', route('storefront.home')], ['FAQ', route('storefront.faq')]]);
 

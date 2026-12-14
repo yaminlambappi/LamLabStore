@@ -1,20 +1,21 @@
 import {mountStudioAssistant} from './studio-assistant.js';
 // Storefront interactions. Everything degrades gracefully without JavaScript.
-import {mountDirector} from './director.js';
 import {mountContours, mountResolve} from './graphics.js';
 import {mountArrivals} from './arrive.js';
+import {mountThreadStudies} from './thread-study.js';
+import {mountHeroInput, mountProcessMap, mountStudioFans} from './studio-interactions.js';
 
 const onReady = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 
-const scrollBehavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+const scrollBehavior = () => document.documentElement.classList.contains('motion-off') ? 'instant' : 'smooth';
 
-function mountStageAndVideo() {
+function mountMotion() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const preference = () => !reduced.matches && localStorage.getItem('lamlab:motion') !== 'off';
-    let motionOn = preference();
-    const stage = mountDirector(motionOn);
+    let paused = false;
+    try { paused = localStorage.getItem('lamlab:motion') === 'off'; } catch {}
+    let motionOn = !reduced.matches && !paused;
+    const updateStudies = mountThreadStudies(motionOn);
     const video = navigator.connection?.saveData ? null : document.querySelector('[data-hero-video]');
-    if (!stage && !video) return;
 
     let visible = false;
     const syncVideo = () => {
@@ -26,7 +27,7 @@ function mountStageAndVideo() {
             video.pause();
         }
     };
-    if (video) {
+    if (video && 'IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
             syncVideo();
@@ -36,6 +37,7 @@ function mountStageAndVideo() {
 
     const toggles = [...document.querySelectorAll('[data-motion-toggle]')];
     const syncToggles = () => {
+        document.documentElement.classList.toggle('motion-off', !motionOn);
         toggles.forEach((button) => {
             button.hidden = reduced.matches;
             button.setAttribute('aria-pressed', String(!motionOn));
@@ -45,18 +47,50 @@ function mountStageAndVideo() {
         });
     };
     const updateMotion = () => {
-        motionOn = preference();
-        stage?.setMotion(motionOn);
+        motionOn = !reduced.matches && !paused;
+        updateStudies(motionOn);
         syncVideo();
         syncToggles();
     };
     toggles.forEach((button) => button.addEventListener('click', () => {
-        localStorage.setItem('lamlab:motion', motionOn ? 'off' : 'on');
+        paused = motionOn;
+        try { localStorage.setItem('lamlab:motion', paused ? 'off' : 'on'); } catch {}
         updateMotion();
     }));
     reduced.addEventListener('change', updateMotion);
     syncToggles();
-    return stage;
+}
+
+function mountNavigation() {
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const menu = document.querySelector('[data-nav-menu]');
+    if (!toggle || !menu) return;
+
+    const header = toggle.closest('header');
+    const label = toggle.querySelector('[data-nav-label]');
+    const background = document.querySelectorAll('#main, .studio-footer, .studio-agent, .studio-announcement, .skip-link');
+
+    function setMenuOpen(open, restoreFocus = false) {
+        toggle.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Close' : 'Menu';
+        menu.hidden = !open;
+        document.documentElement.classList.toggle('menu-open', open);
+        background.forEach((element) => { element.inert = open; });
+        if (open) menu.querySelector('a')?.focus({preventScroll: true});
+        else if (restoreFocus) toggle.focus();
+    }
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setMenuOpen(menu.hidden, true));
+    header.addEventListener('keydown', (event) => {
+        if (menu.hidden || event.key !== 'Escape') return;
+        event.preventDefault();
+        setMenuOpen(false, true);
+    });
+    menu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenuOpen(false);
+    });
+    window.addEventListener('pageshow', () => setMenuOpen(false));
 }
 
 function mountGallery(gallery) {
@@ -66,10 +100,12 @@ function mountGallery(gallery) {
     const previous = gallery.querySelector('[data-gallery-prev]');
     const next = gallery.querySelector('[data-gallery-next]');
     const position = gallery.querySelector('[data-gallery-position]');
+    const picks = gallery.querySelector('[data-gallery-picks]');
+    const pickButtons = [...(picks?.querySelectorAll('[data-gallery-pick]') ?? [])];
     let visible = slides;
     let active = slides.find(slide => slide.classList.contains('is-active')) || slides[0];
 
-    function select(slide) {
+    function select(slide, behavior = scrollBehavior()) {
         active = slide;
         const index = visible.indexOf(slide);
         for (const item of slides) {
@@ -77,13 +113,29 @@ function mountGallery(gallery) {
             item.inert = item !== slide;
             if (item !== slide) item.querySelector('video')?.pause();
         }
+        for (const button of pickButtons) {
+            const item = slides[Number(button.dataset.galleryPick)];
+            button.setAttribute('aria-pressed', String(item === slide));
+            button.hidden = item.hidden;
+        }
+        if (picks) {
+            picks.hidden = visible.length < 2;
+            const selected = picks.querySelector('[aria-pressed="true"]');
+            if (!picks.hidden && selected) {
+                const left = selected.offsetLeft;
+                const right = left + selected.offsetWidth - picks.clientWidth;
+                if (left < picks.scrollLeft || right > picks.scrollLeft) {
+                    picks.scrollTo({left: Math.max(right, Math.min(left, picks.scrollLeft)), behavior});
+                }
+            }
+        }
         position.textContent = [index + 1, visible.length].map(n => String(n).padStart(2, '0')).join(' / ');
         gallery.style.setProperty('--gallery-progress', (index + 1) / visible.length);
         previous.disabled = next.disabled = visible.length < 2;
     }
 
     function go(slide, behavior = scrollBehavior()) {
-        select(slide);
+        select(slide, behavior);
         track.scrollTo({left: slide.offsetLeft, behavior});
     }
 
@@ -93,6 +145,9 @@ function mountGallery(gallery) {
 
     previous.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
+    for (const button of pickButtons) {
+        button.addEventListener('click', () => go(slides[Number(button.dataset.galleryPick)]));
+    }
     for (const button of filters) {
         button.addEventListener('click', () => {
             for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
@@ -151,40 +206,16 @@ function mountWriteSlide(link) {
 }
 
 onReady(() => {
+    mountNavigation();
+    mountHeroInput();
+    mountMotion();
     mountStudioAssistant();
     document.querySelectorAll('[data-write-slide]').forEach(mountWriteSlide);
-    try {
-        mountArrivals();
-    } catch (error) {
-        document.documentElement.classList.remove('js');
-        console.error(error);
-    }
+    mountArrivals();
+    mountStudioFans();
+    mountProcessMap();
 
     document.querySelectorAll('[data-gallery]').forEach(mountGallery);
-
-    // Navigation: a full-height index on small screens.
-    const navToggle = document.querySelector('[data-nav-toggle]');
-    const navMenu = document.querySelector('[data-nav-menu]');
-    if (navToggle && navMenu) {
-        const setMenuOpen = (open) => {
-            navToggle.setAttribute('aria-expanded', String(open));
-            navMenu.classList.toggle('hidden', !open);
-            document.documentElement.classList.toggle('menu-open', open);
-            navToggle.querySelector('[data-nav-open]')?.classList.toggle('hidden', open);
-            navToggle.querySelector('[data-nav-close]')?.classList.toggle('hidden', !open);
-        };
-        navToggle.addEventListener('click', () => setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true'));
-        const header = navToggle.closest('header');
-        header.addEventListener('focusout', (event) => {
-            if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
-        });
-        header.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape' || navToggle.getAttribute('aria-expanded') !== 'true') return;
-            setMenuOpen(false);
-            navToggle.focus();
-        });
-        matchMedia('(min-width: 900px)').addEventListener('change', () => setMenuOpen(false));
-    }
 
     // Prevent double submits and show a busy label on submit buttons.
     document.querySelectorAll('form[data-loading-form]').forEach((form) => {
@@ -199,7 +230,8 @@ onReady(() => {
     });
 
     const openHashedDisclosure = () => {
-        const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+        let id;
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
         const details = id ? document.getElementById(id) : null;
         if (details instanceof HTMLDetailsElement) details.open = true;
     };
@@ -227,22 +259,30 @@ onReady(() => {
     mountContours();
     mountResolve();
 
-    if (mountStageAndVideo()) return;
-
-    // Without the stage, the header still follows the ground beneath it.
+    // Follow the palette of the section beneath the header.
     const header = document.querySelector('.studio-header');
+    const navbar = header?.querySelector('.studio-navbar');
     const palettes = [...document.querySelectorAll('[data-palette]')];
-    if (!header || !palettes.length) return;
+    if (!navbar || !palettes.length) return;
+    const opening = document.querySelector('[data-hero-track]');
+    const heroWindow = opening?.querySelector('.origin-window');
+    const wordmark = navbar.querySelector('.corner-wordmark');
     let queued = false;
     const tone = () => {
         queued = false;
-        const probe = header.getBoundingClientRect().bottom + 2;
-        let ink = document.body.dataset.paletteDefault === 'ink';
+        const probe = navbar.getBoundingClientRect().bottom;
+        let light = false;
         for (const el of palettes) {
             const r = el.getBoundingClientRect();
-            if (r.top <= probe && r.bottom > probe) ink = el.dataset.palette === 'ink';
+            if (r.top > probe || r.bottom <= probe) continue;
+            light = el.dataset.palette === 'daylight';
+            if (light && el === opening && heroWindow && wordmark) {
+                const windowBox = heroWindow.getBoundingClientRect();
+                const mark = wordmark.getBoundingClientRect();
+                light = windowBox.left <= mark.left && windowBox.top <= mark.top;
+            }
         }
-        header.classList.toggle('header-ink', ink);
+        header.classList.toggle('header-light', light);
     };
     tone();
     window.addEventListener('scroll', () => {
@@ -250,4 +290,6 @@ onReady(() => {
         queued = true;
         requestAnimationFrame(tone);
     }, {passive: true});
+    window.addEventListener('resize', tone);
+    if (opening && 'ResizeObserver' in window) new ResizeObserver(tone).observe(opening);
 });

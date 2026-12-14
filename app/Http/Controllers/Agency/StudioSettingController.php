@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Agency;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StudioSettingRequest;
 use App\Models\StudioSetting;
+use App\Services\Content\StorefrontContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -15,7 +16,10 @@ class StudioSettingController extends Controller
 {
     public function edit()
     {
-        return view('agency.admin.settings', ['studio' => StudioSetting::current()]);
+        return view('agency.admin.settings', [
+            'studio' => StudioSetting::current(),
+            'copyFields' => StorefrontContent::launchDefaults()['studio']['page_copy'],
+        ]);
     }
 
     public function update(StudioSettingRequest $request): RedirectResponse
@@ -35,6 +39,11 @@ class StudioSettingController extends Controller
             $previous = DB::transaction(function () use ($data) {
                 $studio = StudioSetting::query()->lockForUpdate()->firstOrFail();
                 $previous = $studio->hero_video_path;
+                foreach (['page_copy', 'page_sections'] as $field) {
+                    if (array_key_exists($field, $data)) {
+                        $data[$field] = array_replace($studio->$field ?? [], $data[$field]);
+                    }
+                }
                 $studio->update($data);
 
                 return $previous;

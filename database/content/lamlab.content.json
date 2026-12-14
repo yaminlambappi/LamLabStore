@@ -1,5 +1,5 @@
 {
-    "version": "2026-12-10.1",
+    "version": "launch-full-v1",
     "inbox": "connect@lamlab.me",
     "prices": {
         "chat_agent_setup": 299,
@@ -75,18 +75,9 @@
             "problem_body": "Visitors leave because nobody answered. Leads sit in a spreadsheet. The same emails go out by hand. A tool you already paid for is slow, half finished, or only one person knows how it runs.",
             "stakes_body": "A missed reply is a customer who calls someone else. An hour of copy-paste is an hour you did not spend on the business. A broken booking page makes a real business look closed.",
             "router_title": "Not sure where to start?",
-            "router_q1": "People ask the same questions on your site, and you are the one answering.",
-            "router_a1": "A chat agent can answer from your own information, capture the lead, and book the call.",
-            "router_url_1": "/services/ai-chat-agent",
-            "router_q2": "Your week disappears into follow-ups, data entry, and reports.",
-            "router_a2": "Start with one workflow. We automate the repeat, not the whole company.",
-            "router_url_2": "/services/ai-automation",
-            "router_q3": "Something you paid for is broken, slow, or abandoned.",
-            "router_a3": "A single fix can ship in a few days. You pay that sprint after you see it working.",
-            "router_url_3": "/services/bug-fix-rescue",
             "nav_cta": "Book a call",
             "services_title": "Pick the job you want finished.",
-            "services_lead": "Seven ways to start. Each one has a public starting price, or a clear way to get a quote.",
+            "services_lead": ":service_count ways to start. Each one has a public starting price, or a clear way to get a quote.",
             "services_cta": "Book a free 20-minute call",
             "services_cta_body": "Walk through one task that slows the day down. That is enough to see where to start.",
             "services_seo_title": "Services",
@@ -103,7 +94,245 @@
             "inquiry_seo_description": "Tell LamLab what is stuck. Engagements are scoped and priced in writing.",
             "portfolio_lead": "When you write to LamLab, this is the engineer who reads the brief and builds the work.",
             "demos_lead": "Short samples of motion work. If one is close to what you need, bring it to the call.",
-            "footer_invitation": "Book a free 20-minute call"
+            "footer_invitation": "Book a free 20-minute call",
+            "studio_eyebrow": "Software & AI Studio",
+            "studio_stamp": "From the studio",
+            "studio_film_title": "Intelligence, Engineered",
+            "studio_film_caption": ":brand studio film",
+            "studio_film_url": "/video/intelligence-engineered.mp4",
+            "studio_film_poster": "/img/studies/studio-film-still.webp",
+            "studio_studies_title": "Studio studies",
+            "studio_fan_title": "More from the studio",
+            "studio_fan_social_title": "Find us on socials",
+            "home_explore": "Explore the studio",
+            "home_offers_link": "See offers and prices",
+            "home_problem_label": "The problem",
+            "home_router_label": "Start here",
+            "services_heading": "Studio services",
+            "services_directory_title": "Engineering services",
+            "services_directory_image": "/img/studies/study-detail-01.webp",
+            "services_empty_title": "No services published yet",
+            "services_quote_label": "Request a quote",
+            "offers_heading": "Launch offers.",
+            "offers_featured_slug": "starter-stack",
+            "offers_gallery_title": "Offer gallery",
+            "offers_compare_title": "Compare packages",
+            "offers_empty_cta": "Discuss a custom project",
+            "offer_scope_note": "The deliverables listed above, review and handoff within the agreed scope.",
+            "offer_delivery_note": "Delivery starts once scope, deposit and required materials are ready.",
+            "offer_payment_note": "Payment details are sent with your written scope.",
+            "founding_title": "Founding clients",
+            "founding_case_study": "The discount is for permission to publish an honest case study after delivery.",
+            "founding_proof_note": "We do not invent quotes.",
+            "demos_title": "Sample work",
+            "demos_seo_description": "Watch short sample videos from :brand.",
+            "demos_empty_title": "Free 10-second sample on request",
+            "demos_empty_body": "Choose an offer to request a sample for your project.",
+            "portfolio_title": "Engineer portfolio",
+            "portfolio_studies_title": "Studio work",
+            "portfolio_cta_title": "Have a project in mind?",
+            "portfolio_cta_body": "Send a short brief. If the work is a fit, you will get a written scope and a price.",
+            "about_eyebrow": "Inside the studio",
+            "about_studio_title": "Work directly with your builder.",
+            "about_expertise_title": "Expertise in active use",
+            "about_cta_body": "Tell us what is stuck. You will get a written scope and a price if the work is a fit.",
+            "journal_title": "Studio journal",
+            "journal_lead": "Guides, release notes and practical articles from the studio.",
+            "journal_seo_title": "Journal",
+            "journal_seo_description": "Guides, release notes and articles from :brand.",
+            "journal_empty_title": "No articles yet",
+            "journal_empty_body": "We're writing our first guides.",
+            "faq_page_title": "Frequently asked questions",
+            "faq_lead_open": "Can't find what you're looking for?",
+            "faq_lead_close": "and a person will reply.",
+            "faq_seo_description": "Answers about booking, payment, delivery, revisions and support for :brand projects.",
+            "faq_followup_title": "Still have a question?",
+            "faq_followup_body": "Send a note and a person will reply. Include a reference if you have already written to the studio.",
+            "contact_eyebrow": "Correspondence",
+            "contact_write_title": "Before you write",
+            "contact_write_note": "For a service question, name the service and give a short description of the work.",
+            "contact_faq_note": "for quick answers.",
+            "contact_inquiry_note": "Need something built?",
+            "contact_privacy_note": "We only use your details to reply to you.",
+            "contact_placeholder": "What would you like to ask?",
+            "contact_received": "Thanks — your message has been sent. We'll reply by email.",
+            "inquiry_placeholder": "What would you like to build or change?",
+            "inquiry_sample_prefill": "I would like a free 10-second sample.",
+            "inquiry_received": "Thank you. Your inquiry has been received, and you will get a reply by email.",
+            "assistant_title": ":brand AI studio assistant",
+            "assistant_button": "Ask :brand",
+            "assistant_welcome": "Have a project in mind? I can help you find a starting point.",
+            "assistant_intro": "What would you like your website to do for your customers?",
+            "assistant_placeholder": "Tell me about your idea…",
+            "assistant_notice": "AI replies via Google Gemini. Keep personal details out of chat.",
+            "assistant_demo_title": "Try the chatbot",
+            "assistant_demo_help": "Ask about :brand services or pricing. Questions go to Gemini. Keep personal information out of messages.",
+            "assistant_demo_invite": "Try the studio assistant with a question from your own customers. See how it moves from a conversation to a project brief.",
+            "services_markets": "United States, United Kingdom, Europe",
+            "offers_home_title": "Offers",
+            "services_home_title": "Services",
+            "portfolio_private_note": "Some details of this commercial project stay private."
+        },
+        "page_sections": {
+            "start_here": [
+                {
+                    "title": "People ask the same questions on your site, and you are the one answering.",
+                    "caption": "A chat agent can answer from your own information, capture the lead, and book the call.",
+                    "url": "/services/ai-chat-agent",
+                    "image": "/img/studies/harmonic-knot-640.webp"
+                },
+                {
+                    "title": "Your week disappears into follow-ups, data entry, and reports.",
+                    "caption": "Start with one workflow. We automate the repeat, not the whole company.",
+                    "url": "/services/ai-automation",
+                    "image": "/img/studies/phase-fold-640.webp"
+                },
+                {
+                    "title": "Something you paid for is broken, slow, or abandoned.",
+                    "caption": "A single fix can ship in a few days. You pay that sprint after you see it working.",
+                    "url": "/services/bug-fix-rescue"
+                }
+            ],
+            "fan": [
+                {
+                    "image": "/img/studies/study-detail-01.webp",
+                    "title": "Studio film"
+                },
+                {
+                    "image": "/img/studies/harmonic-knot-640.webp",
+                    "title": "Offers",
+                    "url": "/offers"
+                },
+                {
+                    "image": "/img/studies/study-detail-02.webp",
+                    "title": "Services",
+                    "url": "/services"
+                },
+                {
+                    "image": "/img/studies/phase-fold-640.webp",
+                    "title": "Portfolio",
+                    "url": "/portfolio"
+                },
+                {
+                    "image": "@studio-film",
+                    "title": "Studio film"
+                },
+                {
+                    "image": "/img/studies/standing-wave-640.webp",
+                    "title": "Book a call",
+                    "url": "/start"
+                },
+                {
+                    "image": "/img/studies/study-detail-03.webp",
+                    "title": "Contact",
+                    "url": "/contact"
+                }
+            ],
+            "menu_images": [
+                {
+                    "image": "/img/studies/harmonic-knot-640.webp"
+                },
+                {
+                    "image": "/img/studies/study-detail-01.webp"
+                },
+                {
+                    "image": "/img/studies/phase-fold-640.webp"
+                },
+                {
+                    "image": "@studio-film"
+                }
+            ],
+            "primary_links": [
+                {
+                    "title": "Home",
+                    "url": "/"
+                },
+                {
+                    "title": "Services",
+                    "url": "/services"
+                },
+                {
+                    "title": "Portfolio",
+                    "url": "/portfolio"
+                },
+                {
+                    "title": "How we work",
+                    "url": "/how-we-work"
+                }
+            ],
+            "secondary_links": [
+                {
+                    "title": "Offers",
+                    "url": "/offers"
+                },
+                {
+                    "title": "Demos",
+                    "url": "/demos"
+                },
+                {
+                    "title": "Blog",
+                    "url": "/blog"
+                },
+                {
+                    "title": "About",
+                    "url": "/about"
+                },
+                {
+                    "title": "Contact",
+                    "url": "/contact"
+                }
+            ],
+            "footer_links": [
+                {
+                    "title": "Home",
+                    "url": "/"
+                },
+                {
+                    "title": "Services",
+                    "url": "/services"
+                },
+                {
+                    "title": "Portfolio",
+                    "url": "/portfolio"
+                },
+                {
+                    "title": "How we work",
+                    "url": "/how-we-work"
+                },
+                {
+                    "title": "Offers",
+                    "url": "/offers"
+                }
+            ],
+            "support_links": [
+                {
+                    "title": "FAQ",
+                    "caption": "Answers to common questions",
+                    "url": "/faq"
+                },
+                {
+                    "title": "Services",
+                    "caption": "What :brand can build",
+                    "url": "/services"
+                },
+                {
+                    "title": "Contact support",
+                    "caption": ":support_reply",
+                    "url": "/contact?type=support"
+                }
+            ],
+            "assistant_prompts": [
+                {
+                    "title": "Show me an assistant for my business"
+                },
+                {
+                    "title": "Help me choose an offer"
+                },
+                {
+                    "title": "Help me scope a project"
+                }
+            ],
+            "demos": []
         }
     },
     "settings": {
@@ -136,21 +365,60 @@
             "cta_body": "Twenty minutes is enough to see whether we can help.",
             "cta_label": "Book a free 20-minute call",
             "value_props": [
-                {"title": "A written scope", "body": "You see the price and the edges of the work before it starts."},
-                {"title": "One engineer", "body": "The person on the call is the person who builds the project."},
-                {"title": "Small offers, fast", "body": "A chat agent, a fix, or a short video can land within a week."}
+                {
+                    "title": "A written scope",
+                    "body": "You see the price and the edges of the work before it starts."
+                },
+                {
+                    "title": "One engineer",
+                    "body": "The person on the call is the person who builds the project."
+                },
+                {
+                    "title": "Small offers, fast",
+                    "body": "A chat agent, a fix, or a short video can land within a week."
+                }
             ],
             "why_items": [
-                {"title": "No invented proof", "body": "We publish a case study only after a client approves it."},
-                {"title": "You keep the work", "body": "Ownership of the delivered code is set in the agreement."}
+                {
+                    "title": "No invented proof",
+                    "body": "We publish a case study only after a client approves it."
+                },
+                {
+                    "title": "You keep the work",
+                    "body": "Ownership of the delivered code is set in the agreement."
+                }
             ]
         }
     },
     "categories": [
-        {"slug": "ai-agents", "name": "AI agents", "summary": "Chat agents and automations that take a repeating job off your plate.", "sort_order": 1, "is_active": true},
-        {"slug": "software", "name": "Software", "summary": "Management systems, web applications, and custom software.", "sort_order": 2, "is_active": true},
-        {"slug": "rescue", "name": "Rescue", "summary": "Fixes for broken, slow, or abandoned projects.", "sort_order": 3, "is_active": true},
-        {"slug": "media", "name": "Media", "summary": "Short promotional videos made with LamLab's video generation agent.", "sort_order": 4, "is_active": true}
+        {
+            "slug": "ai-agents",
+            "name": "AI agents",
+            "summary": "Chat agents and automations that take a repeating job off your plate.",
+            "sort_order": 1,
+            "is_active": true
+        },
+        {
+            "slug": "software",
+            "name": "Software",
+            "summary": "Management systems, web applications, and custom software.",
+            "sort_order": 2,
+            "is_active": true
+        },
+        {
+            "slug": "rescue",
+            "name": "Rescue",
+            "summary": "Fixes for broken, slow, or abandoned projects.",
+            "sort_order": 3,
+            "is_active": true
+        },
+        {
+            "slug": "media",
+            "name": "Media",
+            "summary": "Short promotional videos made with LamLab's video generation agent.",
+            "sort_order": 4,
+            "is_active": true
+        }
     ],
     "services": [
         {
@@ -171,14 +439,35 @@
                 "A short handoff note so you can update the answers later."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "We list the questions the agent must answer and the ones it must hand to you.", "timeframe": "Day 1"},
-                {"title": "Build", "body": "You review the answers against your own pages before anything goes on the live site.", "timeframe": "Days 2 to 5"},
-                {"title": "Launch", "body": "We install it, test the agreed questions, and show you how to change an answer.", "timeframe": "Days 5 to 7"}
+                {
+                    "title": "Talk",
+                    "body": "We list the questions the agent must answer and the ones it must hand to you.",
+                    "timeframe": "Day 1"
+                },
+                {
+                    "title": "Build",
+                    "body": "You review the answers against your own pages before anything goes on the live site.",
+                    "timeframe": "Days 2 to 5"
+                },
+                {
+                    "title": "Launch",
+                    "body": "We install it, test the agreed questions, and show you how to change an answer.",
+                    "timeframe": "Days 5 to 7"
+                }
             ],
             "faqs": [
-                {"q": "What does the agent know?", "a": "Only the pages, prices, and FAQs you approve. It does not invent offers."},
-                {"q": "What if it cannot answer?", "a": "It asks for a name and a contact, or points the visitor to the booking link."},
-                {"q": "What does the monthly fee cover?", "a": "Hosting, monitoring, and small answer updates for the agent we installed. New workflows are quoted separately."}
+                {
+                    "q": "What does the agent know?",
+                    "a": "Only the pages, prices, and FAQs you approve. It does not invent offers."
+                },
+                {
+                    "q": "What if it cannot answer?",
+                    "a": "It asks for a name and a contact, or points the visitor to the booking link."
+                },
+                {
+                    "q": "What does the monthly fee cover?",
+                    "a": "Hosting, monitoring, and small answer updates for the agent we installed. New workflows are quoted separately."
+                }
             ],
             "price_key": "chat_agent_setup",
             "monthly_key": "chat_agent_monthly",
@@ -212,14 +501,35 @@
                 "A handoff so you can pause it or see the log."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "You show us one job from the moment it starts to the moment it is done.", "timeframe": "Day 1"},
-                {"title": "Build", "body": "We connect the steps and run them against examples you provide.", "timeframe": "This week"},
-                {"title": "Launch", "body": "You watch one real run, then we turn it on.", "timeframe": "About a week, or two for the Pro set"}
+                {
+                    "title": "Talk",
+                    "body": "You show us one job from the moment it starts to the moment it is done.",
+                    "timeframe": "Day 1"
+                },
+                {
+                    "title": "Build",
+                    "body": "We connect the steps and run them against examples you provide.",
+                    "timeframe": "This week"
+                },
+                {
+                    "title": "Launch",
+                    "body": "You watch one real run, then we turn it on.",
+                    "timeframe": "About a week, or two for the Pro set"
+                }
             ],
             "faqs": [
-                {"q": "What counts as one workflow?", "a": "One trigger and one finished outcome. For example: a new lead gets a follow-up email and a row in your sheet."},
-                {"q": "Which tools can you use?", "a": "Email, WhatsApp, spreadsheets, your existing app, and small internal tools. We name the tools in the scope."},
-                {"q": "What is the difference between Starter and Pro?", "a": "Starter is one workflow from USD {price:automation_starter}. Pro is three to five related workflows from USD {price:automation_pro}."}
+                {
+                    "q": "What counts as one workflow?",
+                    "a": "One trigger and one finished outcome. For example: a new lead gets a follow-up email and a row in your sheet."
+                },
+                {
+                    "q": "Which tools can you use?",
+                    "a": "Email, WhatsApp, spreadsheets, your existing app, and small internal tools. We name the tools in the scope."
+                },
+                {
+                    "q": "What is the difference between Starter and Pro?",
+                    "a": "Starter is one workflow from USD {price:automation_starter}. Pro is three to five related workflows from USD {price:automation_pro}."
+                }
             ],
             "price_key": "automation_starter",
             "billing_type": "one_time",
@@ -252,14 +562,35 @@
                 "A short operating note and a handover of the code."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "We follow one real order from the customer to the report.", "timeframe": "The first call, then a short written scope"},
-                {"title": "Build", "body": "You use a staging version with your own sample data before it is the system of record.", "timeframe": "About three to four weeks"},
-                {"title": "Launch", "body": "We move the starting data you approve, train the person who will run it, and stay for the fixes that belong to the scope.", "timeframe": "Launch week"}
+                {
+                    "title": "Talk",
+                    "body": "We follow one real order from the customer to the report.",
+                    "timeframe": "The first call, then a short written scope"
+                },
+                {
+                    "title": "Build",
+                    "body": "You use a staging version with your own sample data before it is the system of record.",
+                    "timeframe": "About three to four weeks"
+                },
+                {
+                    "title": "Launch",
+                    "body": "We move the starting data you approve, train the person who will run it, and stay for the fixes that belong to the scope.",
+                    "timeframe": "Launch week"
+                }
             ],
             "faqs": [
-                {"q": "Is USD {price:management_mvp} the whole company system?", "a": "It is the MVP: the daily jobs we write down. Extra modules are quoted before we add them."},
-                {"q": "Can you import my spreadsheet?", "a": "Yes, when the columns are clean enough to trust. We agree the import in the scope."},
-                {"q": "Who owns the system?", "a": "You do, on the terms in the agreement. You are not renting a locked platform from us."}
+                {
+                    "q": "Is USD {price:management_mvp} the whole company system?",
+                    "a": "It is the MVP: the daily jobs we write down. Extra modules are quoted before we add them."
+                },
+                {
+                    "q": "Can you import my spreadsheet?",
+                    "a": "Yes, when the columns are clean enough to trust. We agree the import in the scope."
+                },
+                {
+                    "q": "Who owns the system?",
+                    "a": "You do, on the terms in the agreement. You are not renting a locked platform from us."
+                }
             ],
             "price_key": "management_mvp",
             "billing_type": "one_time",
@@ -292,14 +623,35 @@
                 "Deployment notes and a short guide for the person who will run it."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "We name the user, the job, and what the first release must not include.", "timeframe": "The discovery call, then a written scope"},
-                {"title": "Build", "body": "You review the staging site at the milestones we agree.", "timeframe": "Often three to six weeks"},
-                {"title": "Launch", "body": "We deploy, hand over access, and fix defects that belong to the agreed scope.", "timeframe": "Launch week"}
+                {
+                    "title": "Talk",
+                    "body": "We name the user, the job, and what the first release must not include.",
+                    "timeframe": "The discovery call, then a written scope"
+                },
+                {
+                    "title": "Build",
+                    "body": "You review the staging site at the milestones we agree.",
+                    "timeframe": "Often three to six weeks"
+                },
+                {
+                    "title": "Launch",
+                    "body": "We deploy, hand over access, and fix defects that belong to the agreed scope.",
+                    "timeframe": "Launch week"
+                }
             ],
             "faqs": [
-                {"q": "What does from USD {price:web_app} include?", "a": "A first release around one workflow, not a full multi-sided platform. The scope says which screens are in."},
-                {"q": "Can we pay by milestone?", "a": "Yes. Each milestone has a deliverable you can click and a price agreed before that milestone starts."},
-                {"q": "Do you keep the code?", "a": "You receive the repository. Ownership is written in the agreement."}
+                {
+                    "q": "What does from USD {price:web_app} include?",
+                    "a": "A first release around one workflow, not a full multi-sided platform. The scope says which screens are in."
+                },
+                {
+                    "q": "Can we pay by milestone?",
+                    "a": "Yes. Each milestone has a deliverable you can click and a price agreed before that milestone starts."
+                },
+                {
+                    "q": "Do you keep the code?",
+                    "a": "You receive the repository. Ownership is written in the agreement."
+                }
             ],
             "price_key": "web_app",
             "billing_type": "one_time",
@@ -332,14 +684,35 @@
                 "The repository, a staging environment, and a handover note."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "The free call tells us if discovery is worth it. Discovery itself is a paid, credited session.", "timeframe": "20 minutes, then a few days of discovery"},
-                {"title": "Build", "body": "We build only the slice you accepted, and you can use a staging version before launch.", "timeframe": "Set in the scope"},
-                {"title": "Launch", "body": "You get the code and a note on how to run it. Further slices are new scopes.", "timeframe": "Set in the scope"}
+                {
+                    "title": "Talk",
+                    "body": "The free call tells us if discovery is worth it. Discovery itself is a paid, credited session.",
+                    "timeframe": "20 minutes, then a few days of discovery"
+                },
+                {
+                    "title": "Build",
+                    "body": "We build only the slice you accepted, and you can use a staging version before launch.",
+                    "timeframe": "Set in the scope"
+                },
+                {
+                    "title": "Launch",
+                    "body": "You get the code and a note on how to run it. Further slices are new scopes.",
+                    "timeframe": "Set in the scope"
+                }
             ],
             "faqs": [
-                {"q": "What does the USD {price:discovery} discovery buy?", "a": "A written brief and a price for the first slice of work. If you hire LamLab for that work, the fee is credited."},
-                {"q": "Is the build price on the site?", "a": "No. Custom work is quoted after we understand the job. The quote arrives before any build."},
-                {"q": "What if we stop after discovery?", "a": "You keep the brief. The discovery fee is not refunded, because that is the work you paid for."}
+                {
+                    "q": "What does the USD {price:discovery} discovery buy?",
+                    "a": "A written brief and a price for the first slice of work. If you hire LamLab for that work, the fee is credited."
+                },
+                {
+                    "q": "Is the build price on the site?",
+                    "a": "No. Custom work is quoted after we understand the job. The quote arrives before any build."
+                },
+                {
+                    "q": "What if we stop after discovery?",
+                    "a": "You keep the brief. The discovery fee is not refunded, because that is the work you paid for."
+                }
             ],
             "price_key": "discovery",
             "billing_type": "quote",
@@ -372,14 +745,35 @@
                 "A list of what we did not change."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "You send the URL, the steps, and access if we need it. We try to reproduce the bug.", "timeframe": "Day 1"},
-                {"title": "Build", "body": "We fix the agreed issue and show it to you.", "timeframe": "48 to 72 hours for one issue"},
-                {"title": "Launch", "body": "You pay when you have seen it working. We can then deploy, or hand you the patch.", "timeframe": "The day you accept it"}
+                {
+                    "title": "Talk",
+                    "body": "You send the URL, the steps, and access if we need it. We try to reproduce the bug.",
+                    "timeframe": "Day 1"
+                },
+                {
+                    "title": "Build",
+                    "body": "We fix the agreed issue and show it to you.",
+                    "timeframe": "48 to 72 hours for one issue"
+                },
+                {
+                    "title": "Launch",
+                    "body": "You pay when you have seen it working. We can then deploy, or hand you the patch.",
+                    "timeframe": "The day you accept it"
+                }
             ],
             "faqs": [
-                {"q": "When do I pay the USD {price:bug_single}?", "a": "After you see the first fix working. If we cannot reproduce the bug, you do not pay."},
-                {"q": "What is the USD {price:bug_sprint} sprint?", "a": "A code health note plus up to five fixes we agree in writing. It is not an open-ended rescue."},
-                {"q": "Will you rewrite the whole app?", "a": "Not in this offer. If the codebase needs a rebuild, we say so and quote that separately."}
+                {
+                    "q": "When do I pay the USD {price:bug_single}?",
+                    "a": "After you see the first fix working. If we cannot reproduce the bug, you do not pay."
+                },
+                {
+                    "q": "What is the USD {price:bug_sprint} sprint?",
+                    "a": "A code health note plus up to five fixes we agree in writing. It is not an open-ended rescue."
+                },
+                {
+                    "q": "Will you rewrite the whole app?",
+                    "a": "Not in this offer. If the codebase needs a rebuild, we say so and quote that separately."
+                }
             ],
             "price_key": "bug_single",
             "billing_type": "one_time",
@@ -412,14 +806,35 @@
                 "Two rounds of grouped feedback inside the agreed story."
             ],
             "process_steps": [
-                {"title": "Talk", "body": "You send the offer, any lines we must say, and what the clip must not show.", "timeframe": "Day 1"},
-                {"title": "Build", "body": "You review the first cut and send one batch of notes.", "timeframe": "Days 2 to 4"},
-                {"title": "Launch", "body": "You receive the final files, ready to post.", "timeframe": "Day 3 or day 5"}
+                {
+                    "title": "Talk",
+                    "body": "You send the offer, any lines we must say, and what the clip must not show.",
+                    "timeframe": "Day 1"
+                },
+                {
+                    "title": "Build",
+                    "body": "You review the first cut and send one batch of notes.",
+                    "timeframe": "Days 2 to 4"
+                },
+                {
+                    "title": "Launch",
+                    "body": "You receive the final files, ready to post.",
+                    "timeframe": "Day 3 or day 5"
+                }
             ],
             "faqs": [
-                {"q": "Who generates the pictures?", "a": "LamLab's own video generation agent, directed from your brief. This is not a stock-footage edit."},
-                {"q": "What do I get for USD {price:video_30}?", "a": "A 30 second film and three cuts or aspect ratios, so you can post the same story in more than one place."},
-                {"q": "Can I use my logo and product photos?", "a": "Yes, if you have the right to use them. Tell us where they should appear."}
+                {
+                    "q": "Who generates the pictures?",
+                    "a": "LamLab's own video generation agent, directed from your brief. This is not a stock-footage edit."
+                },
+                {
+                    "q": "What do I get for USD {price:video_30}?",
+                    "a": "A 30 second film and three cuts or aspect ratios, so you can post the same story in more than one place."
+                },
+                {
+                    "q": "Can I use my logo and product photos?",
+                    "a": "Yes, if you have the right to use them. Tell us where they should appear."
+                }
             ],
             "price_key": "video_15",
             "billing_type": "one_time",
@@ -456,16 +871,43 @@
                 "A public count of the spots that are left."
             ],
             "steps": [
-                {"title": "Talk", "body": "We confirm the offer fits, and that you are willing to review a case study later.", "timeframe": "20 minutes"},
-                {"title": "Build", "body": "The work follows the service you chose, at the discounted price.", "timeframe": "The service timeline"},
-                {"title": "Launch", "body": "You use the result. Then we draft the case study for your approval.", "timeframe": "After delivery"}
+                {
+                    "title": "Talk",
+                    "body": "We confirm the offer fits, and that you are willing to review a case study later.",
+                    "timeframe": "20 minutes"
+                },
+                {
+                    "title": "Build",
+                    "body": "The work follows the service you chose, at the discounted price.",
+                    "timeframe": "The service timeline"
+                },
+                {
+                    "title": "Launch",
+                    "body": "You use the result. Then we draft the case study for your approval.",
+                    "timeframe": "After delivery"
+                }
             ],
             "faqs": [
-                {"q": "Do I have to appear in public?", "a": "Only if you approve the case study. If you decline, you still received the work. We simply do not publish it."},
-                {"q": "Does this stack with the Starter Stack?", "a": "No. The Starter Stack is already a bundle price. The founding discount applies to one other engagement."},
-                {"q": "How many spots are there?", "a": "Five to start. The number on the site is the number we still have open."},
-                {"q": "What will the case study say?", "a": "What we built, how long it took, and what you are willing to say changed. No invented metrics."},
-                {"q": "When is the discount applied?", "a": "On the written scope, before you pay the deposit."}
+                {
+                    "q": "Do I have to appear in public?",
+                    "a": "Only if you approve the case study. If you decline, you still received the work. We simply do not publish it."
+                },
+                {
+                    "q": "Does this stack with the Starter Stack?",
+                    "a": "No. The Starter Stack is already a bundle price. The founding discount applies to one other engagement."
+                },
+                {
+                    "q": "How many spots are there?",
+                    "a": "Five to start. The number on the site is the number we still have open."
+                },
+                {
+                    "q": "What will the case study say?",
+                    "a": "What we built, how long it took, and what you are willing to say changed. No invented metrics."
+                },
+                {
+                    "q": "When is the discount applied?",
+                    "a": "On the written scope, before you pay the deposit."
+                }
             ],
             "tiers": [
                 {
@@ -499,16 +941,43 @@
                 "One written scope that lists all three."
             ],
             "steps": [
-                {"title": "Talk", "body": "We pick the questions, the one workflow, and the line the video must land.", "timeframe": "The first call"},
-                {"title": "Build", "body": "The three pieces are built together so they describe the same offer.", "timeframe": "About two weeks"},
-                {"title": "Launch", "body": "Agent on the site, workflow turned on, video files in your hands.", "timeframe": "The end of the second week"}
+                {
+                    "title": "Talk",
+                    "body": "We pick the questions, the one workflow, and the line the video must land.",
+                    "timeframe": "The first call"
+                },
+                {
+                    "title": "Build",
+                    "body": "The three pieces are built together so they describe the same offer.",
+                    "timeframe": "About two weeks"
+                },
+                {
+                    "title": "Launch",
+                    "body": "Agent on the site, workflow turned on, video files in your hands.",
+                    "timeframe": "The end of the second week"
+                }
             ],
             "faqs": [
-                {"q": "How is USD {price:starter_stack} a discount?", "a": "On their own, the chat agent starts at USD {price:chat_agent_setup}, one automation at USD {price:automation_starter}, and the 15 second video at USD {price:video_15}. Together they are USD {price:starter_stack}."},
-                {"q": "Does the monthly chat fee sit inside the bundle?", "a": "No. Hosting and monitoring for the agent is still USD {price:chat_agent_monthly} per month if you want us to keep it running."},
-                {"q": "Can I swap the video for a bug fix?", "a": "Not inside this price. Tell us on the call and we will price the combination you actually need."},
-                {"q": "What do you need from me?", "a": "The pages the agent may use, one workflow you can demonstrate, and a sentence the video should leave behind."},
-                {"q": "When does the two weeks start?", "a": "When the scope, the deposit, and those materials are in."}
+                {
+                    "q": "How is USD {price:starter_stack} a discount?",
+                    "a": "On their own, the chat agent starts at USD {price:chat_agent_setup}, one automation at USD {price:automation_starter}, and the 15 second video at USD {price:video_15}. Together they are USD {price:starter_stack}."
+                },
+                {
+                    "q": "Does the monthly chat fee sit inside the bundle?",
+                    "a": "No. Hosting and monitoring for the agent is still USD {price:chat_agent_monthly} per month if you want us to keep it running."
+                },
+                {
+                    "q": "Can I swap the video for a bug fix?",
+                    "a": "Not inside this price. Tell us on the call and we will price the combination you actually need."
+                },
+                {
+                    "q": "What do you need from me?",
+                    "a": "The pages the agent may use, one workflow you can demonstrate, and a sentence the video should leave behind."
+                },
+                {
+                    "q": "When does the two weeks start?",
+                    "a": "When the scope, the deposit, and those materials are in."
+                }
             ],
             "tiers": [
                 {
@@ -541,16 +1010,43 @@
                 "A list of files we changed."
             ],
             "steps": [
-                {"title": "Talk", "body": "You send the steps, the URL, and access. We try to reproduce it.", "timeframe": "Day 1"},
-                {"title": "Build", "body": "We show you the fix on a preview or on the agreed environment.", "timeframe": "48 to 72 hours for one issue"},
-                {"title": "Launch", "body": "You pay the sprint price after you have seen it work, and we deploy or hand you the patch.", "timeframe": "When you accept it"}
+                {
+                    "title": "Talk",
+                    "body": "You send the steps, the URL, and access. We try to reproduce it.",
+                    "timeframe": "Day 1"
+                },
+                {
+                    "title": "Build",
+                    "body": "We show you the fix on a preview or on the agreed environment.",
+                    "timeframe": "48 to 72 hours for one issue"
+                },
+                {
+                    "title": "Launch",
+                    "body": "You pay the sprint price after you have seen it work, and we deploy or hand you the patch.",
+                    "timeframe": "When you accept it"
+                }
             ],
             "faqs": [
-                {"q": "What if you cannot reproduce it?", "a": "You do not pay the single-issue fee. We tell you what we tried."},
-                {"q": "Is the audit the same promise?", "a": "The audit is a scoped week: a health note and up to five fixes. The price is USD {price:bug_sprint}, agreed before we start."},
-                {"q": "Do you need the old developer?", "a": "No. We need a repository or a server we are allowed to touch, and a way to see the bug."},
-                {"q": "Will you bill for reading the code?", "a": "Not on the single-issue offer, unless we have shown you a working fix. Reading that leads nowhere is on us."},
-                {"q": "Can this become a larger rescue?", "a": "Yes, as a new written scope. We will not expand the sprint in silence."}
+                {
+                    "q": "What if you cannot reproduce it?",
+                    "a": "You do not pay the single-issue fee. We tell you what we tried."
+                },
+                {
+                    "q": "Is the audit the same promise?",
+                    "a": "The audit is a scoped week: a health note and up to five fixes. The price is USD {price:bug_sprint}, agreed before we start."
+                },
+                {
+                    "q": "Do you need the old developer?",
+                    "a": "No. We need a repository or a server we are allowed to touch, and a way to see the bug."
+                },
+                {
+                    "q": "Will you bill for reading the code?",
+                    "a": "Not on the single-issue offer, unless we have shown you a working fix. Reading that leads nowhere is on us."
+                },
+                {
+                    "q": "Can this become a larger rescue?",
+                    "a": "Yes, as a new written scope. We will not expand the sprint in silence."
+                }
             ],
             "tiers": [
                 {
@@ -591,16 +1087,43 @@
                 "A follow-up email with the next step."
             ],
             "steps": [
-                {"title": "Book", "body": "Send the form. We reply with a time.", "timeframe": "Within one business day"},
-                {"title": "Talk", "body": "You describe the stuck job. We ask what it costs you now.", "timeframe": "20 minutes"},
-                {"title": "Decide", "body": "You get a next step in writing. You do not owe a deposit for the call.", "timeframe": "The same day"}
+                {
+                    "title": "Book",
+                    "body": "Send the form. We reply with a time.",
+                    "timeframe": "Within one business day"
+                },
+                {
+                    "title": "Talk",
+                    "body": "You describe the stuck job. We ask what it costs you now.",
+                    "timeframe": "20 minutes"
+                },
+                {
+                    "title": "Decide",
+                    "body": "You get a next step in writing. You do not owe a deposit for the call.",
+                    "timeframe": "The same day"
+                }
             ],
             "faqs": [
-                {"q": "Is it actually free?", "a": "Yes. There is no fee and no deposit for the 20 minutes."},
-                {"q": "Who is on the call?", "a": "The engineer who will build the work if you proceed."},
-                {"q": "What should I prepare?", "a": "A link, a screenshot, or a sentence about the job. A polished brief is not required."},
-                {"q": "Will you pitch every service?", "a": "No. We will point at one fit, or tell you if this is not a LamLab project."},
-                {"q": "What if I need a written spec?", "a": "That is the paid discovery session for custom software, USD {price:discovery}, credited if the project goes ahead."}
+                {
+                    "q": "Is it actually free?",
+                    "a": "Yes. There is no fee and no deposit for the 20 minutes."
+                },
+                {
+                    "q": "Who is on the call?",
+                    "a": "The engineer who will build the work if you proceed."
+                },
+                {
+                    "q": "What should I prepare?",
+                    "a": "A link, a screenshot, or a sentence about the job. A polished brief is not required."
+                },
+                {
+                    "q": "Will you pitch every service?",
+                    "a": "No. We will point at one fit, or tell you if this is not a LamLab project."
+                },
+                {
+                    "q": "What if I need a written spec?",
+                    "a": "That is the paid discovery session for custom software, USD {price:discovery}, credited if the project goes ahead."
+                }
             ],
             "tiers": [
                 {
@@ -616,32 +1139,107 @@
         }
     ],
     "faqs": [
-        {"slug": "what-happens-on-the-call", "group": "booking", "sort_order": 1, "question": "What happens on the free call?", "answer": "You describe what is stuck. We say whether we can help, which offer fits, and what it would cost. Twenty minutes. No deposit."},
-        {"slug": "when-do-i-pay", "group": "booking", "sort_order": 2, "question": "When do I pay?", "answer": "A 50% deposit starts a scoped engagement. The balance is due on delivery. The single-issue rescue is the exception: you pay after you see the fix working."},
-        {"slug": "how-fast-is-a-small-offer", "group": "booking", "sort_order": 3, "question": "How fast can a small offer ship?", "answer": "A single bug fix is 48 to 72 hours once we can reproduce it. A chat agent is about 5 to 7 days. A 15 second video is about 3 business days. The clock starts when the scope, deposit, and materials are in."},
-        {"slug": "not-sure-which-service", "group": "booking", "sort_order": 4, "question": "What if I am not sure which service I need?", "answer": "Book the free call, or use the three questions on the homepage. We would rather point you at one offer than sell you a pile of them."},
-        {"slug": "will-you-show-my-logo", "group": "booking", "sort_order": 5, "question": "Will you put my logo on the site?", "answer": "Only if you are a founding client and you approve the case study after delivery. We do not invent testimonials or publish names you have not agreed."}
+        {
+            "slug": "what-happens-on-the-call",
+            "group": "booking",
+            "sort_order": 1,
+            "question": "What happens on the free call?",
+            "answer": "You describe what is stuck. We say whether we can help, which offer fits, and what it would cost. Twenty minutes. No deposit."
+        },
+        {
+            "slug": "when-do-i-pay",
+            "group": "booking",
+            "sort_order": 2,
+            "question": "When do I pay?",
+            "answer": "A 50% deposit starts a scoped engagement. The balance is due on delivery. The single-issue rescue is the exception: you pay after you see the fix working."
+        },
+        {
+            "slug": "how-fast-is-a-small-offer",
+            "group": "booking",
+            "sort_order": 3,
+            "question": "How fast can a small offer ship?",
+            "answer": "A single bug fix is 48 to 72 hours once we can reproduce it. A chat agent is about 5 to 7 days. A 15 second video is about 3 business days. The clock starts when the scope, deposit, and materials are in."
+        },
+        {
+            "slug": "not-sure-which-service",
+            "group": "booking",
+            "sort_order": 4,
+            "question": "What if I am not sure which service I need?",
+            "answer": "Book the free call, or use the three questions on the homepage. We would rather point you at one offer than sell you a pile of them."
+        },
+        {
+            "slug": "will-you-show-my-logo",
+            "group": "booking",
+            "sort_order": 5,
+            "question": "Will you put my logo on the site?",
+            "answer": "Only if you are a founding client and you approve the case study after delivery. We do not invent testimonials or publish names you have not agreed."
+        }
     ],
     "legacy": {
-        "categories": ["custom-software", "full-stack-web", "backend-apis", "applied-ai", "product-engineering"],
+        "categories": [
+            "custom-software",
+            "full-stack-web",
+            "backend-apis",
+            "applied-ai",
+            "product-engineering"
+        ],
         "services": [
-            {"slug": "full-stack-web-development", "redirect_to": "/services/web-applications"},
-            {"slug": "backend-and-api-engineering", "redirect_to": "/services/custom-software-development"},
-            {"slug": "ai-powered-solutions", "redirect_to": "/services/ai-chat-agent"},
-            {"slug": "saas-and-product-engineering", "redirect_to": "/services/web-applications"}
+            {
+                "slug": "full-stack-web-development",
+                "redirect_to": "/services/web-applications"
+            },
+            {
+                "slug": "backend-and-api-engineering",
+                "redirect_to": "/services/custom-software-development"
+            },
+            {
+                "slug": "ai-powered-solutions",
+                "redirect_to": "/services/ai-chat-agent"
+            },
+            {
+                "slug": "saas-and-product-engineering",
+                "redirect_to": "/services/web-applications"
+            }
         ],
         "offers": [
-            {"slug": "ai-video-trailers", "redirect_to": "/services/ai-promo-video"},
-            {"slug": "website-chatbots", "redirect_to": "/services/ai-chat-agent"},
-            {"slug": "landing-pages", "redirect_to": "/services/web-applications"},
-            {"slug": "custom-systems", "redirect_to": "/services/custom-software-development"}
+            {
+                "slug": "ai-video-trailers",
+                "redirect_to": "/services/ai-promo-video"
+            },
+            {
+                "slug": "website-chatbots",
+                "redirect_to": "/services/ai-chat-agent"
+            },
+            {
+                "slug": "landing-pages",
+                "redirect_to": "/services/web-applications"
+            },
+            {
+                "slug": "custom-systems",
+                "redirect_to": "/services/custom-software-development"
+            }
         ],
         "faqs": [
-            {"question": "What will I receive?", "slug": "legacy-what-will-i-receive"},
-            {"question": "When does work start?", "slug": "legacy-when-does-work-start"},
-            {"question": "Can I request changes?", "slug": "legacy-can-i-request-changes"},
-            {"question": "How do payments work?", "slug": "legacy-how-do-payments-work"},
-            {"question": "How is the work delivered?", "slug": "legacy-how-is-the-work-delivered"}
+            {
+                "question": "What will I receive?",
+                "slug": "legacy-what-will-i-receive"
+            },
+            {
+                "question": "When does work start?",
+                "slug": "legacy-when-does-work-start"
+            },
+            {
+                "question": "Can I request changes?",
+                "slug": "legacy-can-i-request-changes"
+            },
+            {
+                "question": "How do payments work?",
+                "slug": "legacy-how-do-payments-work"
+            },
+            {
+                "question": "How is the work delivered?",
+                "slug": "legacy-how-is-the-work-delivered"
+            }
         ]
     },
     "pages": [
@@ -654,7 +1252,7 @@
             "is_active": true,
             "meta_title": "About LamLab",
             "meta_description": "LamLab is a software and AI studio for small businesses. You talk to the engineer who does the work.",
-            "body": "LamLab is a small studio. The person who answers you is the person who builds the work.\n\nWe take on chat agents, automations, management systems, web applications, custom software, rescues of broken projects, and short promotional videos. The aim of the current offers is simple: a first paid engagement that a small business can understand and use quickly.\n\n## How a project starts\n\nYou book a free 20-minute call. If there is a fit, you get a written scope and a price before any build. We do not publish client names, quotes, or results we do not have. Founding clients can approve an honest case study after delivery. That is how the proof will be earned.\n\n## The name\n\nLamLab. Software & AI Studio. Intelligence, Engineered."
+            "body": "A customer asks a question after closing time. A lead waits in a spreadsheet. A team copies the same information into three tools. LamLab takes on the small, persistent problems that make a business harder to run.\n\n## Start with one job\n\nTell us what takes too long or keeps breaking. It might call for a chat agent that answers common questions, an automation that moves a lead to the right place, or a repair to a tool you already depend on. A focused first project gives you something you can use and evaluate.\n\n## Agree on the finish line\n\nWe start with a free 20-minute call. If the work fits, you get a written scope, price, and timeline. You see progress during the build and get the agreed files, access, and handoff notes when it ships.\n\n## Show the work\n\nFounding clients can approve a case study after delivery. It documents the problem, what changed, and what the business can use now."
         },
         {
             "slug": "how-we-work",
@@ -733,5 +1331,316 @@
             "meta_description": "LamLab delivers files, access, and a handoff note. Timelines start when the scope, deposit, and materials are ready.",
             "body": "Delivery means you can use the thing we agreed to build.\n\n## What arrives\n\nDepending on the scope, that is some combination of: a repository, a deployed site or agent, video files, login access, and a short note on how to run what you received. We do not deliver through a third-party download store.\n\n## When the clock starts\n\nThe timeline on the service page starts when three things are true: the scope is accepted, the deposit is paid (except for the single-issue sprint, which is paid after the fix is shown), and you have sent the materials the scope names. Days we spend waiting on access or copy do not count against the delivery window.\n\n## Acceptance\n\nYou have a reasonable window, named in the scope, to check the work against that scope. Defects inside the scope are fixed. New ideas are quoted."
         }
-    ]
+    ],
+    "studio_studies": [
+        {
+            "image_source": "studio_film"
+        },
+        {
+            "image_source": "image",
+            "image_url": "/img/studies/harmonic-knot-640.webp",
+            "title": "Harmonic knot",
+            "caption": "Thread study"
+        },
+        {
+            "image_source": "profile"
+        },
+        {
+            "image_source": "image",
+            "image_url": "/img/studies/phase-fold-640.webp",
+            "title": "Phase fold",
+            "caption": "Thread study"
+        },
+        {
+            "image_source": "image",
+            "image_url": "/img/studies/standing-wave-640.webp",
+            "title": "Standing wave",
+            "caption": "Thread study"
+        }
+    ],
+    "portfolio": {
+        "profile": {
+            "name": "Md. Yamin Lam Bappi",
+            "title": "Software Engineer | Full-Stack Developer | Applied AI Engineer",
+            "introduction": "I design and build web applications, APIs, and applied AI systems. LamLab is the studio I use for client work and for software products. Experience, education, and project details are added here only when they are ready to be published.",
+            "location": null,
+            "availability": "Available for remote engagements.",
+            "email": "connect@lamlab.me",
+            "social_links": [],
+            "highlights": [],
+            "philosophy": "Ship software that a business can operate. Prefer a clear scope over a long feature list. Do not claim a result the work has not earned.",
+            "can_build": [
+                "Custom web applications and internal tools",
+                "Laravel and Django backends",
+                "REST APIs and third-party integrations",
+                "AI features wired into an existing workflow",
+                "SaaS products from a first release through deployment"
+            ],
+            "process_steps": [
+                {
+                    "body": "Understand the job, the users, and the constraint that matters most.",
+                    "title": "Listen"
+                },
+                {
+                    "body": "Agree what the first release includes, and what it does not.",
+                    "title": "Shape"
+                },
+                {
+                    "body": "Implement in the open, on a branch you can review.",
+                    "title": "Build"
+                },
+                {
+                    "body": "Deploy, document how to operate it, and stay for the fixes that belong to the scope.",
+                    "title": "Leave it runnable"
+                }
+            ],
+            "seo_title": "Md. Yamin Lam Bappi — software engineer",
+            "seo_description": "Portfolio of Md. Yamin Lam Bappi, the engineer behind LamLab. Full-stack development and applied AI.",
+            "is_published": true
+        },
+        "skills": [
+            {
+                "category": "Programming",
+                "name": "PHP",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 0,
+                "is_visible": 1
+            },
+            {
+                "category": "Programming",
+                "name": "Python",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 1,
+                "is_visible": 1
+            },
+            {
+                "category": "Programming",
+                "name": "JavaScript",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 2,
+                "is_visible": 1
+            },
+            {
+                "category": "Programming",
+                "name": "SQL",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 3,
+                "is_visible": 1
+            },
+            {
+                "category": "Backend",
+                "name": "Laravel",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 4,
+                "is_visible": 1
+            },
+            {
+                "category": "Backend",
+                "name": "Django",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 5,
+                "is_visible": 1
+            },
+            {
+                "category": "Backend",
+                "name": "REST APIs",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 6,
+                "is_visible": 1
+            },
+            {
+                "category": "Frontend",
+                "name": "HTML",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 7,
+                "is_visible": 1
+            },
+            {
+                "category": "Frontend",
+                "name": "CSS",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 8,
+                "is_visible": 1
+            },
+            {
+                "category": "Frontend",
+                "name": "JavaScript",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 9,
+                "is_visible": 1
+            },
+            {
+                "category": "Frontend",
+                "name": "Responsive UI",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 10,
+                "is_visible": 1
+            },
+            {
+                "category": "Databases",
+                "name": "MySQL",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 11,
+                "is_visible": 1
+            },
+            {
+                "category": "Databases",
+                "name": "PostgreSQL",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 12,
+                "is_visible": 1
+            },
+            {
+                "category": "AI and automation",
+                "name": "LLM integrations",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 13,
+                "is_visible": 1
+            },
+            {
+                "category": "AI and automation",
+                "name": "AI agents",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 14,
+                "is_visible": 1
+            },
+            {
+                "category": "AI and automation",
+                "name": "Gemini",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 15,
+                "is_visible": 1
+            },
+            {
+                "category": "AI and automation",
+                "name": "Vertex AI",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 16,
+                "is_visible": 1
+            },
+            {
+                "category": "Infrastructure",
+                "name": "Linux",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 17,
+                "is_visible": 1
+            },
+            {
+                "category": "Infrastructure",
+                "name": "Git",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 18,
+                "is_visible": 1
+            },
+            {
+                "category": "Infrastructure",
+                "name": "VPS deployment",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 19,
+                "is_visible": 1
+            },
+            {
+                "category": "Infrastructure",
+                "name": "Cloudflare",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 20,
+                "is_visible": 1
+            },
+            {
+                "category": "Infrastructure",
+                "name": "CI/CD fundamentals",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 21,
+                "is_visible": 1
+            },
+            {
+                "category": "Tools",
+                "name": "GitHub",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 22,
+                "is_visible": 1
+            },
+            {
+                "category": "Tools",
+                "name": "Postman",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 23,
+                "is_visible": 1
+            },
+            {
+                "category": "Tools",
+                "name": "Cursor",
+                "proficiency_label": "In active use",
+                "description": null,
+                "sort_order": 24,
+                "is_visible": 1
+            }
+        ]
+    },
+    "upgrade_from_empty": {
+        "version": "launch-empty-v1",
+        "settings": {
+            "general": {
+                "tagline": "",
+                "footer_text": "",
+                "tax_note": "",
+                "announcement_enabled": false,
+                "announcement_text": null,
+                "announcement_url": null
+            },
+            "homepage": {
+                "hero_eyebrow": "Software studio",
+                "hero_title": "LamLab",
+                "hero_subtitle": "",
+                "hero_primary_label": "Book a call",
+                "hero_primary_url": "/start",
+                "hero_secondary_label": "",
+                "hero_secondary_url": null,
+                "value_props": [],
+                "why_title": "",
+                "why_intro": "",
+                "why_items": [],
+                "quality_title": "",
+                "quality_body": "",
+                "support_title": "",
+                "support_body": "",
+                "cta_title": "Get in touch",
+                "cta_body": "",
+                "cta_label": "Book a call",
+                "cta_url": "/start"
+            },
+            "seo": {
+                "default_title": "LamLab",
+                "default_description": "LamLab software studio."
+            },
+            "integrations": {
+                "newsletter_title": "Product updates, occasionally",
+                "newsletter_body": "New releases and meaningful updates to existing products. No spam, and you can unsubscribe at any time."
+            }
+        }
+    }
 }

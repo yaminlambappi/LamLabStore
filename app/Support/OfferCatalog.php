@@ -13,7 +13,9 @@ class OfferCatalog
                 $offer->slug => $offer->attributesToArray() + [
                     'packages' => $offer->tiers->pluck('booking_key')->all(),
                     'tiers' => $offer->tiers->keyBy('booking_key')->toArray(),
+                    'media_items' => $offer->mediaItems(),
                     'media_url' => $offer->mediaUrl(),
+                    'poster_url' => $offer->posterUrl(),
                 ],
             ])->all();
     }

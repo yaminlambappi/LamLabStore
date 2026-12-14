@@ -5,11 +5,22 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\Content\StorefrontContent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class)->in('Feature');
 uses(TestCase::class)->in('Unit');
+
+function seedPublishedStorefront(bool $replace = true): void
+{
+    app(StorefrontContent::class)->run(['force' => $replace]);
+}
+
+function seedEmptyStorefront(): void
+{
+    app(StorefrontContent::class)->run(['path' => base_path('tests/Fixtures/empty-storefront.json')]);
+}
 
 /**
  * A superuser (bypasses role permissions), loaded fresh so every column is present.

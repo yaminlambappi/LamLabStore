@@ -12,10 +12,10 @@
             <div class="mb-4"><label class="form-label">Summary</label><input class="form-control" name="summary" value="{{ old('summary', $category->summary) }}"></div>
             <div class="mb-4"><label class="form-label">Order</label><input type="number" class="form-control" name="sort_order" value="{{ old('sort_order', $category->sort_order ?? 0) }}"></div>
             <label class="form-check mb-4"><input class="form-check-input" type="checkbox" name="is_published" value="1" @checked(old('is_published', $category->is_published ?? true))> Published</label>
-            <button class="btn btn-primary">Save</button>
+            <x-admin.form-actions :delete-form="$category->exists ? 'delete-category' : null" />
         </form>
         @if ($category->exists)
-            <form method="POST" action="{{ route('service-categories.destroy', $category) }}" class="mt-3" onsubmit="return confirm('Delete this category and its services?')">@csrf @method('DELETE')<button class="btn btn-light-danger">Delete</button></form>
+            <form method="POST" id="delete-category" action="{{ route('service-categories.destroy', $category) }}" onsubmit="return confirm('Delete this category and its services?')">@csrf @method('DELETE')</form>
         @endif
     </div></div></div>
 @endsection

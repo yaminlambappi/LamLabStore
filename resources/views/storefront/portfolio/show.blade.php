@@ -5,19 +5,17 @@
 
 @section('content')
     <article>
-        <section class="scene room-open room-ink" data-palette="ink" data-scene="ruled" data-scene-place="0.16 0 0.58 0" data-scene-shape="3 1.8 0.42 1.35" data-scene-tone="1 0.6" aria-labelledby="case-title">
-            <i class="stage-anchor room-anchor" data-anchor aria-hidden="true"></i>
+        <section class="scene room-open room-ink" data-palette="ink" aria-labelledby="case-title">
             <div class="container-page room-open-grid">
                 <p class="eyebrow"><a href="{{ route('storefront.portfolio') }}">Portfolio</a></p>
                 <h1 id="case-title" class="room-title is-narrow">{{ $project->title }}</h1>
                 <p class="room-lead">{{ $project->summary }}</p>
-                <x-storefront.plate number="01" title="Case anatomy" :lines="['Problem → solution → implementation']" class="room-plate" />
             </div>
             <div class="room-measure" aria-hidden="true"><x-storefront.signature :text="$project->title" /></div>
         </section>
 
         @if ($project->coverUrl())
-            <section class="scene" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 12 2 0" data-scene-tone="0.28 0">
+            <section class="scene" data-palette="paper">
                 <div class="container-page py-10">
                     <figure class="specimen-frame" data-resolve>
                         <img src="{{ $project->coverUrl() }}" alt="" width="1600" height="800" fetchpriority="high">
@@ -27,14 +25,14 @@
                 </div>
             </section>
         @else
-            <section class="scene" data-palette="paper" data-scene="ruled" data-scene-place="0 0 0.45 0" data-scene-shape="3 1.5 0.35 1.1" data-scene-tone="0.55 0.2">
+            <section class="scene" data-palette="paper">
                 <div class="container-page py-8">
                     <canvas class="article-field" data-contour="{{ $project->slug }}" data-contour-levels="-0.7 -0.2 0.3 0.8" aria-hidden="true"></canvas>
                 </div>
             </section>
         @endif
 
-        <section class="scene service-body" data-palette="paper" data-scene="pinch" data-scene-shape="1 88 0 0" data-scene-tone="1 0.35" aria-label="Case narrative">
+        <section class="scene service-body" data-palette="paper" aria-label="Case narrative">
             <div class="container-page service-anatomy">
                 <div class="case-narrative">
                     @foreach (['problem' => 'Problem', 'solution' => 'Solution', 'implementation' => 'Technical implementation'] as $field => $label)
@@ -75,14 +73,14 @@
                             @if ($project->github_url)<a class="text-link" href="{{ $project->github_url }}" rel="noopener">Source</a>@endif
                         </div>
                     @else
-                        <p class="service-price">Some details of this commercial project stay private.</p>
+                        <p class="service-price">{{ $studioCopy['portfolio_private_note'] }}</p>
                     @endunless
                 </aside>
             </div>
         </section>
 
         @if ($project->galleryUrls())
-            <section class="scene exhibition" data-palette="ink" data-scene="spine" data-scene-shape="0.94 18 4 0" aria-labelledby="plates-heading">
+            <section class="scene exhibition" data-palette="ink" aria-labelledby="plates-heading">
                 <div class="container-page">
                     <h2 id="plates-heading" class="chapter-title">Plates</h2>
                     <div class="case-gallery" data-case-gallery>

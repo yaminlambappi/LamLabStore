@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Models\Service;
+use App\Support\CatalogMedia;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -19,6 +20,7 @@ class ServiceRequest extends FormRequest
         $service = $this->route('service');
 
         return [
+            ...CatalogMedia::rules(),
             'service_category_id' => ['required', 'exists:service_categories,id'],
             'name' => ['required', 'string', 'max:160'],
             'slug' => ['nullable', 'string', 'max:160', Rule::unique('services', 'slug')->ignore($service)],

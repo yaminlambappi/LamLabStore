@@ -1,6 +1,5 @@
 <?php
 
-use App\Services\Content\LamlabContentSeeder;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +12,7 @@ beforeEach(function () {
         'storefront_launch.chatbot.api_key' => 'test-key',
         'storefront_launch.chatbot.daily_cap' => 200,
     ]);
-    app(LamlabContentSeeder::class)->run();
+    seedPublishedStorefront();
     Http::preventStrayRequests();
     Http::fake([
         'generativelanguage.googleapis.com/*' => Http::response([

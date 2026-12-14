@@ -32,13 +32,12 @@ php artisan key:generate
 # create the database named in DB_DATABASE first
 php artisan migrate --seed
 php artisan storage:link
-php artisan db:seed --class=ProductFamilySeeder   # optional: launch products as drafts
 
 php artisan serve          # storefront at http://localhost:8000
 php artisan queue:work     # emails and webhook processing
 ```
 
-The admin panel is at `/admin`: sign in at `/login` as `superadmin` / `password` (or the `SUPERADMIN_PASSWORD` you set before seeding). Customers sign in at `/account`.
+Sign in at `/login` as `superadmin` using the configured `SUPERADMIN_PASSWORD`. The local default is `password`. The single database seeder installs staff access and the full launch content. Manage services, offers, portfolio content, pages, and FAQs through `/admin`.
 
 ## Quality checks
 

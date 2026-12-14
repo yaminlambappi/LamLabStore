@@ -1,6 +1,5 @@
 <?php
 
-use Database\Seeders\StudioOfferSeeder;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -42,8 +41,6 @@ return new class extends Migration
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
-
-        (new StudioOfferSeeder)->run();
     }
 
     public function down(): void

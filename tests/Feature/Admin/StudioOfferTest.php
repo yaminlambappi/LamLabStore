@@ -5,6 +5,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 it('uses the shared datatable and Select2 controls in the offers admin', function () {
+    seedPublishedStorefront();
     $this->actingAs(superAdmin())
         ->get('/admin/offers')
         ->assertOk()
@@ -28,10 +29,12 @@ it('uses the shared datatable and Select2 controls in the offers admin', functio
     $offer = StudioOffer::firstOrFail();
     $this->get(route('offers.edit', $offer))
         ->assertOk()
-        ->assertSee('offer-admin-media-preview', false);
+        ->assertSee('name="media_files[]"', false)
+        ->assertSee('form="delete-offer"', false);
 });
 
 it('publishes uploaded offer artwork and editable packages throughout the buying path', function () {
+    seedEmptyStorefront();
     Storage::fake('public');
     $payload = [
         'slug' => 'studio-review', 'title' => 'See where visitors get stuck',
@@ -39,17 +42,19 @@ it('publishes uploaded offer artwork and editable packages throughout the buying
         'exclusions' => 'Implementation is separate.', 'features' => "Written report\nRecorded walkthrough",
         'steps' => [['title' => 'Review', 'body' => 'Bring the current site.']],
         'tiers' => [['name' => 'Studio review', 'price' => 325, 'summary' => 'A focused review.', 'delivery' => '4 days']],
-        'demo_category' => 'Web', 'artwork' => 'phase-fold.webp', 'is_published' => 1, 'sort_order' => 2,
+        'demo_category' => 'Website walkthrough', 'artwork' => 'phase-fold.webp', 'is_published' => 1, 'sort_order' => 2,
     ];
     $this->get('/admin/offers/create')->assertRedirect('/login');
-    $this->actingAs(superAdmin())->get('/admin/offers/create')->assertOk()->assertSee('Cover image or video')->assertSee('Save offer and media');
+    $this->actingAs(superAdmin())->get('/admin/offers/create')->assertOk()->assertSee('Upload images and videos')->assertSee('Save offer');
     $this->post('/admin/offers', $payload + ['media' => UploadedFile::fake()->image('cover.jpg')->size(16 * 1024)])->assertSessionHasNoErrors();
     $offer = StudioOffer::where('slug', 'studio-review')->sole();
+    $offer->forceFill(['detail_image_url' => '/img/studies/offer-detail.webp'])->save();
     $tier = $offer->tiers()->sole();
     Storage::disk('public')->assertExists($offer->media_path);
     foreach (['/', '/offers', '/offers/studio-review'] as $url) {
         $this->get($url)->assertOk()->assertSee($offer->mediaUrl())->assertSee('$325');
     }
+    $this->get('/offers')->assertDontSee('/img/studies/offer-detail.webp')->assertSee('Website walkthrough');
     $this->get('/start?offer=' . $tier->booking_key)->assertSee('value="' . $tier->booking_key . '" selected', false);
     $payload['tiers'][0]['id'] = $tier->id;
     $payload['tiers'][0]['price'] = 375;
@@ -61,6 +66,7 @@ it('publishes uploaded offer artwork and editable packages throughout the buying
         ->assertSessionHasNoErrors();
     $offer->refresh();
     $this->get('/demos')->assertSee($offer->mediaUrl())->assertSee('10s');
+    $this->get('/demos?category=Website+walkthrough')->assertSee($offer->mediaUrl());
     $this->get('/offers/studio-review')->assertSee('<video', false);
     $payload['is_published'] = 0;
     $this->put('/admin/offers/' . $offer->id, $payload)->assertSessionHasNoErrors();

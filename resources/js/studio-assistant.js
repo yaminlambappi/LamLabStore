@@ -12,6 +12,28 @@ export function mountStudioAssistant() {
     const form = root.querySelector('form');
     const scroller = root.querySelector('.agent-scroll');
     const greetingKey = 'lamlab:studio-assistant:greeted';
+    const footerLegal = document.querySelector('.reference-footer-legal');
+    if (footerLegal && 'IntersectionObserver' in window) {
+        let frame = 0;
+        let visible = false;
+        function updateFooterOffset() {
+            frame = 0;
+            if (!visible) return;
+            const offset = Math.max(0, innerHeight - footerLegal.getBoundingClientRect().top + 8);
+            root.style.setProperty('--assistant-footer-offset', offset + 'px');
+        }
+        function scheduleFooterOffset() {
+            if (visible && !frame) frame = requestAnimationFrame(updateFooterOffset);
+        }
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            root.classList.toggle('assistant-above-footer', visible);
+            scheduleFooterOffset();
+        }).observe(footerLegal);
+        if ('ResizeObserver' in window) new ResizeObserver(scheduleFooterOffset).observe(footerLegal);
+        window.addEventListener('scroll', scheduleFooterOffset, {passive: true});
+        window.addEventListener('resize', scheduleFooterOffset);
+    }
     let loaded = false;
     let loading = false;
     let busy = false;

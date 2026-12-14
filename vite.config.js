@@ -14,6 +14,8 @@ export default defineConfig({
                 'resources/css/storefront.css',
                 'resources/css/culture.css',
                 'resources/css/layout-fixes.css',
+                'resources/css/showcase.css',
+                'resources/css/reference-pages.css',
                 'resources/js/storefront.js',
             ],
             refresh: true,

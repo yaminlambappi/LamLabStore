@@ -6,10 +6,13 @@ use App\Models\ContentVersion;
 use App\Models\Faq;
 use App\Models\OfferTier;
 use App\Models\Page;
+use App\Models\PortfolioProfile;
+use App\Models\PortfolioSkill;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\StudioOffer;
 use App\Models\StudioSetting;
+use App\Models\StudioStudy;
 use App\Settings\GeneralSettings;
 use App\Settings\HomepageSettings;
 use App\Settings\IntegrationSettings;
@@ -22,7 +25,7 @@ use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 use Spatie\LaravelSettings\Settings;
 
-class LamlabContentSeeder
+class StorefrontContent
 {
     public const MANAGED = 'seeder';
 
@@ -33,13 +36,20 @@ class LamlabContentSeeder
 
     private bool $force = false;
 
+    private bool $installing = false;
+
     private SeedReport $report;
 
     /** @var array{created: list<array{table: string, column: string, value: string}>, rows: list<array{table: string, row: array<string, mixed>}>} */
     private array $snapshot = ['created' => [], 'rows' => []];
 
+    public static function launchDefaults(): array
+    {
+        return json_decode(File::get(database_path('content/lamlab.content.json')), true, 512, JSON_THROW_ON_ERROR);
+    }
+
     /**
-     * @param  array{dry_run?: bool, force?: bool, strict?: bool, snapshot?: bool, rollback?: ?string, path?: ?string, write_report?: bool, backup_dir?: string}  $options
+     * @param  array{dry_run?: bool, force?: bool, install?: bool, strict?: bool, snapshot?: bool, rollback?: ?string, path?: ?string, write_report?: bool, backup_dir?: string}  $options
      */
     public function run(array $options = []): SeedReport
     {
@@ -49,6 +59,7 @@ class LamlabContentSeeder
 
         $this->dry = (bool) ($options['dry_run'] ?? false);
         $this->force = (bool) ($options['force'] ?? false);
+        $this->installing = (bool) ($options['install'] ?? false);
         $this->report = new SeedReport($this->dry ? 'dry-run' : 'apply');
         $this->snapshot = ['created' => [], 'rows' => []];
         $this->categoryIds = [];
@@ -64,31 +75,50 @@ class LamlabContentSeeder
             throw new RuntimeException('Content file must be a JSON object.');
         }
 
+        $version = (string) ($document['version'] ?? 'unversioned');
+        if ($this->installing && ContentVersion::query()->where('key', 'lamlab')->where('version', $version)->exists()) {
+            return $this->report;
+        }
+
         $document = $this->interpolate($document);
         if ($options['strict'] ?? false) {
             $this->assertNoPlaceholders($document);
         }
 
-        $apply = function () use ($document, $raw): void {
-            $this->syncCategories($document['categories'] ?? []);
-            $this->syncLegacyCategories($document['legacy']['categories'] ?? []);
-            $this->syncServices($document['services'] ?? [], $document['prices'] ?? []);
-            $this->syncLegacySlugs(Service::class, 'services', $document['legacy']['services'] ?? []);
-            $this->syncOffers($document['offers'] ?? [], $document['prices'] ?? []);
-            $this->syncLegacySlugs(StudioOffer::class, 'studio_offers', $document['legacy']['offers'] ?? []);
-            $this->syncFaqs($document['faqs'] ?? []);
-            $this->syncLegacyFaqs($document['legacy']['faqs'] ?? []);
-            $this->syncPages($document['pages'] ?? []);
-            if (isset($document['studio']) && is_array($document['studio'])) {
-                $this->syncStudio($document);
+        $apply = function () use ($document, $raw, $version): void {
+            $studio = StudioSetting::query()->first();
+            $priorSettings = null;
+            if ($this->installing && $studio) {
+                $priorSettings = $studio->content_version === ($document['upgrade_from_empty']['version'] ?? null)
+                    ? ($document['upgrade_from_empty']['settings'] ?? [])
+                    : [];
             }
-            $this->syncMarketingSettings($document['settings'] ?? [], (string) ($document['inbox'] ?? 'connect@lamlab.me'));
-            $this->syncVersion((string) ($document['version'] ?? 'unversioned'), hash('sha256', $raw));
-            $this->deactivateMissing(ServiceCategory::class, 'service_categories', $this->slugs($document, 'categories', 'categories'));
-            $this->deactivateMissing(Service::class, 'services', $this->slugs($document, 'services', 'services'));
-            $this->deactivateMissing(StudioOffer::class, 'studio_offers', $this->slugs($document, 'offers', 'offers'));
-            $this->deactivateMissing(Faq::class, 'faqs', $this->slugs($document, 'faqs', 'faqs'));
-            $this->deactivateMissing(Page::class, 'pages', $this->slugs($document, 'pages', null));
+
+            $this->syncCategories($document['categories'] ?? []);
+            $this->syncServices($document['services'] ?? [], $document['prices'] ?? []);
+            $this->syncOffers($document['offers'] ?? [], $document['prices'] ?? []);
+            $this->syncFaqs($document['faqs'] ?? []);
+            $this->syncPages($document['pages'] ?? []);
+            $this->installPortfolio($document['portfolio'] ?? []);
+            $this->installStudies($document['studio_studies'] ?? []);
+
+            if (isset($document['studio']) && is_array($document['studio'])) {
+                $this->syncStudio($document, $studio);
+            }
+            $this->syncMarketingSettings($document['settings'] ?? [], $document['inbox'] ?? null, $priorSettings);
+            $this->syncVersion($version, hash('sha256', $raw));
+
+            if (! $this->installing) {
+                $this->syncLegacyCategories($document['legacy']['categories'] ?? []);
+                $this->syncLegacySlugs(Service::class, 'services', $document['legacy']['services'] ?? []);
+                $this->syncLegacySlugs(StudioOffer::class, 'studio_offers', $document['legacy']['offers'] ?? []);
+                $this->syncLegacyFaqs($document['legacy']['faqs'] ?? []);
+                $this->deactivateMissing(ServiceCategory::class, 'service_categories', $this->slugs($document, 'categories', 'categories'));
+                $this->deactivateMissing(Service::class, 'services', $this->slugs($document, 'services', 'services'));
+                $this->deactivateMissing(StudioOffer::class, 'studio_offers', $this->slugs($document, 'offers', 'offers'));
+                $this->deactivateMissing(Faq::class, 'faqs', $this->slugs($document, 'faqs', 'faqs'));
+                $this->deactivateMissing(Page::class, 'pages', $this->slugs($document, 'pages', null));
+            }
         };
 
         if ($this->dry) {
@@ -140,6 +170,11 @@ class LamlabContentSeeder
                     if (is_array($value)) {
                         $row[$key] = json_encode($value);
                     }
+                }
+                if ($item['table'] === 'studio_settings' && array_key_exists('page_copy', $row)) {
+                    $current = StudioSetting::query()->lockForUpdate()->find($id);
+                    $savedCopy = json_decode($row['page_copy'] ?? 'null', true) ?? [];
+                    $row['page_copy'] = json_encode(array_replace($current?->page_copy ?? [], $savedCopy), JSON_THROW_ON_ERROR);
                 }
                 DB::table($item['table'])->where('id', $id)->update($row);
                 $report->bump($item['table'], 'updated');
@@ -298,6 +333,7 @@ class LamlabContentSeeder
     private function syncOffers(array $records, array $prices): void
     {
         foreach ($records as $record) {
+            $existing = StudioOffer::query()->where('slug', $record['slug'])->first();
             $offer = $this->upsert(StudioOffer::class, 'studio_offers', 'slug', $record['slug'], [
                 'slug' => $record['slug'],
                 'title' => $record['title'],
@@ -315,7 +351,7 @@ class LamlabContentSeeder
                 'is_published' => (bool) ($record['is_active'] ?? true),
                 'sort_order' => (int) ($record['sort_order'] ?? 0),
                 'redirect_to' => null,
-            ]);
+            ], $existing);
 
             foreach ($record['tiers'] ?? [] as $index => $tier) {
                 $this->upsert(OfferTier::class, 'offer_tiers', 'booking_key', $tier['booking_key'], [
@@ -419,16 +455,32 @@ class LamlabContentSeeder
     /**
      * @param  array<string, mixed>  $document
      */
-    private function syncStudio(array $document): void
+    private function syncStudio(array $document, ?StudioSetting $studio): void
     {
-        $studio = StudioSetting::query()->first();
-        if (! $studio) {
-            throw new RuntimeException('studio_settings is empty. Run migrations before seeding content.');
+        $source = $document['studio'];
+        $isEmptyLaunch = $this->installing && $studio
+            && $studio->content_version === ($document['upgrade_from_empty']['version'] ?? null)
+            && $studio->content_hash === $this->hash($studio->only([
+                ...array_keys($source), 'content_version', 'managed_by', 'founding_spots_remaining',
+            ]));
+
+        $replace = $this->force || $isEmptyLaunch;
+        $pageCopy = $replace || (! $this->installing && ! $studio?->managed_by)
+            ? array_replace($studio?->page_copy ?? [], $source['page_copy'] ?? [])
+            : array_replace($source['page_copy'] ?? [], $studio?->page_copy ?? []);
+        $sections = $replace
+            ? array_replace($studio?->page_sections ?? [], $source['page_sections'] ?? [])
+            : array_replace($source['page_sections'] ?? [], $studio?->page_sections ?? []);
+        foreach (['offers', 'services'] as $type) {
+            if (isset($document['legacy'][$type])) {
+                $aliases = array_column($document['legacy'][$type], 'redirect_to', 'slug');
+                $sections['redirects'][$type] = $this->installing
+                    ? array_replace($aliases, $sections['redirects'][$type] ?? [])
+                    : $aliases;
+            }
         }
 
-        $source = $document['studio'];
-        $pageCopy = array_replace($studio->page_copy ?? [], $source['page_copy'] ?? []);
-        $this->upsert(StudioSetting::class, 'studio_settings', 'id', (string) $studio->id, [
+        $attributes = [
             'hero_eyebrow' => $source['hero_eyebrow'],
             'hero_title' => $source['hero_title'],
             'hero_body' => $source['hero_body'],
@@ -441,15 +493,68 @@ class LamlabContentSeeder
             'seo_title' => $source['seo_title'] ?? null,
             'seo_description' => $source['seo_description'] ?? null,
             'page_copy' => $pageCopy,
-            'founding_spots_remaining' => (int) ($document['prices']['founding_spots'] ?? 5),
+            'page_sections' => $sections,
+            'founding_spots_remaining' => $studio?->managed_by && ! $replace && $studio->founding_spots_remaining !== null
+                ? $studio->founding_spots_remaining
+                : (int) ($document['prices']['founding_spots'] ?? 0),
             'content_version' => (string) ($document['version'] ?? 'unversioned'),
-        ], $studio);
+        ];
+
+        if ($this->installing && $studio && ! $isEmptyLaunch) {
+            $studio->fill(['page_copy' => $pageCopy, 'page_sections' => $sections]);
+            if ($studio->isDirty(['page_copy', 'page_sections'])) {
+                $this->report->bump('studio_settings', 'updated');
+                if (! $this->dry) {
+                    $this->snapshot['rows'][] = ['table' => 'studio_settings', 'row' => $studio->getRawOriginal()];
+                    $studio->save();
+                }
+            }
+
+            return;
+        }
+
+        $this->upsert(StudioSetting::class, 'studio_settings', 'id', (string) ($studio?->id ?? 0), $attributes, $studio);
+    }
+
+    private function installPortfolio(array $portfolio): void
+    {
+        if (empty($portfolio['profile']) || PortfolioProfile::query()->exists()) {
+            return;
+        }
+
+        $this->createRecord(new PortfolioProfile($portfolio['profile']));
+        foreach ($portfolio['skills'] ?? [] as $skill) {
+            $existing = PortfolioSkill::query()->where('category', $skill['category'])->where('name', $skill['name'])->exists();
+            if (! $existing) {
+                $this->createRecord(new PortfolioSkill($skill));
+            }
+        }
+    }
+
+    private function installStudies(array $studies): void
+    {
+        if ($studies === [] || StudioStudy::query()->exists()) {
+            return;
+        }
+
+        foreach (array_values($studies) as $position => $study) {
+            $this->createRecord(new StudioStudy($study + ['sort_order' => $position, 'is_published' => true]));
+        }
+    }
+
+    private function createRecord(Model $record): void
+    {
+        $this->report->bump($record->getTable(), 'created');
+        if (! $this->dry) {
+            $record->save();
+            $this->snapshot['created'][] = ['table' => $record->getTable(), 'column' => 'id', 'value' => (string) $record->getKey()];
+        }
     }
 
     /**
      * @param  array<string, array<string, mixed>>  $groups
      */
-    private function syncMarketingSettings(array $groups, string $inbox): void
+    private function syncMarketingSettings(array $groups, ?string $inbox, ?array $priorSettings = null): void
     {
         $map = [
             'general' => GeneralSettings::class,
@@ -465,7 +570,16 @@ class LamlabContentSeeder
             app()->forgetInstance($map[$group]);
             /** @var Settings $settings */
             $settings = app($map[$group]);
+            if ($priorSettings !== null) {
+                $previous = $priorSettings[$group] ?? [];
+                $values = array_filter($values, fn (string $key) => array_key_exists($key, $previous)
+                    && $this->sameValue($settings->$key, $previous[$key]), ARRAY_FILTER_USE_KEY);
+            }
             $this->syncSettingsObject($settings, $values);
+        }
+
+        if ($inbox === null) {
+            return;
         }
 
         app()->forgetInstance(GeneralSettings::class);
@@ -542,6 +656,11 @@ class LamlabContentSeeder
     private function upsert(string $modelClass, string $table, string $key, string $value, array $attributes, ?Model $existing = null): ?Model
     {
         $existing ??= $modelClass::query()->where($key, $value)->first();
+        if ($this->installing && $existing && ! in_array($table, ['studio_settings', 'content_versions'], true)) {
+            $this->report->bump($table, 'unchanged');
+
+            return $existing;
+        }
         $managedBy = $existing ? ($existing->getAttributes()['managed_by'] ?? null) : null;
         if ($existing && filled($managedBy) && $managedBy !== self::MANAGED) {
             $this->report->bump($table, 'skipped');
@@ -582,7 +701,7 @@ class LamlabContentSeeder
 
         /** @var Model $created */
         $created = $modelClass::query()->create($attributes);
-        $this->snapshot['created'][] = ['table' => $table, 'column' => $key, 'value' => $value];
+        $this->snapshot['created'][] = ['table' => $table, 'column' => $key, 'value' => (string) ($created->getAttribute($key) ?? $value)];
 
         return $created;
     }

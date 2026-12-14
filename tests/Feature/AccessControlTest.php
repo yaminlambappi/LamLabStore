@@ -1,7 +1,13 @@
 <?php
 
+use App\Models\Faq;
+use App\Models\Page;
 use App\Models\Permission;
+use App\Models\PortfolioProfile;
 use App\Models\Role;
+use App\Models\Service;
+use App\Models\StudioOffer;
+use App\Models\StudioSetting;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Support\Facades\Hash;
@@ -23,6 +29,35 @@ test('seeder creates roles, menus, permissions and the superadmin', function () 
     expect(Role::pluck('slug')->all())->toContain('admin', 'user')
         ->and(Permission::where('name', 'UserController@index')->exists())->toBeTrue()
         ->and(User::where('userid', 'superadmin')->value('is_superuser'))->toBe(1);
+});
+
+test('the launch seeder publishes a complete storefront and preserves later admin settings', function () {
+    expect(Service::published()->count())->toBe(7)
+        ->and(StudioOffer::query()->where('is_published', true)->count())->toBe(4)
+        ->and(Faq::published()->count())->toBe(5)
+        ->and(Page::published()->count())->toBe(8)
+        ->and(PortfolioProfile::current()->is_published)->toBeTrue();
+
+    $this->get('/')->assertOk()
+        ->assertSee('data-service-slider', false)
+        ->assertSee('data-offer-carousel', false)
+        ->assertSee('data-hero-video', false);
+    $this->get('/portfolio')->assertOk();
+
+    StudioSetting::current()->update(['hero_title' => 'Studio updated in admin']);
+    $service = Service::query()->where('slug', 'ai-chat-agent')->sole();
+    $service->update(['name' => 'Updated service', 'starting_price' => 321]);
+    Faq::query()->where('slug', 'when-do-i-pay')->delete();
+    $admin = User::query()->where('userid', 'superadmin')->sole();
+    $password = $admin->password;
+    config(['app.superadmin.password' => 'a-different-bootstrap-password']);
+    $this->seed(DatabaseSeeder::class);
+
+    expect(StudioSetting::current()->hero_title)->toBe('Studio updated in admin')
+        ->and($service->refresh()->name)->toBe('Updated service')
+        ->and((int) $service->starting_price)->toBe(321)
+        ->and(Faq::query()->where('slug', 'when-do-i-pay')->exists())->toBeFalse()
+        ->and($admin->refresh()->password)->toBe($password);
 });
 
 test('superuser can access users and admin console', function () {

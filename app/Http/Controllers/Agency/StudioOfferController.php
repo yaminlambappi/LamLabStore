@@ -5,10 +5,10 @@ namespace App\Http\Controllers\Agency;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StudioOfferRequest;
 use App\Models\StudioOffer;
+use App\Support\CatalogMedia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Yajra\DataTables\Facades\DataTables;
@@ -34,12 +34,14 @@ class StudioOfferController extends Controller
 
     public function create()
     {
-        return view('agency.admin.offers.form', ['offer' => new StudioOffer(['artwork' => 'offer-system.svg', 'demo_category' => 'Web'])]);
+        return $this->edit(new StudioOffer(['artwork' => 'offer-system.svg', 'demo_category' => 'Web']));
     }
 
     public function edit(StudioOffer $offer)
     {
-        return view('agency.admin.offers.form', compact('offer'));
+        $categories = StudioOffer::query()->distinct()->orderBy('demo_category')->pluck('demo_category');
+
+        return view('agency.admin.offers.form', compact('offer', 'categories'));
     }
 
     public function store(StudioOfferRequest $request)
@@ -54,15 +56,13 @@ class StudioOfferController extends Controller
 
     public function destroy(StudioOffer $offer)
     {
-        $path = DB::transaction(function () use ($offer) {
+        $items = DB::transaction(function () use ($offer) {
             $record = StudioOffer::lockForUpdate()->findOrFail($offer->id);
             $record->delete();
 
-            return $record->media_path;
+            return $record->mediaItems();
         });
-        if ($path) {
-            Storage::disk('public')->delete($path);
-        }
+        CatalogMedia::deleteRemoved($items, []);
 
         return redirect()->route('offers.index')->with('status', 'Offer removed.');
     }
@@ -70,29 +70,29 @@ class StudioOfferController extends Controller
     private function save(StudioOfferRequest $request, StudioOffer $offer)
     {
         $data = $request->validated();
-        $file = $request->file('media');
-        $path = $file?->store('offers', 'public');
-        abort_if($file && ! $path, 500, 'The media upload could not be stored.');
-        $previous = null;
+        $file = $data['media'] ?? null;
+        $uploads = CatalogMedia::store([...($file ? [$file] : []), ...($data['media_files'] ?? [])], 'offers');
 
         try {
-            DB::transaction(function () use ($request, &$offer, $data, $file, $path, &$previous) {
+            [$offer, $previous, $items] = DB::transaction(function () use ($request, $offer, $data, $file, $uploads) {
                 if ($offer->exists) {
                     $offer = StudioOffer::lockForUpdate()->findOrFail($offer->id);
                 }
-                $offer->fill(Arr::except($data, ['media', 'remove_media', 'tiers']));
+                $previous = $offer->mediaItems();
+                $items = CatalogMedia::updateItems($previous, $data, $uploads, $file !== null);
+                $cover = $items[0] ?? null;
+                $offer->fill(Arr::except($data, [...CatalogMedia::FORM_FIELDS, 'media', 'remove_media', 'tiers']));
                 $offer->features = array_values(array_filter(array_map('trim', preg_split('/\R/', $data['features']))));
                 $offer->faqs = array_values($data['faqs'] ?? []);
                 $offer->steps = array_values($data['steps']);
                 $offer->is_published = $request->boolean('is_published');
-                if ($path || $request->boolean('remove_media')) {
-                    $previous = $offer->media_path;
-                    $offer->media_path = $path;
-                    $offer->media_type = $file?->getMimeType();
-                }
+                $offer->media_gallery = $items;
+                $offer->media_path = $cover['path'] ?? null;
+                $offer->media_type = $cover['type'] ?? null;
+                $offer->media_alt = $cover['description'] ?? null;
                 $offer->show_in_gallery = $request->boolean('show_in_gallery');
-                if ($offer->show_in_gallery && $offer->media_type !== 'video/mp4') {
-                    throw ValidationException::withMessages(['media' => 'Upload an MP4 clip to list this offer in Sample work.']);
+                if ($offer->show_in_gallery && ! in_array('video/mp4', array_column($items, 'type'), true)) {
+                    throw ValidationException::withMessages(['media_files' => 'Upload an MP4 clip to list this offer in Sample work.']);
                 }
                 $offer->save();
 
@@ -105,16 +105,14 @@ class StudioOfferController extends Controller
                     $keep[] = $row->id;
                 }
                 $offer->tiers()->whereNotIn('id', $keep)->delete();
+
+                return [$offer, $previous, $items];
             });
         } catch (\Throwable $error) {
-            if ($path) {
-                Storage::disk('public')->delete($path);
-            }
+            CatalogMedia::deleteRemoved($uploads, []);
             throw $error;
         }
-        if ($previous) {
-            Storage::disk('public')->delete($previous);
-        }
+        CatalogMedia::deleteRemoved($previous, $items);
 
         return redirect()->route('offers.edit', $offer)->with('status', 'Offer saved.');
     }

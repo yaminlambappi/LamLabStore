@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
+use App\Models\Faq;
 use App\Models\Page;
+use App\Models\PortfolioProfile;
 use App\Models\PortfolioProject;
 use App\Models\Post;
 use App\Models\Service;
@@ -18,12 +20,8 @@ class SeoController extends Controller
     {
         $urls = Cache::remember('storefront:sitemap-pages', now()->addHour(), function () {
             $urls = collect([
-                ['loc' => route('storefront.offers.index'), 'priority' => '0.9'],
                 ['loc' => route('storefront.home'), 'priority' => '1.0'],
-                ['loc' => route('storefront.faq'), 'priority' => '0.5'],
                 ['loc' => route('storefront.contact'), 'priority' => '0.4'],
-                ['loc' => route('storefront.services.index'), 'priority' => '0.8'],
-                ['loc' => route('storefront.portfolio'), 'priority' => '0.7'],
                 ['loc' => route('storefront.inquiry'), 'priority' => '0.6'],
             ]);
 
@@ -35,8 +33,15 @@ class SeoController extends Controller
 
             $add(Page::published()->get(['id', 'slug', 'updated_at']), '0.4');
 
-            $add(Service::published()->get(['id', 'slug', 'updated_at']), '0.8');
-            $add(PortfolioProject::published()->get(['id', 'slug', 'updated_at']), '0.7');
+            $services = Service::published()->get(['id', 'slug', 'updated_at']);
+            if ($services->isNotEmpty()) {
+                $urls->push(['loc' => route('storefront.services.index'), 'priority' => '0.8']);
+                $add($services, '0.8');
+            }
+            if (PortfolioProfile::query()->where('is_published', true)->exists()) {
+                $urls->push(['loc' => route('storefront.portfolio'), 'priority' => '0.7']);
+                $add(PortfolioProject::published()->get(['id', 'slug', 'updated_at']), '0.7');
+            }
 
             return $urls->all();
         });
@@ -51,7 +56,15 @@ class SeoController extends Controller
             }
         }
 
-        foreach (array_keys(OfferCatalog::pages()) as $slug) {
+        if (Faq::published()->exists()) {
+            $urls[] = ['loc' => route('storefront.faq'), 'priority' => '0.5'];
+        }
+
+        $offers = OfferCatalog::pages();
+        if ($offers !== []) {
+            $urls[] = ['loc' => route('storefront.offers.index'), 'priority' => '0.9'];
+        }
+        foreach (array_keys($offers) as $slug) {
             $urls[] = ['loc' => route('storefront.offers.show', $slug), 'priority' => '0.8'];
         }
 

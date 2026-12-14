@@ -6,10 +6,10 @@
     <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/inter-regular.woff2') }}" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('resources/fonts/archivo-black.woff2') }}" crossorigin>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#24281c">
+    <meta name="theme-color" content="#171b13">
     @include('storefront.partials.seo', ['seo' => $seo ?? \App\Support\Seo::make()])
     <link rel="icon" href="{{ \App\Settings\GeneralSettings::faviconUrl() }}">
-    @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/css/layout-fixes.css', 'resources/js/storefront.js'])
+    @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/css/layout-fixes.css', 'resources/css/showcase.css', 'resources/css/reference-pages.css', 'resources/js/storefront.js'])
     @unless ($private ?? false)
         @include('storefront.partials.analytics')
     @endunless
@@ -17,7 +17,6 @@
 </head>
 @php($tone = trim($__env->yieldContent('tone', 'paper')))
 <body class="flex min-h-full flex-col page-{{ trim($__env->yieldContent('room', 'studio')) }}" data-palette-default="paper">
-    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js')</script>
     <a href="#main" class="skip-link">Skip to content</a>
 
     @include('storefront.partials.announcement')
@@ -34,7 +33,7 @@
     </main>
 
     @include('storefront.partials.footer')
-    @if (empty($preview) && empty($private) && \App\Support\StudioAssistant::enabled())
+    @if (empty($preview) && empty($private) && $hasAssistantContent && \App\Support\StudioAssistant::enabled())
         @include('storefront.partials.assistant')
     @endif
 </body>

@@ -11,10 +11,10 @@
             <div class="mb-3"><label class="form-label">Details</label><textarea class="form-control" name="details" rows="3">{{ old('details', $item->details) }}</textarea></div>
             <div class="mb-3"><label class="form-label">Order</label><input type="number" class="form-control" name="sort_order" value="{{ old('sort_order', $item->sort_order ?? 0) }}"></div>
             <label class="form-check mb-4"><input class="form-check-input" type="checkbox" name="is_published" value="1" @checked(old('is_published', $item->is_published))> Published</label>
-            <button class="btn btn-primary">Save</button>
+            <x-admin.form-actions :delete-form="$item->exists ? 'delete-education' : null" />
         </form>
         @if ($item->exists)
-            <form method="POST" action="{{ route('educations.destroy', $item) }}" class="mt-3">@csrf @method('DELETE')<button class="btn btn-light-danger">Delete</button></form>
+            <form method="POST" id="delete-education" action="{{ route('educations.destroy', $item) }}">@csrf @method('DELETE')</form>
         @endif
     </div></div></div>
 @endsection

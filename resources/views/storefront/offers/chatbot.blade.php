@@ -11,9 +11,9 @@
 <section class="scene service-body" data-palette="paper" aria-labelledby="chatbot-demo-title">
     <div class="container-page">
         <div class="service-side max-w-xl">
-            <h2 class="eyebrow" id="chatbot-demo-title">Try the chatbot</h2>
+            <h2 class="eyebrow" id="chatbot-demo-title">{{ $studioCopy['assistant_demo_title'] }}</h2>
             @if ($chatbotEnabled)
-                <p class="service-price" id="chatbot-help">Ask about LamLab services or pricing. Questions go to Gemini. Keep personal information out of messages.</p>
+                <p class="service-price" id="chatbot-help">{{ $studioCopy['assistant_demo_help'] }}</p>
                 <form method="POST" action="{{ route('storefront.chatbot') }}" class="brief-form" data-offer-chat hidden>
                     @csrf
                     <label class="eyebrow" for="chatbot-message">Your question</label>
@@ -24,12 +24,12 @@
                 </form>
                 <noscript><p>Enable JavaScript to try the demo.</p></noscript>
             @elseif ($assistantEnabled)
-                <p class="service-price">Try the studio assistant with a question from your own customers. See how it moves from a conversation to a project brief.</p>
+                <p class="service-price">{{ $studioCopy['assistant_demo_invite'] }}</p>
                 <button type="button" class="transmit" data-open-assistant>Try the AI assistant</button>
             @else
                 <p class="service-price">{{ \App\Support\LamLabChatbot::UNAVAILABLE }}</p>
             @endif
-            <a class="text-link" href="{{ route('storefront.inquiry') }}">Book a free 20-minute call</a>
+            <a class="text-link" href="{{ route('storefront.inquiry') }}">{{ $studioCopy['inquiry_title'] }}</a>
         </div>
     </div>
 </section>

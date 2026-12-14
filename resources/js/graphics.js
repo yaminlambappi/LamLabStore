@@ -118,7 +118,7 @@ export function mountContours() {
 // in a seeded order once they scroll into view. Frames already visible stay clear.
 export function mountResolve() {
     const frames = [...document.querySelectorAll('[data-resolve]')];
-    if (!frames.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!frames.length || !('IntersectionObserver' in window) || document.documentElement.classList.contains('motion-off')) return;
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;

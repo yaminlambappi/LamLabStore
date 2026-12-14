@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Models\StudioOffer;
-use App\Support\DemoGallery;
+use App\Support\CatalogMedia;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -19,6 +19,7 @@ class StudioOfferRequest extends FormRequest
         $offer = $this->route('offer');
 
         return [
+            ...CatalogMedia::rules(),
             'slug' => ['required', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', 'max:150', Rule::unique('studio_offers')->ignore($offer?->id), ...($offer ? [Rule::in([$offer->slug])] : [])],
             'title' => 'required|string|max:160',
             'summary' => 'required|string|max:1200',
@@ -40,7 +41,7 @@ class StudioOfferRequest extends FormRequest
             'tiers.*.monthly' => 'nullable|integer|min:0|max:99999999',
             'tiers.*.delivery' => 'required|string|max:150',
             'tiers.*.from' => 'sometimes|boolean',
-            'demo_category' => ['required', Rule::in(DemoGallery::CATEGORIES)],
+            'demo_category' => ['required', 'string', 'max:100'],
             'artwork' => ['required', Rule::in(array_keys(StudioOffer::ARTWORK))],
             'media' => 'nullable|file|mimes:jpeg,png,webp,mp4,webm|max:102400',
             'media_alt' => 'nullable|string|max:250',

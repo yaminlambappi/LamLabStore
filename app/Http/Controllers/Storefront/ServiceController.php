@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\ServiceCategory;
+use App\Models\StudioOffer;
 use App\Models\StudioSetting;
+use App\Settings\GeneralSettings;
 use App\Support\Seo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -20,28 +22,32 @@ class ServiceController extends Controller
             ->filter(fn ($category) => $category->services->isNotEmpty());
 
         $copy = StudioSetting::publicCopy();
-        $seo = Seo::make($copy['services_seo_title'] ?? 'Services', $copy['services_seo_description'] ?? 'AI chat agents, automations, and custom software from LamLab.')
+        $seo = Seo::make($copy['services_seo_title'], $copy['services_seo_description'])
             ->canonical(route('storefront.services.index'))
             ->breadcrumbs([['Home', route('storefront.home')], ['Services', route('storefront.services.index')]]);
 
         return view('storefront.services.index', compact('categories', 'seo'));
     }
 
-    public function show(string $slug): RedirectResponse|View
+    public function show(string $slug, GeneralSettings $store): RedirectResponse|View
     {
         $service = Service::query()->where('slug', $slug)->with('category')->first();
         if ($service?->redirect_to) {
             return redirect($service->redirect_to, 301);
         }
+        if (! $service && ($redirect = StudioSetting::contentRedirect('services', $slug))) {
+            return redirect($redirect, 301);
+        }
         abort_unless($service?->is_published, 404);
 
+        $copy = StudioSetting::publicCopy();
         $schema = [
             '@type' => 'Service',
             'name' => $service->name,
             'description' => $service->summary,
-            'provider' => ['@type' => 'Organization', 'name' => 'LamLab', 'url' => route('storefront.home')],
+            'provider' => ['@type' => 'Organization', 'name' => $store->brand_name, 'url' => route('storefront.home')],
             'url' => $service->url(),
-            'areaServed' => ['United States', 'United Kingdom', 'Europe'],
+            'areaServed' => array_values(array_filter(array_map('trim', explode(',', $copy['services_markets'])))),
         ];
         if ($service->is_price_public && $service->starting_price) {
             $schema['offers'] = [
@@ -72,7 +78,8 @@ class ServiceController extends Controller
             ]);
         }
 
-        $foundingSpots = (int) StudioSetting::query()->value('founding_spots_remaining');
+        $hasFoundingOffer = StudioOffer::query()->where('slug', 'founding-client')->where('is_published', true)->has('tiers')->exists();
+        $foundingSpots = $hasFoundingOffer ? (int) StudioSetting::query()->value('founding_spots_remaining') : 0;
 
         return view('storefront.services.show', compact('service', 'seo', 'foundingSpots'));
     }

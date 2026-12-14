@@ -31,7 +31,7 @@ class ContactController extends Controller
                 ? $services->firstWhere('id', (int) $requested)?->name
                 : $services->firstWhere('slug', $requested)?->name;
         }
-        $seo = Seo::make($copy['contact_seo_title'] ?? 'Contact', $copy['contact_seo_description'] ?? 'Book a free 20-minute call with LamLab, or send a message about a project.')
+        $seo = Seo::make($copy['contact_seo_title'], $copy['contact_seo_description'])
             ->canonical(route('storefront.contact'))
             ->breadcrumbs([['Home', route('storefront.home')], ['Contact', route('storefront.contact')]]);
 
@@ -47,7 +47,7 @@ class ContactController extends Controller
 
     public function store(ContactRequest $request, CustomerMailer $mailer, GeneralSettings $settings): RedirectResponse
     {
-        $success = redirect()->route('storefront.contact')->with('status', 'Thanks — your message has been sent. We\'ll reply by email.');
+        $success = redirect()->route('storefront.contact')->with('status', StudioSetting::publicCopy()['contact_received']);
 
         // Pretend success to bots so they get no signal.
         if ($request->looksAutomated()) {

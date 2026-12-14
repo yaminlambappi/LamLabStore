@@ -5,6 +5,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 it('publishes, retains, replaces and resets the homepage background video', function () {
+    seedEmptyStorefront();
     Storage::fake('public');
     $this->actingAs(superAdmin());
     $studio = StudioSetting::current();
@@ -28,5 +29,5 @@ it('publishes, retains, replaces and resets the homepage background video', func
     $update(['reset_hero_video' => 1])->assertSessionHasNoErrors();
     Storage::disk('public')->assertMissing($second);
     expect($studio->refresh()->hero_video_path)->toBeNull();
-    $this->get('/')->assertOk()->assertSee('video/intelligence-engineered.mp4');
+    $this->get('/')->assertOk()->assertDontSee('data-hero-video', false);
 });

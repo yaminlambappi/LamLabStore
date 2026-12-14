@@ -14,23 +14,24 @@
         <label class="d-block mb-4">Deliverables, one per line<textarea class="form-control" name="features" required>{{ old('features',implode("\n",$offer->features ?? [])) }}</textarea></label>
         <div class="mb-4">
             <label class="form-label" for="demo_category">Sample category</label>
-            <select class="form-select select2" id="demo_category" name="demo_category">@foreach(\App\Support\DemoGallery::CATEGORIES as $category)<option @selected(old('demo_category',$offer->demo_category)===$category)>{{ $category }}</option>@endforeach</select>
+            @php($selectedCategory = old('demo_category', $offer->demo_category))
+            <select class="form-select select2" id="demo_category" name="demo_category" data-tags="true" required>
+                @foreach ($categories->push($selectedCategory)->filter()->unique()->sort() as $category)
+                    <option value="{{ $category }}" @selected($selectedCategory === $category)>{{ $category }}</option>
+                @endforeach
+            </select>
         </div>
         <div class="mb-4">
             <label class="form-label" for="artwork">Default artwork</label>
             <select class="form-select select2" id="artwork" name="artwork">@foreach(\App\Models\StudioOffer::ARTWORK as $file=>$label)<option value="{{ $file }}" @selected(old('artwork',$offer->artwork)===$file)>{{ $label }}</option>@endforeach</select>
         </div>
-        @if($offer->exists)<div class="offer-admin-media-preview mb-4">@include('storefront.offers.media',['offer'=>['media_url'=>$offer->mediaUrl(),'media_type'=>$offer->media_type,'media_alt'=>$offer->media_alt,'title'=>$offer->title]])</div>@endif
-        <label class="d-block mb-4">Cover image or video (JPG, PNG, WebP, MP4 or WebM, up to 100 MB)<input class="form-control" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" name="media"></label>
-        <label class="d-block mb-4">Media description<input class="form-control" name="media_alt" value="{{ old('media_alt',$offer->media_alt) }}"></label>
-        @if($offer->media_path)<label class="d-block mb-4"><input type="checkbox" name="remove_media" value="1"> Restore default artwork</label>@endif
+        <x-admin.catalog-media-fields :items="$offer->mediaItems()" :title="$offer->title ?? 'Offer'" />
         <fieldset class="border rounded p-4 my-4"><legend class="fs-6">Sample work gallery</legend>
-            <label class="d-block mb-3"><input type="hidden" name="show_in_gallery" value="0"><input type="checkbox" name="show_in_gallery" value="1" @checked(old('show_in_gallery',$offer->show_in_gallery))> List the uploaded MP4 as sample work</label>
+            <label class="d-block mb-3"><input type="hidden" name="show_in_gallery" value="0"><input type="checkbox" name="show_in_gallery" value="1" @checked(old('show_in_gallery',$offer->show_in_gallery))> List the first MP4 as sample work</label>
             <label>Clip duration<input class="form-control" name="clip_duration" placeholder="15s" value="{{ old('clip_duration',$offer->clip_duration) }}"></label>
             <label class="form-label" for="orientation">Cover and clip orientation</label>
             <select class="form-select select2" id="orientation" name="orientation">@foreach(['landscape','portrait'] as $orientation)<option @selected(old('orientation',$offer->orientation)===$orientation)>{{ $orientation }}</option>@endforeach</select>
         </fieldset>
-        <button class="btn btn-primary mb-4">Save offer and media</button>
         @foreach([
             'tiers'=>['Package',['name'=>'Package name','format'=>'Format (optional)','summary'=>'Outcome','price'=>'Price in USD','monthly'=>'Monthly USD (optional)','from'=>'Starting price','delivery'=>'Delivery time'], $offer->exists ? $offer->tiers->toArray() : [[]]],
             'steps'=>['Step',['title'=>'Title','body'=>'What happens'], $offer->steps ?? [[]]],
@@ -47,12 +48,11 @@
         @endforeach
         <label class="d-block mb-4">Display order<input class="form-control" type="number" min="0" name="sort_order" value="{{ old('sort_order',$offer->sort_order ?? 0) }}"></label>
         <label class="d-block mb-4"><input type="hidden" name="is_published" value="0"><input type="checkbox" name="is_published" value="1" @checked(old('is_published',$offer->is_published))> Published</label>
-        <button class="btn btn-primary">Save offer</button>
+        <x-admin.form-actions save-label="Save offer" :delete-form="$offer->exists ? 'delete-offer' : null" delete-label="Delete offer" />
     </form>
     @if($offer->exists)
-        <form method="POST" action="{{ route('offers.destroy', $offer) }}" class="mt-5" onsubmit="return confirm('Delete this offer and its packages? Existing inquiries will be kept.')">
+        <form method="POST" id="delete-offer" action="{{ route('offers.destroy', $offer) }}" onsubmit="return confirm('Delete this offer and its packages? Existing inquiries will be kept.')">
             @csrf @method('DELETE')
-            <button class="btn btn-sm btn-light-danger">Delete offer</button>
         </form>
     @endif
 </div></div>

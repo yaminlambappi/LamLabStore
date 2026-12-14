@@ -14,7 +14,7 @@ it('renders the agency admin screens', function () {
     $this->seed(DatabaseSeeder::class);
     $admin = User::where('userid', 'superadmin')->first();
 
-    $service = Service::first();
+    $service = Service::firstOrFail();
     $faq = Faq::factory()->create();
     $post = Post::factory()->create();
     $testimonial = Testimonial::factory()->create();

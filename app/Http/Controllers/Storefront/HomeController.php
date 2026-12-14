@@ -17,14 +17,15 @@ class HomeController extends Controller
 {
     public function index(SeoSettings $seoSettings, GeneralSettings $store)
     {
-        $studio = StudioSetting::query()->first();
+        $studio = StudioSetting::publicSettings();
         $profile = PortfolioProfile::query()->where('is_published', true)->first();
         $bookingQuestions = Faq::published()->where('group', 'booking')->ordered()->limit(5)->get();
         $serviceCategories = ServiceCategory::published()->orderBy('sort_order')
             ->with(['services' => fn ($query) => $query->published()->orderBy('sort_order')])
             ->get()
             ->filter(fn ($category) => $category->services->isNotEmpty());
-        $startingPrice = collect(OfferCatalog::packages())
+        $offers = OfferCatalog::pages();
+        $startingPrice = collect(array_merge(...array_column($offers, 'tiers')))
             ->filter(fn (array $package) => (int) ($package['price'] ?? 0) > 0)
             ->min('price');
         $foundingSpots = (int) $studio?->founding_spots_remaining;
@@ -37,7 +38,7 @@ class HomeController extends Controller
                 'name' => $store->brand_name,
                 'description' => $studio?->intro,
                 'url' => route('storefront.home'),
-                'logo' => asset('img/logo.svg'),
+            'logo' => $store->logoUrl(),
                 'email' => $profile?->email,
                 'sameAs' => array_values(array_filter(array_merge(
                     array_values($store->social_links ?: []),
@@ -50,6 +51,6 @@ class HomeController extends Controller
                 'url' => route('storefront.home'),
             ]);
 
-        return view('storefront.home', compact('studio', 'clips', 'seo', 'startingPrice', 'bookingQuestions', 'serviceCategories', 'foundingSpots'));
+        return view('storefront.home', compact('studio', 'profile', 'clips', 'seo', 'offers', 'startingPrice', 'bookingQuestions', 'serviceCategories', 'foundingSpots'));
     }
 }

@@ -5,19 +5,13 @@
 
 @section('content')
     <x-storefront.page-header
-        title="Frequently asked questions"
+        :title="$studioCopy['faq_page_title']"
         eyebrow="Help"
-        scene="pinch"
-        place="0.1 0 0.5 0"
-        shape="1 80 0 0"
-        tone="1 0.5"
-        :narrow="true"
-        plate="01"
-        :plate-lines="['Common questions', 'A person still answers']">
-        Can't find what you're looking for? <a href="{{ route('storefront.contact') }}" class="text-link">Contact us</a> and a person will reply.
+        narrow>
+        {{ $studioCopy['faq_lead_open'] }} <a href="{{ route('storefront.contact') }}" class="text-link">Contact us</a> {{ $studioCopy['faq_lead_close'] }}
     </x-storefront.page-header>
 
-    <section class="scene faq-room" data-palette="paper" data-scene="pinch" data-scene-shape="1 96 0 0" data-scene-tone="1 0.35" aria-label="FAQ">
+    <section class="scene faq-room" data-palette="paper" aria-label="FAQ">
         <div class="container-page faq-desk">
             @if ($groups->count() > 1)
                 <nav class="topic-index" aria-label="FAQ topics">
@@ -39,8 +33,8 @@
             @endforeach
 
             <aside class="desk-plate faq-followup" data-anchor>
-                <h2>Still have a question?</h2>
-                <p>Send a note and a person will reply. Include a reference if you have already written to the studio.</p>
+                <h2>{{ $studioCopy['faq_followup_title'] }}</h2>
+                <p>{{ $studioCopy['faq_followup_body'] }}</p>
                 <a href="{{ route('storefront.contact') }}" class="transmit"><span>Contact us</span><i aria-hidden="true"></i></a>
             </aside>
         </div>

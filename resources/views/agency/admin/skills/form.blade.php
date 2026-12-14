@@ -11,10 +11,10 @@
             <div class="mb-3"><label class="form-label">Description</label><input class="form-control" name="description" value="{{ old('description', $skill->description) }}"></div>
             <div class="mb-3"><label class="form-label">Order</label><input type="number" class="form-control" name="sort_order" value="{{ old('sort_order', $skill->sort_order ?? 0) }}"></div>
             <label class="form-check mb-4"><input class="form-check-input" type="checkbox" name="is_visible" value="1" @checked(old('is_visible', $skill->is_visible ?? true))> Visible</label>
-            <button class="btn btn-primary">Save</button>
+            <x-admin.form-actions :delete-form="$skill->exists ? 'delete-skill' : null" />
         </form>
         @if ($skill->exists)
-            <form method="POST" action="{{ route('portfolio-skills.destroy', $skill) }}" class="mt-3">@csrf @method('DELETE')<button class="btn btn-light-danger">Delete</button></form>
+            <form method="POST" id="delete-skill" action="{{ route('portfolio-skills.destroy', $skill) }}">@csrf @method('DELETE')</form>
         @endif
     </div></div></div>
 @endsection

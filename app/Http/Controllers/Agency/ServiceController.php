@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ServiceRequest;
 use App\Models\Service;
 use App\Models\ServiceCategory;
-use App\Support\PublicUpload;
+use App\Support\CatalogMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 use Yajra\DataTables\Facades\DataTables;
 
 class ServiceController extends Controller
@@ -39,12 +41,7 @@ class ServiceController extends Controller
 
     public function store(ServiceRequest $request): RedirectResponse
     {
-        $service = Service::create($request->payload() + [
-            'image_path' => PublicUpload::store($request->file('image'), 'services'),
-        ]);
-        flash()->success('Service created.');
-
-        return redirect()->route('services.edit', $service);
+        return $this->save($request, new Service);
     }
 
     public function edit(Service $service)
@@ -57,19 +54,50 @@ class ServiceController extends Controller
 
     public function update(ServiceRequest $request, Service $service): RedirectResponse
     {
-        $service->update($request->payload() + [
-            'image_path' => PublicUpload::store($request->file('image'), 'services', $service->image_path),
-        ]);
-        flash()->success('Service updated.');
-
-        return back();
+        return $this->save($request, $service);
     }
 
     public function destroy(Service $service): RedirectResponse
     {
-        $service->delete();
+        $items = DB::transaction(function () use ($service) {
+            $record = Service::query()->lockForUpdate()->findOrFail($service->id);
+            $record->delete();
+
+            return $record->mediaItems();
+        });
+        CatalogMedia::deleteRemoved($items, []);
         flash()->success('Service deleted.');
 
         return redirect()->route('services.index');
+    }
+
+    private function save(ServiceRequest $request, Service $service): RedirectResponse
+    {
+        $data = $request->validated();
+        $file = $data['image'] ?? null;
+        $uploads = CatalogMedia::store([...($file ? [$file] : []), ...($data['media_files'] ?? [])], 'services');
+        $creating = ! $service->exists;
+
+        try {
+            [$service, $previous, $items] = DB::transaction(function () use ($request, $service, $data, $file, $uploads) {
+                if ($service->exists) {
+                    $service = Service::query()->lockForUpdate()->findOrFail($service->id);
+                }
+                $previous = $service->mediaItems();
+                $items = CatalogMedia::updateItems($previous, $data, $uploads, $file !== null);
+                $image = collect($items)->first(fn (array $item) => ! CatalogMedia::isVideo($item));
+
+                $service->fill($request->payload() + ['media_gallery' => $items, 'image_path' => $image['path'] ?? null])->save();
+
+                return [$service, $previous, $items];
+            });
+        } catch (Throwable $exception) {
+            CatalogMedia::deleteRemoved($uploads, []);
+            throw $exception;
+        }
+        CatalogMedia::deleteRemoved($previous, $items);
+        flash()->success($creating ? 'Service created.' : 'Service updated.');
+
+        return redirect()->route('services.edit', $service);
     }
 }

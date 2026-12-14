@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Models\StudioSetting;
 use App\Support\Markdown;
 use App\Support\Seo;
 use Illuminate\Http\Request;
@@ -20,10 +21,11 @@ class BlogController extends Controller
                 ->whereLike('title', '%' . $search . '%')->orWhereLike('excerpt', '%' . $search . '%')))
             ->latest('published_at')->paginate(9)->withQueryString();
 
-        $seo = Seo::make('Journal', 'Guides, release notes and articles from LamLab.')
+        $copy = StudioSetting::publicCopy();
+        $seo = Seo::make($copy['journal_seo_title'], $copy['journal_seo_description'])
             ->canonical(route('storefront.blog.index'))
             ->noindex($posts->currentPage() > 1 || $search !== '')
-            ->breadcrumbs([['Home', route('storefront.home')], ['Journal', route('storefront.blog.index')]]);
+            ->breadcrumbs([['Home', route('storefront.home')], [$copy['journal_seo_title'], route('storefront.blog.index')]]);
 
         return view('storefront.blog.index', compact('posts', 'seo', 'search'));
     }

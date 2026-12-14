@@ -5,9 +5,10 @@ use App\Models\ProjectLead;
 use App\Models\Service;
 
 it('publishes the software services and the engineer portfolio', function () {
+    seedPublishedStorefront();
     $this->get('/services')->assertOk()
-        ->assertSee('Custom software development')
-        ->assertSee('AI-powered solutions')
+        ->assertSee('Custom Software Development')
+        ->assertSee('AI Chat Agent for your Website')
         ->assertDontSee('clients served');
 
     $this->get('/portfolio')->assertOk()
@@ -19,6 +20,7 @@ it('publishes the software services and the engineer portfolio', function () {
 });
 
 it('stores a project inquiry and ignores a hidden honeypot', function () {
+    seedPublishedStorefront();
     $service = Service::where('slug', 'custom-software-development')->first();
 
     $this->post('/start', [
@@ -34,18 +36,22 @@ it('stores a project inquiry and ignores a hidden honeypot', function () {
 
     $lead = ProjectLead::first();
     expect($lead->email)->toBe('ada@example.com')
-        ->and($lead->service_name)->toBe('Custom software development')
+        ->and($lead->service_name)->toBe('Custom Software Development')
         ->and($lead->status)->toBe('new');
 });
 
-it('lets an admin update the public portfolio title', function () {
-    $this->actingAs(superAdmin())
+it('lets an admin create the first public portfolio profile', function () {
+    seedEmptyStorefront();
+    $this->actingAs(superAdmin())->get('/admin/portfolio-profile')->assertOk();
+    $this->get('/portfolio')->assertNotFound();
+
+    $this
         ->put('/admin/portfolio-profile', [
             'name' => 'Md. Yamin Lam Bappi',
             'title' => 'Software Engineer',
-            'introduction' => PortfolioProfile::current()->introduction,
+            'introduction' => 'I build and maintain software for the studio.',
             'is_published' => '1',
-        ])->assertRedirect();
+        ])->assertRedirect()->assertSessionHasNoErrors();
 
     expect(PortfolioProfile::current()->fresh()->title)->toBe('Software Engineer');
     $this->get('/portfolio')->assertSee('Software Engineer');

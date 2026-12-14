@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Storefront;
 
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Models\PortfolioProfile;
 use App\Support\Markdown;
 use App\Support\Seo;
 
@@ -24,6 +25,7 @@ class PageController extends Controller
         $skills = $slug === 'about' && ($studio->show_skills ?? true)
             ? \App\Models\PortfolioSkill::visible()->get()->groupBy('category')
             : collect();
+        $profile = $slug === 'about' ? PortfolioProfile::query()->where('is_published', true)->first() : null;
 
         $view = match ($slug) {
             'about' => 'storefront.pages.about',
@@ -31,6 +33,6 @@ class PageController extends Controller
             default => 'storefront.pages.show',
         };
 
-        return view($view, compact('page', 'seo', 'preview', 'studio', 'skills'));
+        return view($view, compact('page', 'seo', 'preview', 'studio', 'skills', 'profile'));
     }
 }

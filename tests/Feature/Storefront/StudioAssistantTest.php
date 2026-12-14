@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\StudioSetting;
-use App\Services\Content\LamlabContentSeeder;
 use App\Support\StudioAssistant;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
@@ -15,7 +14,7 @@ beforeEach(function () {
             return 'test-server-token';
         }
     });
-    app(LamlabContentSeeder::class)->run();
+    seedPublishedStorefront();
     Http::preventStrayRequests();
 });
 

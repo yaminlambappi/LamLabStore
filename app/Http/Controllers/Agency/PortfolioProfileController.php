@@ -14,12 +14,12 @@ class PortfolioProfileController extends Controller
 {
     public function edit()
     {
-        return view('agency.admin.profile', ['profile' => PortfolioProfile::current()]);
+        return view('agency.admin.profile', ['profile' => PortfolioProfile::query()->firstOrNew()]);
     }
 
     public function update(Request $request): RedirectResponse
     {
-        $profile = PortfolioProfile::current();
+        $profile = PortfolioProfile::query()->firstOrNew();
         $data = $request->validate([
             'name' => ['required', 'string', 'max:160'],
             'title' => ['required', 'string', 'max:220'],
@@ -66,7 +66,7 @@ class PortfolioProfileController extends Controller
             $resumeName = $request->file('resume')->getClientOriginalName();
         }
 
-        $profile->update([
+        $profile->fill([
             'name' => $data['name'],
             'title' => $data['title'],
             'introduction' => $data['introduction'],
@@ -84,7 +84,7 @@ class PortfolioProfileController extends Controller
             'seo_title' => $data['seo_title'] ?? null,
             'seo_description' => $data['seo_description'] ?? null,
             'is_published' => $request->boolean('is_published'),
-        ]);
+        ])->save();
         flash()->success('Portfolio profile saved.');
 
         return back();

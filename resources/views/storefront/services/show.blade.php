@@ -8,18 +8,27 @@
         $booking = $service->cta_url
             ? url($service->cta_url)
             : route('storefront.inquiry', ['service' => $service->slug, 'from' => url()->current()]);
-        $cta = $service->cta_label ?: 'Book a free 20-minute call';
+        $cta = $service->cta_label ?: $studioCopy['services_cta'];
     @endphp
     <article>
-        <x-storefront.catalog-hero :eyebrow="$service->category?->name ?? 'Software & AI Studio'" :title="$service->name" study="standing-wave">
+        <x-storefront.catalog-hero :eyebrow="$service->category?->name ?? $studioCopy['studio_eyebrow']" :title="$service->name" study="signal">
             {{ $service->tagline ?: $service->summary }}
             <x-slot:actions>
                 <a class="catalog-button" href="{{ $booking }}">{{ $cta }} ↗</a>
                 <a class="catalog-link" href="{{ route('storefront.services.index') }}">All services</a>
             </x-slot:actions>
+            @if ($cover = $service->mediaItems()[0] ?? null)
+                <x-slot:media>
+                    <figure class="offer-frame">
+                        <x-storefront.catalog-media :item="$cover" :label="$service->name.' video'" class="offer-media" width="960" height="640" />
+                    </figure>
+                </x-slot:media>
+            @endif
         </x-storefront.catalog-hero>
 
-        <section class="scene service-body" data-palette="paper" data-scene="spine" data-scene-shape="-0.94 16 3 0" data-scene-tone="0.32 0" aria-label="Service brief">
+        <x-storefront.catalog-gallery :items="array_slice($service->mediaItems(), 1)" />
+
+        <section class="scene service-body" data-palette="paper" aria-label="Service brief">
             <div class="container-page service-anatomy">
                 <div class="service-copy">
                     @if ($service->problem)
@@ -60,7 +69,7 @@
         @if ($service->process_steps)
             <section class="scene method" data-palette="ink" aria-labelledby="service-plan">
                 <div class="container-page">
-                    <h2 id="service-plan" class="chapter-title">Talk, build, launch</h2>
+                    <h2 id="service-plan" class="chapter-title">{{ $studioCopy['method_title'] }}</h2>
                     <ol class="method-track">
                         @foreach ($service->process_steps as $step)
                             <li>
@@ -82,15 +91,15 @@
         @if ($foundingSpots > 0)
             <section class="scene service-body" aria-labelledby="founding-heading">
                 <div class="container-page">
-                    <h2 id="founding-heading" class="chapter-title">Founding clients</h2>
-                    <p>{{ $foundingSpots }} founding {{ \Illuminate\Support\Str::plural('spot', $foundingSpots) }} left. The discount is for permission to publish an honest case study after delivery. We do not invent quotes.</p>
+                    <h2 id="founding-heading" class="chapter-title">{{ $studioCopy['founding_title'] }}</h2>
+                    <p>{{ $foundingSpots }} founding {{ \Illuminate\Support\Str::plural('spot', $foundingSpots) }} left. {{ $studioCopy['founding_case_study'] }} {{ $studioCopy['founding_proof_note'] }}</p>
                     <a class="text-link" href="{{ route('storefront.offers.show', 'founding-client') }}">See the founding client offer</a>
                 </div>
             </section>
         @endif
 
         @if ($service->faqs)
-            <section class="scene service-faq" data-palette="paper" data-scene="pinch" data-scene-shape="1 72 0 0" data-scene-tone="1 0.4" aria-labelledby="faq-heading">
+            <section class="scene service-faq" data-palette="paper" aria-labelledby="faq-heading">
                 <div class="container-page">
                     <h2 id="faq-heading" class="eyebrow">Questions</h2>
                     <div class="disclosure-set service-questions">

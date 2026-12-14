@@ -5,19 +5,19 @@ use App\Mail\ProjectLeadReceivedMail;
 use App\Models\Post;
 use App\Models\ProjectLead;
 use App\Models\Service;
-use App\Services\Content\LamlabContentSeeder;
+use App\Models\StudioSetting;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 beforeEach(function () {
-    app(LamlabContentSeeder::class)->run();
+    seedPublishedStorefront();
 });
 
 it('lists launch offers after the problem and services, with public prices', function () {
     $response = $this->get('/')->assertOk()
         ->assertSeeInOrder(['id="studio-title"', 'id="problem-heading"', 'id="services"', 'id="start-here"', 'id="process-heading"', 'id="offers-heading"'], false)
-        ->assertSee('Customers get an answer, even when you are closed.')
+        ->assertSeeText('Customers get an answer, even when you are closed.')
         ->assertSee('Intelligence, Engineered.')
         ->assertSee('Starter Stack')
         ->assertSee('$549')
@@ -70,15 +70,16 @@ it('keeps the video gallery hidden until the video and poster are present', func
     $basename = 'gallery-test-' . Str::uuid();
     $video = $basename . '.mp4';
     $poster = $basename . '.webp';
-    config(['demos' => [[
+    $studio = StudioSetting::current();
+    $studio->update(['page_sections' => array_replace($studio->page_sections, ['demos' => [[
         'title' => 'Fixture clip',
         'description' => 'A short video used in the gallery test.',
         'duration' => '15s',
         'category' => 'Bundle',
         'orientation' => 'portrait',
-        'video' => $video,
-        'poster' => $poster,
-    ]]]);
+        'video' => '/demos/' . $video,
+        'poster' => '/demos/' . $poster,
+    ]]])]);
 
     $this->get('/demos')->assertOk()->assertSee('noindex, nofollow')->assertDontSee('<video', false);
     $this->get('/')->assertDontSee(route('storefront.demos'));

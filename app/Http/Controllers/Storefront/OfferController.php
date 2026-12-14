@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\StudioOffer;
 use App\Models\StudioSetting;
+use App\Settings\GeneralSettings;
 use App\Settings\SeoSettings;
 use App\Support\DemoGallery;
 use App\Support\OfferCatalog;
@@ -17,14 +18,15 @@ class OfferController extends Controller
     public function index(): View
     {
         $copy = StudioSetting::publicCopy();
-        $seo = Seo::make($copy['offers_seo_title'] ?? 'Launch offers', $copy['offers_seo_description'] ?? 'Compare LamLab launch offers, prices, and delivery times.')
+        $seo = Seo::make($copy['offers_seo_title'], $copy['offers_seo_description'])
             ->canonical(route('storefront.offers.index'));
         $foundingSpots = (int) StudioSetting::query()->value('founding_spots_remaining');
+        $offerCatalog = collect(OfferCatalog::pages());
 
-        return view('storefront.offers.index', compact('seo', 'foundingSpots'));
+        return view('storefront.offers.index', compact('seo', 'foundingSpots', 'offerCatalog'));
     }
 
-    public function show(string $slug, SeoSettings $seoSettings): View|RedirectResponse
+    public function show(string $slug, SeoSettings $seoSettings, GeneralSettings $store): View|RedirectResponse
     {
         $legacy = StudioOffer::query()->where('slug', $slug)->first();
         if ($legacy?->redirect_to && ! $legacy->is_published) {
@@ -32,19 +34,23 @@ class OfferController extends Controller
         }
 
         $offer = OfferCatalog::pages()[$slug] ?? null;
+        if ($offer === null && ! $legacy && ($redirect = StudioSetting::contentRedirect('offers', $slug))) {
+            return redirect($redirect, 301);
+        }
         abort_if($offer === null, 404);
 
         $packages = $offer['tiers'];
         $url = route('storefront.offers.show', $slug);
+        $copy = StudioSetting::publicCopy();
         $seo = Seo::make($offer['title'], $offer['summary'])
             ->canonical($url)
-            ->image(str_starts_with($offer['media_type'] ?? '', 'image/') ? $offer['media_url'] : ($seoSettings->og_image_path ? null : asset('img/studies/harmonic-knot.webp')))
+            ->image(str_starts_with($offer['media_type'] ?? '', 'image/') ? $offer['media_url'] : ($seoSettings->og_image_path ? null : $offer['poster_url']))
             ->breadcrumbs([['Home', route('storefront.home')], ['Offers', route('storefront.offers.index')], [$offer['title'], $url]])
             ->schema([
                 '@type' => 'Service',
                 'name' => $offer['title'],
                 'description' => $offer['summary'],
-                'provider' => ['@type' => 'Organization', 'name' => 'LamLab', 'url' => route('storefront.home')],
+                'provider' => ['@type' => 'Organization', 'name' => $store->brand_name, 'url' => route('storefront.home')],
                 'url' => $url,
                 'offers' => collect($packages)->map(fn (array $package, string $key) => [
                     '@type' => 'Offer',

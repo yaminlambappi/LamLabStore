@@ -22,7 +22,7 @@ class ProjectInquiryController extends Controller
     public function show()
     {
         $copy = StudioSetting::publicCopy();
-        $seo = Seo::make($copy['inquiry_seo_title'] ?? 'Book a free 20-minute call', $copy['inquiry_seo_description'] ?? 'Tell LamLab what is stuck. Engagements are scoped and priced in writing.')
+        $seo = Seo::make($copy['inquiry_seo_title'], $copy['inquiry_seo_description'])
             ->canonical(route('storefront.inquiry'))
             ->breadcrumbs([['Home', route('storefront.home')], ['Book a call', route('storefront.inquiry')]]);
 
@@ -41,7 +41,7 @@ class ProjectInquiryController extends Controller
 
     public function store(ProjectInquiryRequest $request): RedirectResponse
     {
-        $success = redirect()->route('storefront.inquiry')->with('status', 'Thank you. Your inquiry has been received, and you will get a reply by email.');
+        $success = redirect()->route('storefront.inquiry')->with('status', StudioSetting::publicCopy()['inquiry_received']);
 
         if ($request->looksAutomated()) {
             return $success;

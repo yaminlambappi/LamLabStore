@@ -24,10 +24,10 @@
             <label class="form-check me-4"><input class="form-check-input" type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $project->is_featured))> Featured</label>
             <label class="form-check me-4"><input class="form-check-input" type="checkbox" name="is_private" value="1" @checked(old('is_private', $project->is_private))> Hide live and source links</label>
             <label class="form-check"><input class="form-check-input" type="checkbox" name="is_published" value="1" @checked(old('is_published', $project->is_published))> Published</label>
-            <div class="mt-4"><button class="btn btn-primary">Save</button></div>
+            <x-admin.form-actions :delete-form="$project->exists ? 'delete-project' : null" class="mt-4" />
         </form>
         @if ($project->exists)
-            <form method="POST" action="{{ route('portfolio-projects.destroy', $project) }}" class="mt-3" onsubmit="return confirm('Delete this project?')">@csrf @method('DELETE')<button class="btn btn-light-danger">Delete</button></form>
+            <form method="POST" id="delete-project" action="{{ route('portfolio-projects.destroy', $project) }}" onsubmit="return confirm('Delete this project?')">@csrf @method('DELETE')</form>
         @endif
     </div></div></div>
 @endsection

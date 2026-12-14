@@ -15,33 +15,25 @@
     <x-storefront.page-header
         :title="$page->title"
         :eyebrow="$isLegal ? 'Legal' : 'Studio'"
-        :scene="$isLegal ? 'spine' : 'bus'"
         palette="paper"
-        place="0.2 0 0.45 0"
-        :shape="$isLegal ? '0 18 4 0' : '-1.02 -0.5 6 12'"
-        tone="1 0.35"
-        :narrow="true"
-        plate="01"
-        :plate-lines="['Published page', $page->updated_at?->format('j F Y') ?? '']">
+        narrow>
         {{ $page->summary }}
         @if ($isLegal && $page->updated_at)
             <span class="mt-3 block text-sm">Last updated {{ $page->updated_at->format('j F Y') }}</span>
         @endif
     </x-storefront.page-header>
 
-    <section class="scene reading-room" data-palette="paper" data-scene="spine" data-scene-shape="-1.08 8 1.5 0" data-scene-tone="0.16 0" aria-label="Page body">
+    <section class="scene reading-room" data-palette="paper" aria-label="Page body">
         <x-storefront.reading-body :markdown="$page->body">
             @if ($page->slug === 'support')
                 <nav class="way-index" aria-label="Support">
-                    @foreach ([
-                        ['FAQ', 'Answers to common questions', route('storefront.faq')],
-                        ['Services', 'What LamLab can build', route('storefront.services.index')],
-                        ['Contact support', $store->support_response_time ? 'We usually reply ' . $store->support_response_time : 'Send us a message', route('storefront.contact', ['type' => 'support'])],
-                    ] as $index => [$title, $body, $url])
-                        <a href="{{ $url }}" data-anchor>
-                            <span class="mono">{{ sprintf('%02d', $index + 1) }}</span>
-                            <strong>{{ $title }}</strong>
-                            <span>{{ $body }}</span>
+                    @foreach ($studioSections['support_links'] ?? [] as $link)
+                        <a href="{{ url($link['url']) }}" data-anchor>
+                            <span class="mono">{{ sprintf('%02d', $loop->iteration) }}</span>
+                            <strong>{{ $link['title'] }}</strong>
+                            @if (!empty($link['caption']))
+                                <span>{{ strtr($link['caption'], [':brand' => $store->brand_name, ':support_reply' => $store->support_response_time ? 'We usually reply '.$store->support_response_time : 'Send us a message']) }}</span>
+                            @endif
                         </a>
                     @endforeach
                 </nav>

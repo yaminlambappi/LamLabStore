@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Agency;
 
 use App\Http\Controllers\Controller;
+use App\Models\Service;
 use App\Models\ServiceCategory;
+use App\Support\CatalogMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Yajra\DataTables\Facades\DataTables;
@@ -72,7 +75,14 @@ class ServiceCategoryController extends Controller
 
     public function destroy(ServiceCategory $service_category): RedirectResponse
     {
-        $service_category->delete();
+        $items = DB::transaction(function () use ($service_category) {
+            $category = ServiceCategory::query()->lockForUpdate()->findOrFail($service_category->id);
+            $media = $category->services()->lockForUpdate()->get()->flatMap(fn (Service $service) => $service->mediaItems())->all();
+            $category->delete();
+
+            return $media;
+        });
+        CatalogMedia::deleteRemoved($items, []);
         flash()->success('Category deleted.');
 
         return back();

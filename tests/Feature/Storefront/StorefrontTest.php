@@ -5,13 +5,16 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Testimonial;
-use App\Services\Content\LamlabContentSeeder;
+
+beforeEach(function () {
+    seedEmptyStorefront();
+});
 
 it('renders the agency homepage without a product catalogue', function () {
-    app(LamlabContentSeeder::class)->run();
+    seedPublishedStorefront();
 
     $this->get('/')->assertOk()
-        ->assertSee('Customers get an answer, even when you are closed.')
+        ->assertSeeText('Customers get an answer, even when you are closed.')
         ->assertSee('Intelligence, Engineered.')
         ->assertSee('Starter Stack')
         ->assertDontSee('Digital products')
@@ -48,9 +51,9 @@ it('only shows published legal pages in the footer', function () {
 });
 
 it('builds a sitemap of public studio URLs only', function () {
+    seedPublishedStorefront();
     $published = Service::where('is_published', true)->first();
     Service::where('slug', 'ai-powered-solutions')->update(['is_published' => false]);
-    Page::factory()->create(['slug' => 'about', 'is_published' => true]);
 
     $this->get('/sitemap.xml')->assertOk()
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
