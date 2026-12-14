@@ -1567,7 +1567,8 @@ body:has(.studio-announcement) {
         padding-top: 0;
     }
     .journal-plate {
-        display: none;
+        width: min(100%, 20rem);
+        pointer-events: none;
     }
     .close-brief {
         grid-template-columns: minmax(0, 1fr);

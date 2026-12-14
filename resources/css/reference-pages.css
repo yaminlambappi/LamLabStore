@@ -433,7 +433,7 @@
     html:not(.motion-off) .process-course-active { transition: stroke-dashoffset .45s var(--ease); }
 }
 @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) and (width > 760px) {
+    @media (prefers-reduced-motion: no-preference) {
         html:not(.motion-off) .track-feature-stat img {
             animation: track-stat-film linear both;
             animation-timeline: view();

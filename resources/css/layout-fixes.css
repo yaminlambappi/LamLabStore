@@ -979,7 +979,6 @@ html.motion-off :is(.wordmark-pulse, .motion-glyph i, .transmit i) { animation: 
     .shared-room-illustrated, .portfolio-open-grid { grid-template-columns: minmax(0, 1fr); }
     .portfolio-intro, .portfolio-portrait { grid-area: auto; }
     .portfolio-portrait :is(img, canvas) { aspect-ratio: 1.1; }
-    .correspondence-study { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
     html:not(.motion-off) .thread-study:not(.thread-live) img { animation: artwork-drift 11s ease-in-out infinite alternate; animation-play-state: paused; }

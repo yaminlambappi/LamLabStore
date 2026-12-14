@@ -433,7 +433,7 @@ html { scroll-padding-top: 4.8rem; }
 .problem-band :is(.eyebrow, .chapter-title, .problem-copy) { color: var(--reference-paper); }
 .problem-band .problem-copy p { border-color: #858d74; }
 
-/* Editorial collage. Small and motion-reduced viewports keep the normal grid. */
+/* Editorial collage. The grid remains the static reading order. */
 .studio-essay { position: relative; }
 .studio-essay-viewport {
     position: relative;
@@ -469,7 +469,7 @@ html { scroll-padding-top: 4.8rem; }
     font: 400 clamp(2rem, 4.7vw, 5.2rem)/.9 var(--reference-serif);
 }
 @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+    @media (prefers-reduced-motion: no-preference) {
         html:not(.motion-off) .studio-essay {
             min-height: 200svh;
             view-timeline: --studio-essay block;
@@ -501,6 +501,27 @@ html { scroll-padding-top: 4.8rem; }
             filter: saturate(.67);
         }
         html:not(.motion-off) .essay-end { width: 24vw; align-self: center; margin-top: 0; }
+        @media (width < 900px) {
+            html:not(.motion-off) .studio-essay {
+                /* Keep the pan proportional to the actual number of studies. */
+                min-height: calc(100svh + var(--essay-travel, 120svh));
+                view-timeline-inset: 0;
+            }
+            html:not(.motion-off) .studio-essay-track {
+                gap: 7vw;
+                padding-block: 4.75rem max(4.75rem, 17svh);
+            }
+            html:not(.motion-off) .essay-plate {
+                width: min(67vw, 60svh);
+                overflow-wrap: anywhere;
+            }
+            html:not(.motion-off) .essay-plate:nth-of-type(2n) { width: min(47vw, 44svh); }
+            html:not(.motion-off) .essay-plate img { max-height: max(5rem, 100svh - 14rem); }
+            html:not(.motion-off) :is(.essay-opening, .essay-end) {
+                width: min(72vw, 22rem);
+                overflow-wrap: anywhere;
+            }
+        }
         @keyframes essay-travel { to { translate: calc(100vw - 100%) 0; } }
         @keyframes essay-light { from { background-color: #a3ab96; } to { background-color: #e9eddf; } }
     }
@@ -679,6 +700,10 @@ html { scroll-padding-top: 4.8rem; }
     .reference-specimen:hover .specimen-object { transform: scale(1.1); }
     .reference-specimen:hover .specimen-outline { stroke: var(--reference-lime); }
 }
+@media (pointer: coarse) {
+    .reference-specimen:is(:active, [aria-pressed="true"]) .specimen-object { transform: scale(1.1); }
+    .reference-specimen:active .specimen-outline { stroke: var(--reference-lime); }
+}
 @media (prefers-reduced-motion: no-preference) {
     html:not(.motion-off) .specimen-object,
     html:not(.motion-off) .specimen-outline {
@@ -733,16 +758,25 @@ html { scroll-padding-top: 4.8rem; }
     .offer-specimens > li:nth-child(even) { translate: 0 calc(12.75 * var(--reference-unit)); }
 }
 @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) and (width >= 992px) {
+    @media (prefers-reduced-motion: no-preference) {
         .offer-specimens { view-timeline: --specimen-travel block; }
+        @media (width < 992px) {
+            html:not(.motion-off) .offer-specimens {
+                --specimen-step: .8vw;
+                padding-bottom: calc(12.75 * var(--specimen-step));
+            }
+            html:not(.motion-off) .offer-specimens > li:nth-child(even) {
+                translate: 0 calc(12.75 * var(--specimen-step));
+            }
+        }
         html:not(.motion-off) .offer-specimens > li:nth-child(even):not(:focus-within) {
             animation: stagger-specimens linear both;
             animation-timeline: --specimen-travel;
             animation-range: entry 5% entry 90%;
         }
         @keyframes stagger-specimens {
-            from { translate: 0 calc(4 * var(--reference-unit)); }
-            to { translate: 0 calc(12.75 * var(--reference-unit)); }
+            from { translate: 0 calc(4 * var(--specimen-step, var(--reference-unit))); }
+            to { translate: 0 calc(12.75 * var(--specimen-step, var(--reference-unit))); }
         }
     }
 }
@@ -1053,7 +1087,10 @@ html { scroll-padding-top: 4.8rem; }
             78%, 100% { opacity: 1; transform: translateY(0); }
         }
         @keyframes opening-signature { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-        @media (width < 768px) {
+        @media (width < 992px) {
+            html:not(.motion-off) .studio-opening { view-timeline-inset: 0; }
+        }
+        @media (width < 768px), (width < 992px) and (orientation: portrait) {
             html:not(.motion-off) .studio-opening {
                 --opening-width: min(80vw, calc(25 * var(--reference-unit)));
                 --opening-height: min(55svh, calc(29 * var(--reference-unit)));
@@ -1063,10 +1100,20 @@ html { scroll-padding-top: 4.8rem; }
 }
 
 @media (width < 992px) {
-    .mobile-index { grid-template-columns: minmax(0, 1fr); padding-top: 4.8rem; }
-    .index-gallery { display: none; }
+    .mobile-index { grid-template: auto 1fr / minmax(0, 1fr); padding-top: 4.8rem; gap: 1rem; }
+    .index-gallery {
+        grid-template: minmax(0, 1fr) / none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: .6rem;
+        min-height: 0;
+        height: min(16vw, 12svh);
+        align-self: end;
+        pointer-events: none;
+    }
+    .index-gallery:not(:has(figure)) { display: none; }
     .index-links { row-gap: 1rem; }
-    .mobile-index ol a { font-size: clamp(2.45rem, 8vw, 4.5rem); }
+    .mobile-index ol a { font-size: clamp(2.45rem, min(8vw, 10svh), 4.5rem); }
     .studio-fan { --reference-unit: min(1.56vw, 12px); }
     .fan-card:first-child { --fan-x: calc(-15 * var(--reference-unit)); }
     .fan-card:nth-child(2) { --fan-x: calc(-11 * var(--reference-unit)); }
@@ -1074,16 +1121,30 @@ html { scroll-padding-top: 4.8rem; }
     .fan-card:nth-child(5) { --fan-x: calc(6 * var(--reference-unit)); }
     .fan-card:nth-child(6) { --fan-x: calc(11 * var(--reference-unit)); }
     .fan-card:last-child { --fan-x: calc(15 * var(--reference-unit)); }
+    .studio-navbar {
+        padding-left: max(var(--reference-edge), env(safe-area-inset-left));
+        padding-right: max(var(--reference-edge), env(safe-area-inset-right));
+    }
+    .hero-swipe { top: 4.8rem; bottom: auto; right: max(var(--reference-edge), env(safe-area-inset-right)); }
+    .reference-origin { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    .reference-origin .origin-price { left: max(var(--reference-edge), env(safe-area-inset-left)); }
+    html:not(.motion-off)::view-transition { background-size: min(85vw, 48rem); }
+}
+@media (pointer: coarse) {
+    .studio-fan-cards,
+    :where(html:not(.motion-off) .studio-opening:not(.hero-locked)) .reference-origin:has(.thread-live) {
+        touch-action: pan-y pinch-zoom;
+    }
 }
 
+@media (width < 768px), (width < 992px) and (orientation: portrait) {
+    /* The window crops the scene. Keep the WebGL drawing buffer stable as it closes. */
+    .reference-origin .origin-visual { width: 110vw; height: min(80svh, 106vw); }
+    .reference-origin .thread-study { transform: scale(1.2); }
+}
 @media (max-width: 760px) {
     .corner-initials { display: none; }
     .studio-navbar { grid-template-columns: 1fr auto; }
-    .reference-origin .origin-visual { min-width: 100%; height: 80svh; }
-    .reference-origin .thread-study { transform: translateY(7%) scale(1.2); }
-    .origin-price { display: none; }
-    .origin-scroll { justify-self: end; margin-bottom: 3rem; }
-    .reference-origin:has(.hero-swipe:not([hidden])) .origin-scroll { justify-self: start; margin-bottom: 0; }
     .studio-essay-track { gap: 1.7rem .85rem; }
     .essay-plate img { aspect-ratio: 1.1; }
     .route-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1099,4 +1160,12 @@ html { scroll-padding-top: 4.8rem; }
         mask-image: none;
     }
     .track-intro { margin: 0; padding-top: .7rem; }
+}
+@media (max-width: 600px) {
+    .origin-price { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.4rem); }
+    .origin-scroll { justify-self: start; }
+    .page-studio .agent-nudge { max-width: min(18rem, 100vw - 8rem); }
+}
+@media (max-width: 370px) {
+    .origin-scroll, .page-studio .agent-launch { padding-inline: .4rem; font-size: .75rem; gap: .3rem; }
 }

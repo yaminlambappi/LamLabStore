@@ -3,7 +3,6 @@ export function mountHeroInput() {
     if (!hero) return;
     const toggle = hero.querySelector('[data-hero-lock]');
     const mobile = matchMedia('(width < 992px) and (pointer: coarse)');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let available = false;
 
     function lock(enabled) {
@@ -15,7 +14,7 @@ export function mountHeroInput() {
     }
 
     function sync() {
-        toggle.hidden = !available || !mobile.matches || reduced.matches;
+        toggle.hidden = !available || !mobile.matches || document.documentElement.classList.contains('motion-off');
         if (toggle.hidden) lock(false);
     }
 
@@ -35,9 +34,27 @@ export function mountHeroInput() {
     });
     document.querySelector('[data-nav-toggle]')?.addEventListener('click', () => lock(false));
     hero.querySelector('.origin-scroll').addEventListener('click', () => lock(false));
+    hero.querySelector('.origin-price')?.addEventListener('click', () => lock(false));
     mobile.addEventListener('change', sync);
-    reduced.addEventListener('change', sync);
     window.addEventListener('pagehide', () => lock(false));
+    return sync;
+}
+
+export function mountStudioEssay() {
+    const essay = document.querySelector('.studio-essay');
+    if (!essay || !('ResizeObserver' in window)) return;
+
+    // A pixel of vertical scroll moves the collage one pixel, regardless of study count.
+    const track = essay.querySelector('.studio-essay-track');
+    const viewport = essay.querySelector('.studio-essay-viewport');
+    const mobile = matchMedia('(width < 900px)');
+    const observer = new ResizeObserver(() => {
+        if (!mobile.matches) return;
+        const travel = Math.max(0, track.offsetWidth - viewport.clientWidth);
+        essay.style.setProperty('--essay-travel', travel + 'px');
+    });
+    observer.observe(track);
+    observer.observe(viewport);
 }
 
 export function mountStudioFans() {
@@ -49,7 +66,7 @@ export function mountStudioFans() {
         function select(index) {
             for (const [position, card] of cards.entries()) {
                 const distance = Math.abs(position - index);
-                const taper = 1 - Math.abs(position - center) / center;
+                const taper = center ? 1 - Math.abs(position - center) / center : 0;
                 const side = Math.sign(position - index);
                 const inactive = index < 0;
                 const selected = position === index;
@@ -68,10 +85,40 @@ export function mountStudioFans() {
             });
             card.addEventListener('focusin', () => select(index));
         });
-        fan.addEventListener('pointerleave', () => select(-1));
+        fan.addEventListener('pointerleave', (event) => {
+            if (event.pointerType === 'mouse') select(-1);
+        });
         fan.addEventListener('focusout', (event) => {
             if (!fan.contains(event.relatedTarget)) select(-1);
         });
+
+        // Touch captures the initial card. Scrub across fixed slots so the moving
+        // cards never change the hit test, and keep ordinary link taps intact.
+        const deck = fan.querySelector('.studio-fan-cards');
+        let touch;
+        deck.addEventListener('pointerdown', (event) => {
+            if (!event.isPrimary || event.pointerType !== 'touch') return;
+            const index = cards.indexOf(event.target.closest('.fan-card'));
+            if (index < 0) return;
+            touch = {id: event.pointerId, x: event.clientX, index, slot: deck.clientWidth / cards.length};
+            select(index);
+        });
+        deck.addEventListener('pointermove', (event) => {
+            if (event.pointerId !== touch?.id) return;
+            const dx = event.clientX - touch.x;
+            if (Math.abs(dx) > 8 && !deck.hasPointerCapture(event.pointerId)) {
+                deck.setPointerCapture(event.pointerId);
+            }
+            const index = Math.max(0, Math.min(last, touch.index + Math.round(dx / touch.slot)));
+            if (!cards[index].classList.contains('fan-selected')) select(index);
+        });
+        function release(event) {
+            if (event.pointerId !== touch?.id) return;
+            touch = null;
+            select(-1);
+        }
+        deck.addEventListener('pointerup', release);
+        deck.addEventListener('pointercancel', release);
 
         if (!('IntersectionObserver' in window)) continue;
         const observer = new IntersectionObserver(([entry]) => {

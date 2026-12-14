@@ -22,15 +22,21 @@ export function mountThreadStudies(initialMotion) {
         const turn = [...(options.turn ?? [0, 0, 0, 0])];
 
         if (heroFace) {
-            hero.addEventListener('pointermove', (event) => {
-                if (event.pointerType === 'touch' && !hero.classList.contains('hero-locked')) return;
+            function direct(event) {
+                if (!event.isPrimary || !motion) return;
                 const box = heroFace.getBoundingClientRect();
                 aim.x = Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1));
                 aim.y = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1));
-            }, {passive: true});
-            hero.addEventListener('pointerleave', () => {
+            }
+            function reset() {
                 aim.x = aim.y = 0;
+            }
+            hero.addEventListener('pointermove', direct, {passive: true});
+            hero.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'touch' && !event.target.closest('a, button')) direct(event);
             });
+            hero.addEventListener('pointerleave', reset);
+            hero.addEventListener('pointercancel', reset);
         }
         let renderer;
         let visible = false;

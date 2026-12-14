@@ -3,7 +3,7 @@ import {mountStudioAssistant} from './studio-assistant.js';
 import {mountContours, mountResolve} from './graphics.js';
 import {mountArrivals} from './arrive.js';
 import {mountThreadStudies} from './thread-study.js';
-import {mountHeroInput, mountProcessMap, mountStudioFans} from './studio-interactions.js';
+import {mountHeroInput, mountProcessMap, mountStudioEssay, mountStudioFans} from './studio-interactions.js';
 
 const onReady = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 
@@ -14,6 +14,7 @@ function mountMotion() {
     let paused = false;
     try { paused = localStorage.getItem('lamlab:motion') === 'off'; } catch {}
     let motionOn = !reduced.matches && !paused;
+    const syncHero = mountHeroInput();
     const updateStudies = mountThreadStudies(motionOn);
     const video = navigator.connection?.saveData ? null : document.querySelector('[data-hero-video]');
 
@@ -38,6 +39,7 @@ function mountMotion() {
     const toggles = [...document.querySelectorAll('[data-motion-toggle]')];
     const syncToggles = () => {
         document.documentElement.classList.toggle('motion-off', !motionOn);
+        syncHero?.();
         toggles.forEach((button) => {
             button.hidden = reduced.matches;
             button.setAttribute('aria-pressed', String(!motionOn));
@@ -207,8 +209,8 @@ function mountWriteSlide(link) {
 
 onReady(() => {
     mountNavigation();
-    mountHeroInput();
     mountMotion();
+    mountStudioEssay();
     mountStudioAssistant();
     document.querySelectorAll('[data-write-slide]').forEach(mountWriteSlide);
     mountArrivals();
