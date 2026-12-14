@@ -15,6 +15,7 @@ use App\Settings\IntegrationSettings;
 use App\Settings\SeoSettings;
 use App\Support\DemoGallery;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -91,6 +92,9 @@ class StorefrontComposer
             'footerPages' => $pages['groups'],
             'publishedPages' => $pages['slugs'],
             'logoUrl' => $store->logoUrl(),
+            'transitionLogoUrl' => $store->logo_path
+                ? Storage::disk('public')->url($store->logo_path)
+                : asset('img/logo.svg'),
         ];
     }
 
