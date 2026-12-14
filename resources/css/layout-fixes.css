@@ -223,13 +223,14 @@ html.js .scene :is(.reason-list,.method-track) li h3 { opacity: 1; }
     background-repeat: no-repeat;
 }
 .offer-slide > .offer-frame .offer-media {
-    width: 88%;
-    height: auto;
-    max-height: 24rem;
+    width: 100%;
+    height: 100%;
+    max-height: none;
     aspect-ratio: auto;
-    object-fit: contain;
-    box-shadow: 0 1rem 2rem #14170f80;
+    object-fit: cover;
+    box-shadow: none;
 }
+.offer-slide > .offer-frame[data-orientation="portrait"] .offer-media { object-fit: contain; }
 .offer-slide .offer-caption, .service-panel-shade {
     padding: clamp(1.3rem, 3.6vw, 3.25rem);
     display: flex;
@@ -374,7 +375,7 @@ html.js .scene :is(.reason-list,.method-track) li h3 { opacity: 1; }
         border: 0;
         border-bottom: 1px solid var(--rule-strong);
     }
-    .offer-slide > .offer-frame .offer-media { height: 84%; width: 90%; box-shadow: none; }
+    .offer-slide > .offer-frame .offer-media { height: 100%; width: 100%; }
     .service-panel-art svg { height: 75%; width: auto; }
     .service-panel-shade { grid-area: 2 / 1; }
     .offer-slide .offer-caption, .service-panel-shade { justify-content: flex-start; gap: 1rem; }
