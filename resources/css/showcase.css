@@ -934,7 +934,7 @@ html { scroll-padding-top: 4.8rem; }
     }
     @view-transition { navigation: auto; }
     html:not(.motion-off)::view-transition {
-        background: var(--reference-lime) url('../../public/img/logo.svg') center / 2rem no-repeat;
+        background: var(--reference-lime) var(--storefront-transition-logo) center / clamp(30rem, 72vw, 48rem) no-repeat;
         pointer-events: none;
     }
     html:not(.motion-off)::view-transition-new(root) { animation: route-wipe 1.58s both; }

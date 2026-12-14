@@ -98,7 +98,9 @@ it('serves a small version of an uploaded studio mark and keeps its original', f
     $settings->save();
 
     $url = route('storefront.mark', hash('sha256', $path));
-    $this->get('/')->assertOk()->assertSee($url, false);
+    $this->get('/')->assertOk()
+        ->assertSee("--storefront-transition-logo: url('{$url}')", false)
+        ->assertSee($url, false);
     $image = $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
     expect(getimagesizefromstring($image->getContent())[0])->toBe(112);
     $disk->assertExists($path);
