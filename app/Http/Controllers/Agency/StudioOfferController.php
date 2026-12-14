@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Agency;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StudioOfferRequest;
+use App\Models\Service;
 use App\Models\StudioOffer;
 use App\Support\CatalogMedia;
 use Illuminate\Http\Request;
@@ -40,8 +41,9 @@ class StudioOfferController extends Controller
     public function edit(StudioOffer $offer)
     {
         $categories = StudioOffer::query()->distinct()->orderBy('demo_category')->pluck('demo_category');
+        $services = Service::query()->orderBy('sort_order')->orderBy('name')->get(['id', 'name', 'slug']);
 
-        return view('agency.admin.offers.form', compact('offer', 'categories'));
+        return view('agency.admin.offers.form', compact('offer', 'categories', 'services'));
     }
 
     public function store(StudioOfferRequest $request)

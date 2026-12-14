@@ -3,6 +3,7 @@
 use App\Models\PortfolioProfile;
 use App\Models\ProjectLead;
 use App\Models\Service;
+use App\Models\StudioOffer;
 use App\Models\StudioSetting;
 use App\Models\StudioStudy;
 use App\Models\User;
@@ -104,7 +105,8 @@ it('upgrades the empty launch setup through the only database seeder', function 
         ->and((int) $studio->founding_spots_remaining)->toBe(5)
         ->and(StudioStudy::published()->count())->toBe(5)
         ->and(app(GeneralSettings::class)->tagline)->toBe('Intelligence, Engineered.')
-        ->and(Service::published()->count())->toBe(7)
+        ->and(Service::published()->count())->toBe(9)
+        ->and(StudioOffer::query()->where('is_published', true)->count())->toBe(5)
         ->and(PortfolioProfile::current()->is_published)->toBeTrue();
 });
 
@@ -120,5 +122,6 @@ it('installs missing launch records without overwriting existing site settings o
 
     expect($studio->refresh()->hero_title)->toBe('Our independent studio')
         ->and(app(GeneralSettings::class)->tagline)->toBe('An updated tagline')
-        ->and(Service::published()->count())->toBe(7);
+        ->and(Service::published()->count())->toBe(9)
+        ->and(StudioOffer::query()->where('is_published', true)->count())->toBe(5);
 });

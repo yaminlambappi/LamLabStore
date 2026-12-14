@@ -96,6 +96,7 @@ class DatabaseSeeder extends Seeder
             $this->createInitialAdmin($adminRole);
 
             $content->run(['install' => true, 'strict' => true, 'snapshot' => false, 'write_report' => false]);
+            $this->call(LamLabCatalogSeeder::class);
         });
     }
 

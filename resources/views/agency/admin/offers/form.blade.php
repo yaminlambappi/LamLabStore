@@ -11,7 +11,24 @@
         @foreach(['title'=>'Outcome headline','slug'=>'Public URL slug','summary'=>'Offer story','audience'=>'Who it helps','exclusions'=>'Outside the scope'] as $key=>$label)
             <label class="d-block mb-4">{{ $label }}<input class="form-control" name="{{ $key }}" value="{{ old($key,$offer->$key) }}" @readonly($key === 'slug' && $offer->exists) required></label>
         @endforeach
+        <div class="mb-4">
+            <label class="form-label" for="service_id">Linked service</label>
+            <select class="form-select select2" id="service_id" name="service_id">
+                <option value="">No linked service</option>
+                @foreach ($services as $service)
+                    <option value="{{ $service->id }}" @selected((string) old('service_id', $offer->service_id) === (string) $service->id)>{{ $service->name }} ({{ $service->slug }})</option>
+                @endforeach
+            </select>
+        </div>
         <label class="d-block mb-4">Deliverables, one per line<textarea class="form-control" name="features" required>{{ old('features',implode("\n",$offer->features ?? [])) }}</textarea></label>
+        <fieldset class="border rounded p-4 my-4">
+            <legend class="fs-6">Email campaign copy</legend>
+            <label class="d-block mb-3">Subject<input class="form-control" name="email_subject" value="{{ old('email_subject', $offer->email_subject) }}" maxlength="180"></label>
+            <label class="d-block mb-3">Preview text<input class="form-control" name="email_preview" value="{{ old('email_preview', $offer->email_preview) }}" maxlength="250"></label>
+            <label class="d-block mb-3">Body<textarea class="form-control" name="email_body" rows="5">{{ old('email_body', $offer->email_body) }}</textarea></label>
+            <label class="d-block mb-3">Campaign CTA label<input class="form-control" name="campaign_cta_label" value="{{ old('campaign_cta_label', $offer->campaign_cta_label) }}" maxlength="80"></label>
+            <label class="d-block mb-0">Campaign UTM query<input class="form-control" name="campaign_utm" value="{{ old('campaign_utm', $offer->campaign_utm) }}" maxlength="120" placeholder="utm_source=email&utm_medium=campaign&utm_campaign=..."></label>
+        </fieldset>
         <div class="mb-4">
             <label class="form-label" for="demo_category">Sample category</label>
             @php($selectedCategory = old('demo_category', $offer->demo_category))

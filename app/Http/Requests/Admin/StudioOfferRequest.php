@@ -20,6 +20,7 @@ class StudioOfferRequest extends FormRequest
 
         return [
             ...CatalogMedia::rules(),
+            'service_id' => ['nullable', 'integer', Rule::exists('services', 'id')],
             'slug' => ['required', 'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/', 'max:150', Rule::unique('studio_offers')->ignore($offer?->id), ...($offer ? [Rule::in([$offer->slug])] : [])],
             'title' => 'required|string|max:160',
             'summary' => 'required|string|max:1200',
@@ -43,6 +44,11 @@ class StudioOfferRequest extends FormRequest
             'tiers.*.from' => 'sometimes|boolean',
             'demo_category' => ['required', 'string', 'max:100'],
             'artwork' => ['required', Rule::in(array_keys(StudioOffer::ARTWORK))],
+            'email_subject' => ['nullable', 'string', 'max:180'],
+            'email_preview' => ['nullable', 'string', 'max:250'],
+            'email_body' => ['nullable', 'string', 'max:5000'],
+            'campaign_cta_label' => ['nullable', 'string', 'max:80'],
+            'campaign_utm' => ['nullable', 'string', 'max:120'],
             'media' => 'nullable|file|mimes:jpeg,png,webp,mp4,webm|max:102400',
             'media_alt' => 'nullable|string|max:250',
             'show_in_gallery' => 'sometimes|boolean',

@@ -32,8 +32,8 @@ test('seeder creates roles, menus, permissions and the superadmin', function () 
 });
 
 test('the launch seeder publishes a complete storefront and preserves later admin settings', function () {
-    expect(Service::published()->count())->toBe(7)
-        ->and(StudioOffer::query()->where('is_published', true)->count())->toBe(4)
+    expect(Service::published()->count())->toBe(9)
+        ->and(StudioOffer::query()->where('is_published', true)->count())->toBe(5)
         ->and(Faq::published()->count())->toBe(5)
         ->and(Page::published()->count())->toBe(8)
         ->and(PortfolioProfile::current()->is_published)->toBeTrue();
@@ -46,7 +46,7 @@ test('the launch seeder publishes a complete storefront and preserves later admi
 
     StudioSetting::current()->update(['hero_title' => 'Studio updated in admin']);
     $service = Service::query()->where('slug', 'ai-chat-agent')->sole();
-    $service->update(['name' => 'Updated service', 'starting_price' => 321]);
+    $service->update(['name' => 'Updated service', 'starting_price' => 321, 'managed_by' => 'admin']);
     Faq::query()->where('slug', 'when-do-i-pay')->delete();
     $admin = User::query()->where('userid', 'superadmin')->sole();
     $password = $admin->password;
