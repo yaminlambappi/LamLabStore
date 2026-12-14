@@ -1,5 +1,6 @@
 /.phpunit.cache
 /node_modules
+/fontawesome-pro-plus
 /public/build
 /public/hot
 /public/storage

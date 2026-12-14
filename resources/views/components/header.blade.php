@@ -7,10 +7,7 @@
         <!--begin::Sidebar mobile toggle-->
         <div class="d-flex align-items-center d-lg-none ms-n3 me-1 me-md-2" title="Show sidebar menu">
             <button type="button" aria-label="Open navigation" aria-controls="kt_app_sidebar" class="btn btn-icon btn-active-color-primary w-35px h-35px" id="kt_app_sidebar_mobile_toggle">
-                <i class="ki-outline ki-abstract-14 fs-2 fs-md-1">
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
+                <i class="fa-solid fa-bars fs-2 fs-md-1" aria-hidden="true"></i>
             </button>
         </div>
         <!--end::Sidebar mobile toggle-->

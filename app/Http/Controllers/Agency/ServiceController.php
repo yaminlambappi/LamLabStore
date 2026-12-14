@@ -21,7 +21,7 @@ class ServiceController extends Controller
             return DataTables::eloquent(Service::query()->with('category:id,name'))
                 ->addColumn('service', fn (Service $service) => '<a href="' . route('services.edit', $service) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($service->name) . '</a><div class="text-muted fs-7">' . e($service->category?->name) . '</div>')
                 ->addColumn('status', fn (Service $service) => $service->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
-                ->addColumn('action', fn (Service $service) => '<a href="' . route('services.edit', $service) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (Service $service) => '<a href="' . route('services.edit', $service) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('service', fn ($query, $keyword) => $query->where('name', 'like', "%{$keyword}%"))
                 ->orderColumn('service', 'name $1')
                 ->rawColumns(['service', 'status', 'action'])

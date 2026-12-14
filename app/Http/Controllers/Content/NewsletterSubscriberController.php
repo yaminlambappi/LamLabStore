@@ -22,7 +22,7 @@ class NewsletterSubscriberController extends Controller
                 ->editColumn('created_at', fn (NewsletterSubscriber $s) => $s->created_at?->format('d M Y'))
                 ->editColumn('confirmed_at', fn (NewsletterSubscriber $s) => $s->confirmed_at?->format('d M Y') ?? '—')
                 ->addColumn('action', fn (NewsletterSubscriber $s) => '<form method="POST" action="' . route('newsletter-subscribers.destroy', $s) . '" onsubmit="return confirm(\'Permanently delete this subscriber?\')">'
-                    . csrf_field() . method_field('DELETE') . '<button class="btn btn-light-danger btn-icon btn-sm" title="Delete"><i class="fas fa-trash-alt"></i></button></form>')
+                    . csrf_field() . method_field('DELETE') . '<button class="btn btn-light-danger btn-icon btn-sm" title="Delete"><i class="fa-solid fa-trash-can"></i></button></form>')
                 ->rawColumns(['status', 'action'])
                 ->make(true);
         }

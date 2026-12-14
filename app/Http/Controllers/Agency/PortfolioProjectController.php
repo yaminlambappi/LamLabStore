@@ -20,7 +20,7 @@ class PortfolioProjectController extends Controller
             return DataTables::eloquent(PortfolioProject::query())
                 ->addColumn('project', fn (PortfolioProject $project) => '<a href="' . route('portfolio-projects.edit', $project) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($project->title) . '</a>' . ($project->is_private ? ' <span class="badge badge-light">Private</span>' : ''))
                 ->addColumn('status', fn (PortfolioProject $project) => $project->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
-                ->addColumn('action', fn (PortfolioProject $project) => '<a href="' . route('portfolio-projects.edit', $project) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (PortfolioProject $project) => '<a href="' . route('portfolio-projects.edit', $project) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('project', fn ($query, $keyword) => $query->where('title', 'like', "%{$keyword}%"))
                 ->orderColumn('project', 'title $1')
                 ->rawColumns(['project', 'status', 'action'])

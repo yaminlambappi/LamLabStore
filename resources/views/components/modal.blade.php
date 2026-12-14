@@ -12,7 +12,7 @@
 
                 <!--begin::Close-->
                 <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                    <i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span class="path2"></span></i>
+                    <i class="fa-solid fa-xmark fs-1" aria-hidden="true"></i>
                 </div>
                 <!--end::Close-->
             </div>

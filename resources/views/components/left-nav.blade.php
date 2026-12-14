@@ -20,10 +20,7 @@
             class="app-sidebar-toggle btn btn-icon btn-shadow btn-sm btn-color-muted btn-active-color-primary h-30px w-30px position-absolute top-50 start-100 translate-middle rotate"
             data-kt-toggle="true" data-kt-toggle-state="active" data-kt-toggle-target="body"
             data-kt-toggle-name="app-sidebar-minimize">
-            <i class="ki-duotone ki-black-left-line fs-3 rotate-180">
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
+            <i class="fa-solid fa-chevron-left fs-3 rotate-180" aria-hidden="true"></i>
         </button>
         <!--end::Sidebar toggle-->
     </div>
@@ -67,14 +64,14 @@
                             @if ($menu->sub_menus->count() == 0)
                                 <a class="menu-link" aria-label="{{ $menu->title }}" @if ($selected) aria-current="page" @endif href="{{ $mm_url }}">
                                     <span class="menu-icon">
-                                        <i class="ki-outline ki-{{ $menu->menu_icon ?? 'element-11' }} fs-2"></i>
+                                        <i class="{{ \App\Support\FontAwesome::menu($menu->menu_icon ?? 'element-11') }} fs-2" aria-hidden="true"></i>
                                     </span>
                                     <span class="menu-title">{{ $menu->title }}</span>
                                 </a>
                             @else
                                 <button type="button" aria-label="{{ $menu->title }}" aria-expanded="{{ $selected ? 'true' : 'false' }}" aria-controls="nav-children-{{ $menu->id }}" class="menu-link">
                                     <span class="menu-icon">
-                                        <i class="ki-outline ki-{{ $menu->menu_icon ?? 'element-11' }} fs-2"></i>
+                                        <i class="{{ \App\Support\FontAwesome::menu($menu->menu_icon ?? 'element-11') }} fs-2" aria-hidden="true"></i>
                                     </span>
                                     <span class="menu-title">{{ $menu->title }}</span>
                                     <span class="menu-arrow"></span>
@@ -128,10 +125,7 @@
                data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-dismiss-="click"
                title="Visit Website">
                 <span class="btn-label">Documentations</span>
-                <i class="ki-outline ki-document btn-icon fs-2 m-0">
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
+                <i class="fa-solid fa-file-lines btn-icon fs-2 m-0" aria-hidden="true"></i>
             </a>
         </div>
         <!--end::Footer-->

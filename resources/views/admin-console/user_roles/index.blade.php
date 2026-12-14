@@ -34,7 +34,7 @@
                                 <td>{{ $role->slug }}</td>
                                 <td>
                                     <a href="{{ route('user-roles.config', ['user_role'=> $role->id]) }}" class="btn btn-light-info btn-icon btn-sm me-2">
-                                        <i class="fas fa-cog"></i>
+                                        <i class="fa-solid fa-gear"></i>
                                     </a>
                                     <button type="button" class="btn btn-sm btn-light-danger btn-icon"
                                         onclick="confirmDelete('permDelete{{ $role->id }}')">

@@ -27,9 +27,9 @@
                                 <td>{{ $page->updated_at?->format('d M Y') }}</td>
                                 <td class="text-end text-nowrap">
                                     @if ($page->is_published)
-                                        <a href="{{ $page->url() }}" target="_blank" rel="noopener" class="btn btn-light btn-icon btn-sm" title="View"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="{{ $page->url() }}" target="_blank" rel="noopener" class="btn btn-light btn-icon btn-sm" title="View"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                     @endif
-                                    <a href="{{ route('pages.edit', $page) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('pages.edit', $page) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('pages.destroy', $page)])
                                 </td>
                             </tr>

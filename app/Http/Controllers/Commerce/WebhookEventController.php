@@ -24,7 +24,7 @@ class WebhookEventController extends Controller
                 ->editColumn('status', fn (WebhookEvent $event) => $event->statusBadge() . ($event->duplicate_count ? ' <span class="badge badge-light">+' . $event->duplicate_count . ' dup</span>' : ''))
                 ->editColumn('signature_status', fn (WebhookEvent $event) => e($event->signature_status))
                 ->editColumn('created_at', fn (WebhookEvent $event) => $event->created_at?->format('d M Y H:i:s'))
-                ->addColumn('action', fn (WebhookEvent $event) => '<a href="' . route('webhook-events.show', $event) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-eye"></i></a>')
+                ->addColumn('action', fn (WebhookEvent $event) => '<a href="' . route('webhook-events.show', $event) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-eye"></i></a>')
                 ->rawColumns(['external_id', 'status', 'action'])
                 ->make(true);
         }

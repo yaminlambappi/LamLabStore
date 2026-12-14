@@ -37,7 +37,7 @@
                                         <td class="text-muted">{{ $tag->slug }}</td>
                                         <td>{{ $tag->products_count }}</td>
                                         <td class="text-end text-nowrap">
-                                            <button class="btn btn-light-primary btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#tag_{{ $tag->id }}"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-light-primary btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#tag_{{ $tag->id }}"><i class="fa-solid fa-pen-to-square"></i></button>
                                             @include('admin.partials.delete-button', ['action' => route('tags.destroy', $tag)])
                                             <x-modal id="tag_{{ $tag->id }}" title="Edit tag">
                                                 <form method="POST" action="{{ route('tags.update', $tag) }}" class="text-start">

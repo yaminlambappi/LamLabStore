@@ -11,7 +11,9 @@
     <meta name="theme-color" content="#171b13">
     @include('storefront.partials.seo', ['seo' => $seo ?? \App\Support\Seo::make()])
     <link rel="icon" href="{{ \App\Settings\GeneralSettings::faviconUrl() }}">
+    @include('partials.fontawesome')
     @vite(['resources/css/storefront.css', 'resources/css/culture.css', 'resources/css/layout-fixes.css', 'resources/css/showcase.css', 'resources/css/reference-pages.css', 'resources/js/storefront.js'])
+
     @unless ($private ?? false)
         @include('storefront.partials.analytics')
     @endunless

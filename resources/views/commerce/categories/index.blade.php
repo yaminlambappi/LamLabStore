@@ -34,7 +34,7 @@
                                 <td>{{ $category->sort_order }}</td>
                                 <td>{!! $category->is_active ? '<span class="badge badge-light-success">Active</span>' : '<span class="badge badge-light-secondary">Hidden</span>' !!}</td>
                                 <td class="text-end text-nowrap">
-                                    <a href="{{ route('categories.edit', $category) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('categories.edit', $category) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('categories.destroy', $category), 'confirm' => 'Delete this category? Products stay in the catalog.'])
                                 </td>
                             </tr>

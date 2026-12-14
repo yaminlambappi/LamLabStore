@@ -24,7 +24,7 @@
                                 <td>{{ $testimonial->product?->name ?? '—' }}</td>
                                 <td>{!! $testimonial->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Hidden</span>' !!}</td>
                                 <td class="text-end text-nowrap">
-                                    <a href="{{ route('testimonials.edit', $testimonial) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('testimonials.edit', $testimonial) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('testimonials.destroy', $testimonial)])
                                 </td>
                             </tr>

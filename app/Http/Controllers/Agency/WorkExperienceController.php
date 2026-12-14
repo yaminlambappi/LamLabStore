@@ -18,7 +18,7 @@ class WorkExperienceController extends Controller
                 ->addColumn('role', fn (WorkExperience $item) => '<a href="' . route('work-experiences.edit', $item) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($item->position) . '</a><div class="text-muted fs-7">' . e($item->company) . '</div>')
                 ->addColumn('period', fn (WorkExperience $item) => e($item->period()))
                 ->addColumn('status', fn (WorkExperience $item) => $item->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
-                ->addColumn('action', fn (WorkExperience $item) => '<a href="' . route('work-experiences.edit', $item) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (WorkExperience $item) => '<a href="' . route('work-experiences.edit', $item) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('role', fn ($query, $keyword) => $query->where(fn ($q) => $q->where('position', 'like', "%{$keyword}%")->orWhere('company', 'like', "%{$keyword}%")))
                 ->orderColumn('role', 'position $1')
                 ->rawColumns(['role', 'status', 'action'])

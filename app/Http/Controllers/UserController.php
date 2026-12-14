@@ -49,7 +49,7 @@ class UserController extends Controller
                     $btn = '<a href="' . route('users.password-reset', ['user' => $row->id]) . '"
                         title="Reset Password"
                         onClick="return confirmPasswordReset()"
-                        class="btn btn-light-success btn-icon btn-sm me-2"><i class="fas fa-key"></i></a>';
+                        class="btn btn-light-success btn-icon btn-sm me-2"><i class="fa-solid fa-key"></i></a>';
 
                     $btn .= $row->editButton(route('users.edit', ['user' => $row->id]));
                     $btn .= $row->deleteButton(route('users.destroy', ['user' => $row->id]));

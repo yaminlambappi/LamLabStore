@@ -7,7 +7,7 @@
 @endphp
 
 @section('actions')
-    <a href="{{ route('orders.export', $filters) }}" class="btn btn-sm btn-light-primary"><i class="fas fa-file-csv me-1"></i> Export CSV</a>
+    <a href="{{ route('orders.export', $filters) }}" class="btn btn-sm btn-light-primary"><i class="fa-solid fa-file-csv me-1"></i> Export CSV</a>
 @endsection
 
 @section('content')

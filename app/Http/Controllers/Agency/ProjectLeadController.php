@@ -21,7 +21,7 @@ class ProjectLeadController extends Controller
                 ->editColumn('service_name', fn (ProjectLead $lead) => e($lead->service_name ?: '—'))
                 ->editColumn('status', fn (ProjectLead $lead) => $lead->statusBadge())
                 ->editColumn('created_at', fn (ProjectLead $lead) => $lead->created_at?->format('d M Y H:i'))
-                ->addColumn('action', fn (ProjectLead $lead) => '<a href="' . route('project-leads.show', $lead) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-eye"></i></a>')
+                ->addColumn('action', fn (ProjectLead $lead) => '<a href="' . route('project-leads.show', $lead) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-eye"></i></a>')
                 ->filterColumn('name', fn ($query, $keyword) => $query->where(fn ($q) => $q->where('name', 'like', "%{$keyword}%")->orWhere('email', 'like', "%{$keyword}%")->orWhere('company', 'like', "%{$keyword}%")))
                 ->rawColumns(['name', 'status', 'action'])
                 ->make(true);

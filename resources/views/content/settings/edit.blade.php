@@ -254,7 +254,7 @@
                 <div class="card-body">
                     @foreach ($environment as $label => $ok)
                         <div class="d-flex align-items-start py-1 fs-7">
-                            <i class="ki-outline {{ $ok ? 'ki-check-circle text-success' : 'ki-information-5 text-warning' }} fs-4 me-2 mt-1"></i>
+                            <i class="{{ $ok ? 'fa-solid fa-circle-check text-success' : 'fa-solid fa-circle-exclamation text-warning' }} fs-4 me-2 mt-1" aria-hidden="true"></i>
                             <span>{{ $label }}</span>
                         </div>
                     @endforeach

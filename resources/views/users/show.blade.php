@@ -49,7 +49,7 @@
                         <div class="row g-2">
                             <div class="col-6">
                                 <div class="text-center p-2 rounded {{ $user->isAdmin() ? 'bg-success bg-opacity-10' : 'bg-light' }}">
-                                    <i class="fas fa-shield-alt fa-lg mb-1 text-{{ $user->isAdmin() ? 'success' : 'muted' }}"></i>
+                                    <i class="fa-solid fa-shield-halved fa-lg mb-1 text-{{ $user->isAdmin() ? 'success' : 'muted' }}"></i>
                                     <div class="small fw-medium text-{{ $user->isAdmin() ? 'success' : 'muted' }}">
                                         {{ $user->isAdmin() ? 'Admin' : 'User' }}
                                     </div>
@@ -57,7 +57,7 @@
                             </div>
                             <div class="col-6">
                                 <div class="text-center p-2 rounded {{ $user->can_access_admin_panel ? 'bg-info bg-opacity-10' : 'bg-light' }}">
-                                    <i class="fas fa-cog fa-lg mb-1 text-{{ $user->can_access_admin_panel ? 'info' : 'muted' }}"></i>
+                                    <i class="fa-solid fa-gear fa-lg mb-1 text-{{ $user->can_access_admin_panel ? 'info' : 'muted' }}"></i>
                                     <div class="small fw-medium text-{{ $user->can_access_admin_panel ? 'info' : 'muted' }}">
                                         {{ $user->can_access_admin_panel ? 'Panel' : 'No Panel' }}
                                     </div>

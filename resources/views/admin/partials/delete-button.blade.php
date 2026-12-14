@@ -7,7 +7,7 @@
         @if (isset($text))
             {{ $text }}
         @else
-            <i class="fas fa-trash-alt"></i>
+            <i class="fa-solid fa-trash-can"></i>
         @endif
     </button>
 </form>

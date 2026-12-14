@@ -32,7 +32,7 @@ class OrderController extends Controller
                 ->editColumn('amount_cents', fn (Order $order) => e($order->formattedAmount()) . ($order->refunded_amount_cents > 0 ? '<div class="text-danger fs-7">−' . e(money($order->refunded_amount_cents, $order->currency)) . '</div>' : ''))
                 ->editColumn('status', fn (Order $order) => $order->statusBadge())
                 ->editColumn('purchased_at', fn (Order $order) => $order->purchased_at->format('d M Y H:i'))
-                ->addColumn('action', fn (Order $order) => '<a href="' . route('orders.show', $order) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-eye"></i></a>')
+                ->addColumn('action', fn (Order $order) => '<a href="' . route('orders.show', $order) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-eye"></i></a>')
                 ->filterColumn('customer', fn ($query, $keyword) => $query->whereHas('customer', fn ($c) => $c->where('email', 'like', "%{$keyword}%")))
                 ->rawColumns(['reference', 'customer', 'amount_cents', 'status', 'action'])
                 ->make(true);

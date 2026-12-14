@@ -11,7 +11,7 @@
 
 @section('content')
     <div class="alert alert-info d-flex align-items-center">
-        <i class="ki-outline ki-information-2 fs-2x me-3"></i>
+        <i class="fa-solid fa-circle-info fs-2x me-3" aria-hidden="true"></i>
         <div>Gumroad applies discounts at checkout. Create the <strong>same code</strong> in Gumroad (Checkout → Discounts) for every discount here. LamLab validates codes, shows discounted prices and links buyers to Gumroad with the code applied.</div>
     </div>
     <div class="card">
@@ -35,7 +35,7 @@
                                     @endif
                                 </td>
                                 <td class="text-end text-nowrap">
-                                    <a href="{{ route('discounts.edit', $discount) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('discounts.edit', $discount) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('discounts.destroy', $discount)])
                                 </td>
                             </tr>

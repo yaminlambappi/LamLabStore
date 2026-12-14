@@ -64,7 +64,7 @@
                                         <a href="#" class="btn btn-light-primary btn-icon btn-sm me-2"
                                             data-bs-toggle="modal"
                                             data-bs-target="#update_menu_modal_{{ $permission->id }}"><i
-                                                class="fas fa-pen"></i></a>
+                                                class="fa-solid fa-pen"></i></a>
 
                                         <button type="button" class="btn btn-sm btn-light-danger btn-icon"
                                             onclick="confirmDelete('permDelete{{ $permission->id }}')">
@@ -109,7 +109,7 @@
 
                                         <a href="{{ route('permissions.sync-controller-permissions', ['permission'=> $permission->id]) }}"  class="btn btn-light-info btn-icon btn-sm"
                                             data-bs-toggle="tooltip" data-bs-placement="top" title="Sync this controller permissions">
-                                            <i class="fas fa-sync" onclick="return confirm('Are you sure want to sync this controller permissions?')"></i>
+                                            <i class="fa-solid fa-arrows-rotate" onclick="return confirm('Are you sure want to sync this controller permissions?')"></i>
                                         </a>
                                     </td>
                                 </tr>

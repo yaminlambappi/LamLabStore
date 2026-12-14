@@ -1,8 +1,7 @@
 @props(['show_validations'=> true])
 @if (isset($message))
     <div class="alert alert-{{ isset($class) ? $class : 'success' }} alert-dismissible d-flex align-items-center p-5">
-        <i class="ki-outline ki-shield-tick fs-2hx text-success me-4"><span class="path1"></span><span
-                class="path2"></span></i>
+        <i class="fa-solid fa-shield-check fs-2hx text-success me-4" aria-hidden="true"></i>
         <div class="d-flex flex-column">
             <h4 class="mb-1 text-dark">{{ isset($type) ? ucfirst($type) : 'Info' }}!!</h4>
 
@@ -21,7 +20,7 @@
 @elseif ($errors->any() && $show_validations)
     <div class="alert alert-danger alert-dismissible d-flex align-items-center p-5">
         <!--begin::Icon-->
-        <i class="ki-outline ki-information-5 text-danger fs-2hx me-4"></i>
+        <i class="fa-solid fa-circle-exclamation text-danger fs-2hx me-4" aria-hidden="true"></i>
         <!--end::Icon-->
         <!--begin::Wrapper-->
         <div class="d-flex flex-column">

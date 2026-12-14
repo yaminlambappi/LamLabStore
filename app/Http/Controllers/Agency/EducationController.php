@@ -17,7 +17,7 @@ class EducationController extends Controller
                 ->addColumn('education', fn (Education $item) => '<a href="' . route('educations.edit', $item) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($item->degree) . '</a><div class="text-muted fs-7">' . e($item->institution) . '</div>')
                 ->editColumn('period', fn (Education $item) => e($item->period ?: '—'))
                 ->addColumn('status', fn (Education $item) => $item->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
-                ->addColumn('action', fn (Education $item) => '<a href="' . route('educations.edit', $item) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (Education $item) => '<a href="' . route('educations.edit', $item) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('education', fn ($query, $keyword) => $query->where(fn ($q) => $q->where('degree', 'like', "%{$keyword}%")->orWhere('institution', 'like', "%{$keyword}%")))
                 ->orderColumn('education', 'degree $1')
                 ->rawColumns(['education', 'status', 'action'])

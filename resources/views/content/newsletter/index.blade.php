@@ -6,7 +6,7 @@
 @endphp
 
 @section('actions')
-    <a href="{{ route('newsletter-subscribers.export') }}" class="btn btn-sm btn-light-primary"><i class="fas fa-file-csv me-1"></i> Export confirmed</a>
+    <a href="{{ route('newsletter-subscribers.export') }}" class="btn btn-sm btn-light-primary"><i class="fa-solid fa-file-csv me-1"></i> Export confirmed</a>
 @endsection
 
 @section('content')

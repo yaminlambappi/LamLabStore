@@ -21,7 +21,7 @@
                         'GUMROAD_SELLER_ID' => [filled($config['seller_id']), 'Rejects pings for any other Gumroad account.'],
                     ] as $key => [$ok, $help])
                         <div class="d-flex align-items-start py-2">
-                            <i class="ki-outline {{ $ok ? 'ki-check-circle text-success' : 'ki-cross-circle text-danger' }} fs-2 me-3"></i>
+                            <i class="{{ $ok ? 'fa-solid fa-circle-check text-success' : 'fa-solid fa-circle-xmark text-danger' }} fs-2 me-3" aria-hidden="true"></i>
                             <div><code>{{ $key }}</code> <span class="text-muted">{{ $ok ? 'configured' : 'not set' }}</span><div class="text-muted fs-7">{{ $help }}</div></div>
                         </div>
                     @endforeach

@@ -44,8 +44,8 @@ class ProductController extends Controller
                     ? '<span class="badge badge-light-success">Mapped</span>'
                     : '<span class="badge badge-light-warning">Not mapped</span>')
                 ->editColumn('updated_at', fn (Product $product) => $product->updated_at?->format('d M Y'))
-                ->addColumn('action', fn (Product $product) => '<a href="' . route('products.show', $product) . '" class="btn btn-light-info btn-icon btn-sm me-2" title="Manage"><i class="fas fa-folder-open"></i></a>'
-                    . '<a href="' . route('products.edit', $product) . '" class="btn btn-light-primary btn-icon btn-sm" title="Edit"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (Product $product) => '<a href="' . route('products.show', $product) . '" class="btn btn-light-info btn-icon btn-sm me-2" title="Manage"><i class="fa-solid fa-folder-open"></i></a>'
+                    . '<a href="' . route('products.edit', $product) . '" class="btn btn-light-primary btn-icon btn-sm" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('product', fn ($query, $keyword) => $query->where('name', 'like', "%{$keyword}%"))
                 ->orderColumn('product', 'name $1')
                 ->rawColumns(['product', 'status', 'price', 'gumroad', 'action'])

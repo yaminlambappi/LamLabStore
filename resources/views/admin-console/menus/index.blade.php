@@ -35,7 +35,7 @@
                             <td>
                                 <span class="d-flex align-items-center">
                                     @if ($menu->menu_icon)
-                                    <i class="ki-outline ki-{{ $menu->menu_icon }} fs-3"></i> &nbsp;
+                                    <i class="{{ \App\Support\FontAwesome::menu($menu->menu_icon) }} fs-3" aria-hidden="true"></i> &nbsp;
                                     @endif
                                     {{ $menu->menu_icon ?? '-' }}
                                 </span>
@@ -44,7 +44,7 @@
                             <td>{!! $menu->status !!}</td>
                             <td>
                                 <a href="#" class="btn btn-light-primary btn-icon btn-sm me-2" data-bs-toggle="modal"
-                                    data-bs-target="#update_menu_modal_{{ $menu->id }}"><i class="fas fa-pen"></i></a>
+                                    data-bs-target="#update_menu_modal_{{ $menu->id }}"><i class="fa-solid fa-pen"></i></a>
 
                                 <button type="button" class="btn btn-sm btn-light-danger btn-icon"
                                     onclick="confirmDelete('menuDelete{{ $menu->id }}')">

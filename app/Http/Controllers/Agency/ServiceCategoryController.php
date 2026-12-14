@@ -22,7 +22,7 @@ class ServiceCategoryController extends Controller
                 ->addColumn('category', fn (ServiceCategory $category) => '<a href="' . route('service-categories.edit', $category) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($category->name) . '</a>')
                 ->addColumn('services_count', fn (ServiceCategory $category) => (string) $category->services_count)
                 ->addColumn('status', fn (ServiceCategory $category) => $category->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
-                ->addColumn('action', fn (ServiceCategory $category) => '<a href="' . route('service-categories.edit', $category) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (ServiceCategory $category) => '<a href="' . route('service-categories.edit', $category) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('category', fn ($query, $keyword) => $query->where('name', 'like', "%{$keyword}%"))
                 ->orderColumn('category', 'name $1')
                 ->rawColumns(['category', 'status', 'action'])

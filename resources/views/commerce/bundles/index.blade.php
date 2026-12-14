@@ -26,9 +26,9 @@
                                 <td>{!! $bundle->gumroad_url ? '<span class="badge badge-light-success">Mapped</span>' : '<span class="badge badge-light-warning">Not mapped</span>' !!}</td>
                                 <td class="text-end text-nowrap">
                                     @if ($bundle->isPublished())
-                                        <a href="{{ $bundle->url() }}" target="_blank" rel="noopener" class="btn btn-light btn-icon btn-sm" title="View"><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="{{ $bundle->url() }}" target="_blank" rel="noopener" class="btn btn-light btn-icon btn-sm" title="View"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                                     @endif
-                                    <a href="{{ route('bundles.edit', $bundle) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('bundles.edit', $bundle) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('bundles.destroy', $bundle), 'confirm' => 'Delete this bundle? Bundles with orders are archived instead.'])
                                 </td>
                             </tr>

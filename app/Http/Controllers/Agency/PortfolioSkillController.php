@@ -17,7 +17,7 @@ class PortfolioSkillController extends Controller
                 ->addColumn('skill', fn (PortfolioSkill $skill) => '<a href="' . route('portfolio-skills.edit', $skill) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($skill->name) . '</a><div class="text-muted fs-7">' . e($skill->category) . '</div>')
                 ->editColumn('proficiency_label', fn (PortfolioSkill $skill) => e($skill->proficiency_label ?: '—'))
                 ->addColumn('status', fn (PortfolioSkill $skill) => $skill->is_visible ? '<span class="badge badge-light-success">Visible</span>' : '<span class="badge badge-light-secondary">Hidden</span>')
-                ->addColumn('action', fn (PortfolioSkill $skill) => '<a href="' . route('portfolio-skills.edit', $skill) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (PortfolioSkill $skill) => '<a href="' . route('portfolio-skills.edit', $skill) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('skill', fn ($query, $keyword) => $query->where(fn ($q) => $q->where('name', 'like', "%{$keyword}%")->orWhere('category', 'like', "%{$keyword}%")))
                 ->orderColumn('skill', 'name $1')
                 ->rawColumns(['skill', 'status', 'action'])

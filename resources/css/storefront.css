@@ -232,4 +232,10 @@
         opacity: .6;
         pointer-events: none;
     }
+
+    .storefront-icon i {
+        font-size: .95em;
+        line-height: 1;
+        width: 1em;
+    }
 }

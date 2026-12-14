@@ -29,7 +29,7 @@ class EnquiryController extends Controller
                 ->editColumn('type', fn (ContactEnquiry $enquiry) => e(ContactEnquiry::TYPES[$enquiry->type] ?? $enquiry->type))
                 ->editColumn('status', fn (ContactEnquiry $enquiry) => $enquiry->statusBadge())
                 ->editColumn('created_at', fn (ContactEnquiry $enquiry) => $enquiry->created_at?->format('d M Y H:i'))
-                ->addColumn('action', fn (ContactEnquiry $enquiry) => '<a href="' . route('enquiries.show', $enquiry) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-eye"></i></a>')
+                ->addColumn('action', fn (ContactEnquiry $enquiry) => '<a href="' . route('enquiries.show', $enquiry) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-eye"></i></a>')
                 ->filterColumn('subject', fn ($query, $keyword) => $query->where(fn ($q) => $q->where('subject', 'like', "%{$keyword}%")->orWhere('email', 'like', "%{$keyword}%")->orWhere('name', 'like', "%{$keyword}%")))
                 ->rawColumns(['subject', 'status', 'action'])
                 ->make(true);

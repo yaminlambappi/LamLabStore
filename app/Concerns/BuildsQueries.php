@@ -39,7 +39,7 @@ trait BuildsQueries
 
     public function editButton($url)
     {
-        return '<a href="' . $url . '" class="btn btn-light-primary btn-icon btn-sm me-2" title="Edit"><i class="fas fa-edit"></i></a>';
+        return '<a href="' . $url . '" class="btn btn-light-primary btn-icon btn-sm me-2" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>';
     }
 
     public function deleteButton($url)
@@ -47,7 +47,7 @@ trait BuildsQueries
         $formId = 'destroy-form-' . $this->id;
 
         return "<a class='btn btn-light-danger btn-icon btn-sm me-2' title='Delete' href='#'
-                onclick='event.preventDefault(); confirmDelete(`{$formId}`);'><i class='fas fa-trash-alt'></i>
+                onclick='event.preventDefault(); confirmDelete(`{$formId}`);'><i class='fa-solid fa-trash-can'></i>
             </a>
 
             <form id='{$formId}' action='" . $url . "' method='POST' class='d-none'>

@@ -23,7 +23,7 @@ class StudioOfferController extends Controller
                 ->addColumn('offer', fn (StudioOffer $offer) => '<a href="' . route('offers.edit', $offer) . '" class="fw-bold text-gray-900 text-hover-primary">' . e($offer->title) . '</a><div class="text-muted fs-7">' . e($offer->slug) . '</div>')
                 ->addColumn('packages', fn (StudioOffer $offer) => (string) $offer->tiers_count)
                 ->addColumn('status', fn (StudioOffer $offer) => $offer->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Draft</span>')
-                ->addColumn('action', fn (StudioOffer $offer) => '<a href="' . route('offers.edit', $offer) . '" class="btn btn-light-primary btn-icon btn-sm" aria-label="Edit ' . e($offer->title) . '"><i class="fas fa-edit"></i></a>')
+                ->addColumn('action', fn (StudioOffer $offer) => '<a href="' . route('offers.edit', $offer) . '" class="btn btn-light-primary btn-icon btn-sm" aria-label="Edit ' . e($offer->title) . '"><i class="fa-solid fa-pen-to-square"></i></a>')
                 ->filterColumn('offer', fn ($query, $keyword) => $query->where(fn ($query) => $query->where('title', 'like', "%{$keyword}%")->orWhere('slug', 'like', "%{$keyword}%")))
                 ->orderColumn('offer', 'title $1')
                 ->rawColumns(['offer', 'status', 'action'])

@@ -27,7 +27,7 @@
                                 </td>
                                 <td>{{ $collection->sort_order }}</td>
                                 <td class="text-end text-nowrap">
-                                    <a href="{{ route('collections.edit', $collection) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('collections.edit', $collection) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('collections.destroy', $collection)])
                                 </td>
                             </tr>

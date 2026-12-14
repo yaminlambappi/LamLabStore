@@ -31,7 +31,7 @@ class CustomerController extends Controller
                     ? '<span class="badge badge-light-danger">Blocked</span>'
                     : '<span class="badge badge-light-success">Active</span>')
                 ->editColumn('last_purchase_at', fn (Customer $customer) => $customer->last_purchase_at?->format('d M Y') ?? '—')
-                ->addColumn('action', fn (Customer $customer) => '<a href="' . route('customers.show', $customer) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-eye"></i></a>')
+                ->addColumn('action', fn (Customer $customer) => '<a href="' . route('customers.show', $customer) . '" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-eye"></i></a>')
                 ->filterColumn('email', fn ($query, $keyword) => $query->search($keyword))
                 ->rawColumns(['email', 'status', 'action'])
                 ->make(true);

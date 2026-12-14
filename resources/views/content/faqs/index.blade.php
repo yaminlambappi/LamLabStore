@@ -24,7 +24,7 @@
                                 <td>{{ $faq->sort_order }}</td>
                                 <td>{!! $faq->is_published ? '<span class="badge badge-light-success">Published</span>' : '<span class="badge badge-light-secondary">Hidden</span>' !!}</td>
                                 <td class="text-end text-nowrap">
-                                    <a href="{{ route('faqs.edit', $faq) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('faqs.edit', $faq) }}" class="btn btn-light-primary btn-icon btn-sm"><i class="fa-solid fa-pen-to-square"></i></a>
                                     @include('admin.partials.delete-button', ['action' => route('faqs.destroy', $faq)])
                                 </td>
                             </tr>

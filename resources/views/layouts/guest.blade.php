@@ -6,7 +6,9 @@
     <meta name="robots" content="noindex">
     <title>@yield('title') | {{ config('app.name') }}</title>
     <link rel="icon" href="{{ \App\Settings\GeneralSettings::faviconUrl() }}">
+    @include('partials.fontawesome')
     @vite('resources/css/access.css')
+
 </head>
 <body class="studio-access">
     <header class="access-header">

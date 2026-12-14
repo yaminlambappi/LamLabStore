@@ -128,8 +128,8 @@
                                 <td>{{ number_format($asset->download_count) }}</td>
                                 <td>{!! $asset->is_active ? '<span class="badge badge-light-success">Available</span>' : '<span class="badge badge-light-secondary">Hidden</span>' !!}</td>
                                 <td class="text-end text-nowrap">
-                                    <a href="{{ route('product-assets.download', [$product, $asset]) }}" class="btn btn-light btn-icon btn-sm" title="Download"><i class="fas fa-download"></i></a>
-                                    <button type="button" class="btn btn-light-primary btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#asset_modal_{{ $asset->id }}" title="Edit or replace"><i class="fas fa-edit"></i></button>
+                                    <a href="{{ route('product-assets.download', [$product, $asset]) }}" class="btn btn-light btn-icon btn-sm" title="Download"><i class="fa-solid fa-download"></i></a>
+                                    <button type="button" class="btn btn-light-primary btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#asset_modal_{{ $asset->id }}" title="Edit or replace"><i class="fa-solid fa-pen-to-square"></i></button>
                                     @include('admin.partials.delete-button', ['action' => route('product-assets.destroy', [$product, $asset]), 'confirm' => 'Delete this file? Customers will no longer be able to download it.'])
 
                                     <x-modal id="asset_modal_{{ $asset->id }}" title="Edit file">
