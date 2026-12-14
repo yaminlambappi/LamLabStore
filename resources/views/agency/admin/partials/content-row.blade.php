@@ -3,10 +3,24 @@
         @foreach ($fields as $field)
             @php
                 $name = "page_sections[$section][$index][$field]";
+                $imageField = in_array($field, \App\Models\StudioSetting::SECTION_IMAGE_FIELDS[$section] ?? [], true);
             @endphp
             <label class="col-md-6">
                 {{ Str::headline($field) }}
-                @if ($field === 'orientation')
+                @if ($imageField)
+                    @php
+                        $currentImage = $row[$field] ?? '';
+                        $previewImage = $currentImage === '@studio-film'
+                            ? ($studio->page_copy['studio_film_poster'] ?? '')
+                            : $currentImage;
+                    @endphp
+                    @if (filled($previewImage))
+                        <img class="d-block img-thumbnail mb-2" src="{{ url($previewImage) }}" alt="" style="max-height: 8rem; max-width: 100%">
+                    @endif
+                    <input type="hidden" name="{{ $name }}" value="{{ $currentImage }}">
+                    <input class="form-control" type="file" name="page_section_uploads[{{ $section }}][{{ $index }}][{{ $field }}]" accept=".jpg,.jpeg,.png,.webp">
+                    @include('admin.partials.field-error', ['name' => "page_section_uploads.$section.$index.$field"])
+                @elseif ($field === 'orientation')
                     <select class="form-select" name="{{ $name }}">
                         @foreach (['landscape' => 'Landscape', 'portrait' => 'Portrait'] as $value => $label)
                             <option value="{{ $value }}" @selected(($row[$field] ?? null) === $value)>{{ $label }}</option>

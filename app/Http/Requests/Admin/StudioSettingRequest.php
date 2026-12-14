@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Models\StudioSetting;
 use App\Services\Content\StorefrontContent;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -30,8 +31,10 @@ class StudioSettingRequest extends FormRequest
             'assistant_knowledge' => ['sometimes', 'array:' . implode(',', array_keys(StudioSetting::KNOWLEDGE_FIELDS))],
             'assistant_knowledge.*' => ['nullable', 'string', 'max:6000'],
             'page_copy' => ['sometimes', 'array:' . implode(',', $copyFields)],
+            'page_copy_uploads' => ['sometimes', 'array:' . implode(',', StudioSetting::PAGE_COPY_IMAGE_FIELDS)],
             'page_sections_present' => ['sometimes', 'boolean'],
             'page_sections' => ['sometimes', 'array:' . implode(',', array_keys(StudioSetting::SECTION_FIELDS))],
+            'page_section_uploads' => ['sometimes', 'array:' . implode(',', array_keys(StudioSetting::SECTION_IMAGE_FIELDS))],
             'founding_spots_remaining' => ['sometimes', 'nullable', 'integer', 'min:0', 'max:255'],
             'hero_video' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:36864'],
             'reset_hero_video' => ['sometimes', 'boolean'],
@@ -66,19 +69,30 @@ class StudioSettingRequest extends FormRequest
             $fieldRules = ['sometimes', 'nullable', 'string', 'max:1500'];
             $rules['page_copy.' . $key] = in_array($key, $urlFields, true) ? [...$fieldRules, $url] : $fieldRules;
         }
+        foreach (StudioSetting::PAGE_COPY_IMAGE_FIELDS as $field) {
+            $rules['page_copy_uploads.' . $field] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'];
+        }
+        foreach (StudioSetting::SECTION_IMAGE_FIELDS as $section => $fields) {
+            $rules['page_section_uploads.' . $section] = ['sometimes', 'array'];
+            $rules['page_section_uploads.' . $section . '.*'] = ['array:' . implode(',', $fields)];
+            foreach ($fields as $field) {
+                $rules['page_section_uploads.' . $section . '.*.' . $field] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:8192'];
+            }
+        }
 
         foreach (StudioSetting::SECTION_FIELDS as $section => $fields) {
             $path = 'page_sections.' . $section;
             $rules[$path] = ['sometimes', 'array', 'max:30'];
             $rules[$path . '.*'] = ['array:' . implode(',', $fields)];
             foreach ($fields as $field) {
-                $optional = in_array($field, ['caption', 'captions', 'offer'], true)
+                $imageField = in_array($field, StudioSetting::SECTION_IMAGE_FIELDS[$section] ?? [], true);
+                $optional = $imageField || in_array($field, ['caption', 'captions', 'offer'], true)
                     || ($section === 'fan' && $field === 'url')
                     || ($section === 'start_here' && $field === 'image');
                 $fieldRules = [$optional ? 'nullable' : 'required', 'string', 'max:1500'];
-                if ($field === 'image') {
+                if ($imageField) {
                     $fieldRules[] = function (string $attribute, mixed $value, \Closure $fail) use ($url): void {
-                        if ($value !== '@studio-film') {
+                        if (filled($value) && $value !== '@studio-film') {
                             $url($attribute, $value, $fail);
                         }
                     };
@@ -94,6 +108,40 @@ class StudioSettingRequest extends FormRequest
         }
 
         return $rules;
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator): void {
+            $sections = $this->input('page_sections', []);
+            if (! is_array($sections)) {
+                return;
+            }
+
+            foreach (StudioSetting::SECTION_IMAGE_FIELDS as $section => $fields) {
+                $items = $sections[$section] ?? [];
+                if (! is_array($items)) {
+                    continue;
+                }
+
+                foreach ($items as $index => $item) {
+                    if (! is_array($item)) {
+                        continue;
+                    }
+
+                    foreach ($fields as $field) {
+                        $optional = $section === 'start_here' && $field === 'image';
+                        if (! $optional && blank($item[$field] ?? null)
+                            && ! $this->hasFile("page_section_uploads.{$section}.{$index}.{$field}")) {
+                            $validator->errors()->add(
+                                "page_sections.{$section}.{$index}.{$field}",
+                                'Upload an image for this item.',
+                            );
+                        }
+                    }
+                }
+            }
+        });
     }
 
     public function payload(): array

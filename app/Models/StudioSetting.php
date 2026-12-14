@@ -29,6 +29,15 @@ class StudioSetting extends Model
         'demos' => ['title', 'description', 'category', 'offer', 'duration', 'orientation', 'video', 'poster', 'captions'],
     ];
 
+    public const PAGE_COPY_IMAGE_FIELDS = ['studio_film_poster', 'services_directory_image'];
+
+    public const SECTION_IMAGE_FIELDS = [
+        'start_here' => ['image'],
+        'fan' => ['image'],
+        'menu_images' => ['image'],
+        'demos' => ['poster'],
+    ];
+
     protected $fillable = [
         'assistant_knowledge', 'hero_video_path', 'page_copy', 'page_sections', 'hero_eyebrow', 'hero_title', 'hero_body', 'intro', 'why_items', 'process_steps',
         'cta_title', 'cta_body', 'cta_label',
