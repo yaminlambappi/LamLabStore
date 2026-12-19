@@ -30,6 +30,16 @@ class OfferCatalog
         return $package['name'] . (isset($package['format']) ? ', ' . $package['format'] : '');
     }
 
+    public static function paymentTerms(array $packages, string $terms): string
+    {
+        if (isset($packages['fix-single']) || isset($packages['mkt-fix-single'])) {
+            return $terms;
+        }
+
+        // Remove only the bundled exception, preserving any custom policy text.
+        return str_replace(' The single-issue rescue sprint is different: you pay after you see the fix working.', '', $terms);
+    }
+
     public static function price(array $package): string
     {
         if (filled($package['price_label'] ?? null)) {

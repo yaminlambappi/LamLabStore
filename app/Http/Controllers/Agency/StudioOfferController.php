@@ -86,6 +86,9 @@ class StudioOfferController extends Controller
                 $offer->fill(Arr::except($data, [...CatalogMedia::FORM_FIELDS, 'media', 'remove_media', 'tiers']));
                 $offer->features = array_values(array_filter(array_map('trim', preg_split('/\R/', $data['features']))));
                 $offer->faqs = array_values($data['faqs'] ?? []);
+                if ($request->has('chat_examples_present') || isset($data['chat_examples'])) {
+                    $offer->chat_examples = array_values($data['chat_examples'] ?? []);
+                }
                 $offer->steps = array_values($data['steps']);
                 $offer->is_published = $request->boolean('is_published');
                 $offer->media_gallery = $items;

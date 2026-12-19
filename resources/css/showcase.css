@@ -1,3 +1,4 @@
+@import './offer-detail.css';
 [data-gallery]:not([data-ready]) [data-gallery-track] { display: block; }
 [data-gallery]:not([data-ready]) [data-gallery-slide] + [data-gallery-slide] { border-top: 1px solid var(--rule-strong); }
 
@@ -946,10 +947,6 @@ html { scroll-padding-top: 4.8rem; }
 .offer-detail-hero .catalog-specimen::after { content: none; }
 .offer-detail-hero .offer-frame { min-width: 0; overflow: hidden; }
 .offer-detail-hero .offer-frame img { mix-blend-mode: lighten; }
-.offer-detail .method-track { gap: 1px; background-color: var(--rule-strong); }
-.offer-detail .method-track li { border-radius: 0; }
-.offer-detail .offer-prices { border-inline: 0; font-variant-numeric: tabular-nums; }
-.offer-detail .offer-prices td:nth-child(2) { color: var(--lime); font-weight: 700; }
 
 /* The services index follows the dark, oversized On Track composition. */
 .track-opener, .track-stats { isolation: isolate; background: var(--reference-black); }

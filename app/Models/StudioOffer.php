@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class StudioOffer extends Model
 {
     protected $fillable = [
-        'service_id', 'slug', 'title', 'summary', 'audience', 'exclusions', 'features', 'steps', 'faqs',
+        'service_id', 'slug', 'title', 'summary', 'audience', 'exclusions', 'features', 'steps', 'faqs', 'chat_examples',
         'demo_category', 'artwork', 'media_path', 'media_type', 'media_alt', 'media_gallery',
         'show_in_gallery', 'clip_duration', 'orientation', 'is_published', 'sort_order',
         'problem', 'stakes', 'outcome', 'email_subject', 'email_preview', 'email_body',
@@ -19,7 +19,7 @@ class StudioOffer extends Model
 
     protected function casts(): array
     {
-        return ['features' => 'array', 'steps' => 'array', 'faqs' => 'array', 'media_gallery' => 'array', 'is_published' => 'boolean', 'show_in_gallery' => 'boolean'];
+        return ['features' => 'array', 'steps' => 'array', 'faqs' => 'array', 'chat_examples' => 'array', 'media_gallery' => 'array', 'is_published' => 'boolean', 'show_in_gallery' => 'boolean'];
     }
 
     public function service(): BelongsTo

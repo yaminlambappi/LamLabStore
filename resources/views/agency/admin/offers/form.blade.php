@@ -21,6 +21,8 @@
             </select>
         </div>
         <label class="d-block mb-4">Deliverables, one per line<textarea class="form-control" name="features" required>{{ old('features',implode("\n",$offer->features ?? [])) }}</textarea></label>
+        <label class="d-block mb-4">Expected outcome (optional)<textarea class="form-control" name="outcome" maxlength="1000">{{ old('outcome', $offer->outcome) }}</textarea></label>
+        <input type="hidden" name="chat_examples_present" value="1">
         <fieldset class="border rounded p-4 my-4">
             <legend class="fs-6">Email campaign copy</legend>
             <label class="d-block mb-3">Subject<input class="form-control" name="email_subject" value="{{ old('email_subject', $offer->email_subject) }}" maxlength="180"></label>
@@ -50,12 +52,13 @@
             <select class="form-select select2" id="orientation" name="orientation">@foreach(['landscape','portrait'] as $orientation)<option @selected(old('orientation',$offer->orientation)===$orientation)>{{ $orientation }}</option>@endforeach</select>
         </fieldset>
         @foreach([
-            'tiers'=>['Package',['name'=>'Package name','format'=>'Format (optional)','summary'=>'Outcome','price'=>'Price in USD','monthly'=>'Monthly USD (optional)','from'=>'Starting price','delivery'=>'Delivery time'], $offer->exists ? $offer->tiers->toArray() : [[]]],
-            'steps'=>['Step',['title'=>'Title','body'=>'What happens'], $offer->steps ?? [[]]],
+            'tiers'=>['Package',['name'=>'Package name','format'=>'Format (optional)','summary'=>'Outcome','price'=>'Price in USD','monthly'=>'Monthly USD (optional)','monthly_details'=>'What the monthly fee covers (optional)','from'=>'Starting price','delivery'=>'Delivery time'], $offer->exists ? $offer->tiers->toArray() : [[]]],
+            'steps'=>['Step',['title'=>'Title','body'=>'What happens','timeframe'=>'Timing (optional)'], $offer->steps ?? [[]]],
+            'chat_examples'=>['Example',['q'=>'Visitor question','a'=>'Sample assistant reply'], old('chat_examples_present') ? [] : ($offer->chat_examples ?? [])],
             'faqs'=>['Question',['q'=>'Question','a'=>'Answer'], $offer->faqs ?? []],
         ] as $group=>[$label,$fields,$rows])
             <section class="mb-6" data-group>
-                <h2>{{ ['tiers'=>'Pricing packages','steps'=>'Process','faqs'=>'Questions'][$group] }}</h2>
+                <h2>{{ ['tiers'=>'Pricing packages','steps'=>'Process','chat_examples'=>'Chat preview (optional, up to 6 examples)','faqs'=>'Questions'][$group] }}</h2>
                 <div data-rows>@foreach(old($group,$rows) as $index=>$row)
                     @include('agency.admin.offers.row')
                 @endforeach</div>

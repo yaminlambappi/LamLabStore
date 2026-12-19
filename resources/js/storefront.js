@@ -219,6 +219,17 @@ onReady(() => {
     mountStudioFans();
     mountProcessMap();
 
+    document.querySelectorAll('.offer-demo').forEach(demo => {
+        const replies = demo.querySelectorAll('.demo-reply');
+        const showReply = () => {
+            const selected = demo.querySelector('input:checked')?.getAttribute('aria-controls');
+            replies.forEach(reply => { reply.hidden = reply.id !== selected; });
+        };
+        demo.querySelector('.demo-prompts').hidden = false;
+        demo.addEventListener('change', showReply);
+        showReply();
+    });
+
     document.querySelectorAll('[data-gallery]').forEach(mountGallery);
 
     // Prevent double submits and show a busy label on submit buttons.

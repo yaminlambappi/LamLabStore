@@ -1,21 +1,6 @@
 #offers .lane {
     grid-template-columns: 3rem minmax(0, 1.3fr) minmax(0, 1fr) auto;
 }
-.offer-detail .method-track .lane-symbol {
-    display: block;
-    margin-bottom: 1rem;
-}
-.offer-prices {
-    width: 100%;
-    margin-block: 2rem;
-    border-collapse: collapse;
-}
-.offer-prices :is(th, td) {
-    padding: 1rem .5rem;
-    text-align: start;
-    vertical-align: top;
-    border-bottom: 1px solid var(--rule);
-}
 .offer-booking {
     display: none;
 }
@@ -587,7 +572,18 @@ html.js .scene :is(.reason-list,.method-track) li h3 { opacity: 1; }
 .agent-panel small { padding: .3rem .9rem .7rem; }
 [data-agent-status]:not(:empty) { margin-top: .8rem; }
 @media (max-width: 48rem) {
-    body:has(.offer-booking) .studio-agent { bottom: calc(4.8rem + env(safe-area-inset-bottom)); }
+    body:has(.studio-agent:not([hidden])) .offer-booking { padding-right: 4.75rem; gap: .5rem; }
+    body:has(.offer-booking) .studio-agent { bottom: max(.75rem, env(safe-area-inset-bottom)); }
+    body:has(.offer-booking) .agent-launch { font-size: 0; width: 2.8rem; min-height: 2.8rem; padding: 0; gap: 0; justify-content: center; }
+    body:has(.offer-booking) .agent-launch .agent-mark { display: none; }
+    body:has(.offer-booking) .agent-launch::before {
+        content: '';
+        width: 1.45rem;
+        height: 1.4rem;
+        background: var(--ink-2);
+        clip-path: polygon(0 0, 100% 0, 100% 78%, 43% 78%, 17% 100%, 17% 78%, 0 78%);
+        border-radius: .35rem .35rem 0;
+    }
     body:has(.offer-booking) .agent-panel { max-height: calc(100dvh - 10rem); }
 }
 body:has(.phpdebugbar-minimized) .studio-agent { margin-bottom: 5rem; }

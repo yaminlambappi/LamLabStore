@@ -125,7 +125,7 @@ export function mountStudioAssistant() {
     root.hidden = false;
     let greeted = false;
     try { greeted = localStorage.getItem(greetingKey) === '1'; } catch { /* Keep the greeting available this visit. */ }
-    if (!greeted) setTimeout(() => {
+    if (!greeted && !document.querySelector('.offer-booking')) setTimeout(() => {
         if (!panel.hidden) return;
         try { if (localStorage.getItem(greetingKey)) return; localStorage.setItem(greetingKey, '1'); } catch { /* Optional persistence. */ }
         nudge.hidden = false;

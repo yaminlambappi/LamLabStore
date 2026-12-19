@@ -438,6 +438,11 @@ return [
     'offers' => [
         [
             'slug' => 'website-ai-sales-assistant',
+            'chat_examples' => [
+                ['q' => 'Can I get a quote after hours?', 'a' => 'I can help you get started. What are you looking to build, and when would you like to launch? I’ll pass those details to the team for a quote.'],
+                ['q' => 'Can you match a competitor’s price?', 'a' => 'I can’t approve a discount. Would you like me to send your request to the sales team for review?'],
+                ['q' => 'Can I talk to a person?', 'a' => 'Of course. What’s the best way to reach you? With your permission, I’ll include this conversation so you won’t have to repeat yourself.'],
+            ],
             'service_slug' => 'ai-chat-agent',
             'title' => 'Your Website Deserves an AI Sales Assistant.',
             'summary' => 'Give your site—or your client’s site—an AI sales assistant that answers from approved knowledge, captures leads, and books the next conversation while your team stays focused on delivery.',
@@ -458,8 +463,10 @@ return [
                 ['title' => 'Launch', 'body' => 'Install on the site and train operators on updates.'],
             ],
             'faqs' => [
-                ['q' => 'Is this suitable for agency client sites?', 'a' => 'Yes. Many engagements are delivered through an agency that owns the client relationship.'],
-                ['q' => 'What is included in setup?', 'a' => 'The published chat-agent setup package and optional monthly monitoring when selected.'],
+                ['q' => 'What should I send you first?', 'a' => 'Send your website link, the questions visitors ask most often and the answers your team uses. Flag any topics that should always go to a person.'],
+                ['q' => 'What happens if the assistant can’t answer?', 'a' => 'We set rules for when to hand a conversation to your team. For example, if a visitor asks for a custom price, the assistant can collect the project details and request a quote instead of guessing.'],
+                ['q' => 'Can I check the replies before launch?', 'a' => 'Yes. We review sample conversations with you, including questions about pricing and requests to speak to a person. You can correct the wording and the handoff rules before the assistant goes live.'],
+                ['q' => 'Can I use this on a client’s website?', 'a' => 'Yes. Your agency can manage the client relationship. We agree on the brand voice, approved sources and who receives each inquiry before installation.'],
             ],
             'demo_category' => 'AI',
             'artwork' => 'offer-dialogue.svg',
@@ -472,6 +479,7 @@ return [
             'tiers' => [
                 [
                     'booking_key' => 'mkt-ai-chat-setup',
+                    'monthly_details' => 'Optional monthly care covers hosting, monitoring and small updates to your assistant’s answers. We quote new workflows separately.',
                     'name' => 'AI Chat Agent Setup',
                     'summary' => 'Published setup package for a scoped website assistant.',
                     'price_key' => 'chat_agent_setup',
@@ -503,8 +511,10 @@ return [
                 ['title' => 'Supervise and scale', 'body' => 'Launch with monitoring, then add the next workflow.'],
             ],
             'faqs' => [
-                ['q' => 'Can agencies resell agent builds?', 'a' => 'Yes as a partner engagement. White-label presentation is available when scoped.'],
-                ['q' => 'How do we start?', 'a' => 'Begin with the published automation starting price for a single workflow, or request a custom quote for multi-agent systems.'],
+                ['q' => 'Which task should we automate first?', 'a' => 'Pick a task your team repeats often. For example, turning an inquiry into a draft follow-up gives us a clear starting point, a result to check and a person who can approve it.'],
+                ['q' => 'Who makes the final decision?', 'a' => 'We agree on which steps the agent can complete and which need approval. For a follow-up workflow, the agent could draft a reply and leave sending it to your team.'],
+                ['q' => 'What examples should I bring?', 'a' => 'Show us one typical request, one exception and what a good result looks like for each. Remove private customer details from the examples.'],
+                ['q' => 'Can my agency offer this to clients?', 'a' => 'Yes. We can agree on a white-label arrangement and define who handles approvals, access and ongoing client communication.'],
             ],
             'demo_category' => 'AI',
             'artwork' => 'offer-system.svg',
@@ -547,8 +557,10 @@ return [
                 ['title' => 'Publish', 'body' => 'Deliver finals and included revisions.'],
             ],
             'faqs' => [
-                ['q' => 'Are prices fixed?', 'a' => 'Standard lengths use published fixed package pricing. Broader campaigns are quoted.'],
-                ['q' => 'Can this support retainer clients?', 'a' => 'Yes. Recurring collaboration can be scoped after the first successful delivery.'],
+                ['q' => 'Should I choose 15 or 30 seconds?', 'a' => 'Use 15 seconds for one message and a clear next step. Choose 30 seconds if viewers need to see a problem, a product demonstration and the offer.'],
+                ['q' => 'What should I send with the brief?', 'a' => 'Share your logo, brand guidelines, approved offer wording and where you plan to run the video. Include any product shots or footage you have permission to use.'],
+                ['q' => 'Can I use the cut on several platforms?', 'a' => 'Tell us the placements before production so we can agree on aspect ratios and final files. We quote additional versions outside the agreed package separately.'],
+                ['q' => 'Can you work with my agency on recurring campaigns?', 'a' => 'Yes. After the first delivery we can plan a schedule, review process and scope for future cuts.'],
             ],
             'demo_category' => 'Media',
             'artwork' => 'offer-film.svg',
@@ -597,8 +609,10 @@ return [
                 ['title' => 'Build in increments', 'body' => 'Ship reviewable slices until launch criteria are met.'],
             ],
             'faqs' => [
-                ['q' => 'Is there a fixed app price?', 'a' => 'No. Applications differ. A published starting point covers early scoped work; full platforms are custom quoted.'],
-                ['q' => 'Can an agency bring us in behind the scenes?', 'a' => 'Yes. LamLab often operates as the engineering partner while the agency leads the client.'],
+                ['q' => 'Does the starting price cover the entire app?', 'a' => 'It covers the first agreed piece of work. We quote the full build after we map the workflows, integrations and release requirements with you.'],
+                ['q' => 'How much detail do I need for the first call?', 'a' => 'Describe one person who will use the app, what they need to do and what gets in their way today. A sketch or example of the current process helps.'],
+                ['q' => 'When can I review the product?', 'a' => 'We agree on review points in the written scope. You can try each working increment and give feedback before the next one.'],
+                ['q' => 'Can my agency lead the client relationship?', 'a' => 'Yes. We can work as your engineering partner while your team leads client communication and approvals.'],
             ],
             'demo_category' => 'Software',
             'artwork' => 'offer-page.svg',
@@ -641,8 +655,10 @@ return [
                 ['title' => 'Verify', 'body' => 'Prove the outcome and hand over notes.'],
             ],
             'faqs' => [
-                ['q' => 'How fast can you start?', 'a' => 'As soon as access and reproduction details are available. Single-issue packages are designed for speed.'],
-                ['q' => 'Will you take over an agency client quietly?', 'a' => 'Yes when asked. Communication boundaries are agreed so your client relationship stays intact.'],
+                ['q' => 'Which package fits my issue?', 'a' => 'Choose a single fix for one repeatable failure, such as a form that never submits. Choose a sprint if several problems need to be investigated and addressed in priority order.'],
+                ['q' => 'What should I include in my request?', 'a' => 'Send the affected URL, steps to reproduce the problem, what you expected and what happened instead. Include a redacted screenshot if useful. Keep passwords and access keys out of the form.'],
+                ['q' => 'How will I know the fix works?', 'a' => 'We repeat the steps that caused the failure, show you the result and document what changed. If something still blocks verification, we explain what is missing.'],
+                ['q' => 'Can you work through my agency?', 'a' => 'Yes. We agree on who provides access, who reviews the fix and who communicates with the client before work begins.'],
             ],
             'demo_category' => 'Rescue',
             'artwork' => 'standing-wave.webp',

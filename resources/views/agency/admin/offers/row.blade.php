@@ -8,7 +8,7 @@
                 <input class="form-check-input" type="checkbox" name="{{ $group }}[{{ $index }}][from]" value="1" @checked($row['from'] ?? false)>
             @else
                 <input class="form-control" name="{{ $group }}[{{ $index }}][{{ $key }}]" value="{{ $row[$key] ?? '' }}"
-                    type="{{ in_array($key, ['price','monthly']) ? 'number' : 'text' }}" @if(in_array($key, ['price','monthly'])) min="0" @endif @required(!in_array($key, ['monthly','format']))>
+                    type="{{ in_array($key, ['price','monthly']) ? 'number' : 'text' }}" @if(in_array($key, ['price','monthly'])) min="0" @endif @required(!in_array($key, ['monthly','format','timeframe','monthly_details']))>
             @endif
         </label>
     @endforeach
