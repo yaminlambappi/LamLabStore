@@ -14,6 +14,22 @@ class StudioOfferRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        // An empty repeater submits no inputs. Only clear packages on explicit removal.
+        if ($this->boolean('clear_packages') && $this->missing('tiers')) {
+            $this->merge(['tiers' => []]);
+        }
+    }
+
+    public function messages(): array
+    {
+        return [
+            'tiers.required' => 'Add at least one package to publish this offer.',
+            'tiers.present' => 'The package list is missing. Reload the offer and try again.',
+        ];
+    }
+
     public function rules(): array
     {
         $offer = $this->route('offer');
@@ -38,7 +54,7 @@ class StudioOfferRequest extends FormRequest
             'faqs' => 'nullable|array|max:20',
             'faqs.*.q' => 'required|string|max:200',
             'faqs.*.a' => 'required|string|max:1000',
-            'tiers' => 'required|array|min:1|max:20',
+            'tiers' => [$this->boolean('is_published') ? 'required' : 'present', 'array', 'max:20'],
             'tiers.*.id' => ['nullable', 'integer', 'distinct', Rule::exists('offer_tiers', 'id')->where('studio_offer_id', $offer?->id)],
             'tiers.*.name' => 'required|string|max:150',
             'tiers.*.format' => 'nullable|string|max:60',

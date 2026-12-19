@@ -77,3 +77,37 @@ it('publishes uploaded offer artwork and editable packages throughout the buying
     $this->assertDatabaseMissing('offer_tiers', ['id' => $tier->id]);
     Storage::disk('public')->assertMissing($offer->media_path);
 });
+
+it('removes one package without changing the remaining booking key and saves the last removal as a draft', function () {
+    seedPublishedStorefront();
+    $offer = StudioOffer::where('slug', 'fix-it-fast')->sole();
+    [$first, $second] = $offer->tiers;
+    $form = $offer->only(['slug', 'title', 'summary', 'audience', 'exclusions', 'steps', 'faqs', 'demo_category', 'artwork', 'sort_order']) + [
+        'features' => implode("\n", $offer->features),
+    ];
+    $edit = route('offers.edit', $offer);
+    $update = route('offers.update', $offer);
+    $this->actingAs(superAdmin())->get($edit)->assertOk()->assertSee('name="clear_packages"', false);
+
+    $this->put($update, $form + ['is_published' => 1, 'tiers' => [1 => $second->toArray()]])
+        ->assertSessionHasNoErrors();
+    $this->assertDatabaseMissing('offer_tiers', ['id' => $first->id]);
+    $this->assertDatabaseHas('offer_tiers', ['id' => $second->id, 'booking_key' => $second->booking_key, 'sort_order' => 0]);
+    $this->get('/offers/fix-it-fast')->assertOk()->assertSee($second->booking_key)->assertDontSee($first->booking_key);
+
+    $this->put($update, $form + ['is_published' => 0])->assertSessionHasErrors('tiers');
+    $this->put($update, $form + ['is_published' => 1, 'clear_packages' => 1])->assertSessionHasErrors('tiers');
+    $this->assertDatabaseHas('offer_tiers', ['id' => $second->id]);
+
+    $draft = $form + ['is_published' => 0, 'clear_packages' => 1];
+    $this->from($edit)->put($update, ['title' => ''] + $draft)->assertSessionHasErrors('title');
+    $this->get($edit)->assertOk()->assertDontSee('name="tiers[0][id]"', false);
+    $this->assertDatabaseHas('offer_tiers', ['id' => $second->id]);
+
+    $this->put($update, $draft)->assertSessionHasNoErrors()->assertRedirect($edit);
+    expect($offer->refresh()->is_published)->toBeFalse()->and($offer->tiers)->toBeEmpty();
+    $this->get($edit)->assertOk()->assertDontSee('name="tiers[0][id]"', false);
+    $this->get('/offers/fix-it-fast')->assertNotFound();
+    $this->get('/start')->assertDontSee($second->booking_key);
+    $this->get('/offers/starter-stack')->assertOk();
+});

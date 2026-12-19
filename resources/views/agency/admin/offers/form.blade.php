@@ -52,13 +52,20 @@
             <select class="form-select select2" id="orientation" name="orientation">@foreach(['landscape','portrait'] as $orientation)<option @selected(old('orientation',$offer->orientation)===$orientation)>{{ $orientation }}</option>@endforeach</select>
         </fieldset>
         @foreach([
-            'tiers'=>['Package',['name'=>'Package name','format'=>'Format (optional)','summary'=>'Outcome','price'=>'Price in USD','monthly'=>'Monthly USD (optional)','monthly_details'=>'What the monthly fee covers (optional)','from'=>'Starting price','delivery'=>'Delivery time'], $offer->exists ? $offer->tiers->toArray() : [[]]],
+            'tiers'=>['Package',['name'=>'Package name','format'=>'Format (optional)','summary'=>'Outcome','price'=>'Price in USD','monthly'=>'Monthly USD (optional)','monthly_details'=>'What the monthly fee covers (optional)','from'=>'Starting price','delivery'=>'Delivery time'], old('clear_packages') ? [] : ($offer->exists ? $offer->tiers->toArray() : [[]])],
             'steps'=>['Step',['title'=>'Title','body'=>'What happens','timeframe'=>'Timing (optional)'], $offer->steps ?? [[]]],
             'chat_examples'=>['Example',['q'=>'Visitor question','a'=>'Sample assistant reply'], old('chat_examples_present') ? [] : ($offer->chat_examples ?? [])],
             'faqs'=>['Question',['q'=>'Question','a'=>'Answer'], $offer->faqs ?? []],
         ] as $group=>[$label,$fields,$rows])
-            <section class="mb-6" data-group>
+            <section class="mb-6" data-group="{{ $group }}">
                 <h2>{{ ['tiers'=>'Pricing packages','steps'=>'Process','chat_examples'=>'Chat preview (optional, up to 6 examples)','faqs'=>'Questions'][$group] }}</h2>
+                @if ($group === 'tiers')
+                    <input type="hidden" name="clear_packages" value="1" disabled>
+                    <p class="form-text">Package changes take effect when you save the offer.</p>
+                    <p class="alert alert-warning" role="status" data-empty-packages hidden>
+                        With no packages, this offer will be saved as a draft and hidden from the storefront. Add a package to publish it.
+                    </p>
+                @endif
                 <div data-rows>@foreach(old($group,$rows) as $index=>$row)
                     @include('agency.admin.offers.row')
                 @endforeach</div>
@@ -79,13 +86,41 @@
 <script>
 document.querySelectorAll('[data-group]').forEach(group => {
     let next = Math.max(-1, ...Array.from(group.querySelectorAll('[data-row] input[name]'), input => Number(input.name.match(/\[(\d+)\]/)?.[1] ?? -1))) + 1;
+    const rows = group.querySelector('[data-rows]');
+    const add = group.querySelector('[data-add]');
+    const clear = group.querySelector('[name="clear_packages"]');
+    const published = clear?.form.querySelector('[type="checkbox"][name="is_published"]');
+    let wasPublished = published?.checked;
+
+    function syncPackages() {
+        if (!clear) return;
+        const empty = !rows.querySelector('[data-row]');
+        clear.disabled = !empty;
+        group.querySelector('[data-empty-packages]').hidden = !empty;
+        if (empty && !published.disabled) {
+            wasPublished = published.checked;
+            published.checked = false;
+        } else if (!empty && published.disabled) {
+            published.checked = wasPublished;
+        }
+        published.disabled = empty;
+    }
+
+    syncPackages();
     group.addEventListener('click', event => {
-        if (event.target.closest('[data-remove]')) event.target.closest('[data-row]').remove();
-        if (event.target.closest('[data-add]')) {
+        if (event.target.closest('[data-remove]')) {
+            const row = event.target.closest('[data-row]');
+            const focusTarget = row.nextElementSibling?.querySelector('[data-remove]') ?? add;
+            row.remove();
+            syncPackages();
+            focusTarget.focus();
+        } else if (event.target.closest('[data-add]')) {
             const row = group.querySelector('template').content.cloneNode(true);
             row.querySelectorAll('[name]').forEach(input => input.name = input.name.replace('__index__', next));
-            group.querySelector('[data-rows]').append(row);
+            rows.append(row);
             next++;
+            syncPackages();
+            rows.lastElementChild.querySelector('input:not([type="hidden"])')?.focus();
         }
     });
 });
