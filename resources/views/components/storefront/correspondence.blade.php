@@ -13,6 +13,13 @@
                     <span>{{ $project ? 'Begin your brief' : 'Write a message' }}</span>
                 </a>
             @endunless
+            <div class="im-arch-flow mt-4" aria-label="What happens after you submit">
+                <span class="im-arch-chip">01 · Send Note</span>
+                <span class="im-arch-arrow" aria-hidden="true">→</span>
+                <span class="im-arch-chip">02 · Engineer Reply (&lt;24h)</span>
+                <span class="im-arch-arrow" aria-hidden="true">→</span>
+                <span class="im-arch-chip">03 · Free 20-Min Call &amp; Written Scope</span>
+            </div>
             <div class="correspondence-study">
                 <x-storefront.thread-study :form="$project ? 'knot' : 'signal'" :cycle="$project" :data-thread-progress="$project ? null : '#studio-message'" />
             </div>

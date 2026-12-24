@@ -108,3 +108,48 @@ it('serves a small version of an uploaded studio mark and keeps its original', f
     $this->get($url, ['If-None-Match' => $image->headers->get('ETag')])->assertStatus(304);
     $this->get(route('storefront.mark', str_repeat('0', 64)))->assertNotFound();
 });
+
+it('renders the interactive visual storytelling chapters and service simulators across public routes', function () {
+    seedPublishedStorefront();
+
+    $this->get('/')->assertOk()
+        ->assertSee('data-transform-stage', false)
+        ->assertSee('data-capability-theatre', false)
+        ->assertSee('data-chat-sim', false)
+        ->assertSee('data-erp-sim', false)
+        ->assertSee('data-rescue-sim', false)
+        ->assertSee('Chapter 01')
+        ->assertSee('Chapter 02')
+        ->assertSee('Chapter 04')
+        ->assertSee('Chapter 05')
+        ->assertSee('Chapter 06')
+        ->assertSee('Chapter 07');
+
+    $this->get('/services')->assertOk()
+        ->assertSee('data-capability-theatre', false);
+
+    $this->get('/services/ai-chat-agent')->assertOk()
+        ->assertSee('data-chat-sim', false)
+        ->assertSee('Approved Knowledge Only');
+
+    $this->get('/services/business-management-system')->assertOk()
+        ->assertSee('data-erp-sim', false);
+
+    $this->get('/services/bug-fix-rescue')->assertOk()
+        ->assertSee('data-rescue-sim', false);
+
+    $this->get('/services/web-applications')->assertOk()
+        ->assertSee('data-sim-runner', false);
+
+    $this->get('/portfolio')->assertOk()
+        ->assertSee('Interactive System Architectures')
+        ->assertSee('Ask LamLab');
+
+    $this->get('/how-we-work')->assertOk()
+        ->assertSee('Visual Engineering Journey')
+        ->assertSee('data-sim-runner', false);
+
+    $this->get('/about')->assertOk()
+        ->assertSee('Direct Engineering Partnership')
+        ->assertSee('Ask LamLab');
+});

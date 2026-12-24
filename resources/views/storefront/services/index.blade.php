@@ -37,6 +37,7 @@
     </section>
 
     @if ($categories->isNotEmpty())
+        <x-storefront.capability-theatre />
         <section class="scene track-message" data-palette="ink" aria-label="About {{ $store->brand_name }} services">
             <x-storefront.signature :text="$studioCopy['brand_line'] ?? $store->brand_name" :caption="false" />
             <p data-chapter-arrival>{{ $studioCopy['services_seo_description'] }}</p>

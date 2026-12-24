@@ -90,6 +90,7 @@
                 </ol>
                 <a class="transmit" href="{{ $booking }}"><span>{{ $studio->cta_label ?: $studioCopy['inquiry_title'] }}</span><i aria-hidden="true"></i></a>
             </section>
+            <x-storefront.process-evolution :steps="$steps" />
         </section>
     @endif
 

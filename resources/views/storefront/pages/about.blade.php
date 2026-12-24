@@ -34,6 +34,14 @@
 
     @include('storefront.partials.studio-essay')
 
+    <section class="scene im-theatre" data-palette="ink" aria-labelledby="about-evidence-heading">
+        <div class="container-page">
+            <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Direct Engineering Partnership</p>
+            <h2 id="about-evidence-heading" class="chapter-title" style="margin-top:.75rem">What the studio builds &amp; operates<span class="accent-stop">.</span></h2>
+            <x-storefront.portfolio-exhibition />
+        </div>
+    </section>
+
     @if ($hasStudio)
         <section class="scene about-story" aria-labelledby="studio" data-palette="daylight">
             <div class="container-page about-story-grid">

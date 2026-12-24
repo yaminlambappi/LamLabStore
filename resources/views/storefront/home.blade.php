@@ -43,6 +43,18 @@
                 </a>
             @endif
             <a class="origin-scroll" href="#studio-story">{{ $studioCopy['home_explore'] }} <span aria-hidden="true">↓</span></a>
+            <div class="im-hero-clarity" aria-label="What {{ $store->brand_name }} builds">
+                <div class="im-hero-clarity-lead">
+                    <span class="im-chapter-dot" style="color:var(--im-lime)" aria-hidden="true"></span>
+                    <span><strong>{{ $studioCopy['brand_line'] }}</strong> · AI agents, automations &amp; custom software</span>
+                </div>
+                <ul class="im-hero-pills">
+                    <li><a href="#intelligence-action-heading">Interactive Demos ↓</a></li>
+                    <li><a href="{{ route('storefront.services.index') }}">Services ↗</a></li>
+                    @if ($offers)<li><a href="#offers">Offers ↗</a></li>@endif
+                    <li><a href="{{ route('storefront.inquiry') }}">{{ $studioCopy['nav_cta'] }} ↗</a></li>
+                </ul>
+            </div>
             <button type="button" class="hero-swipe" data-hero-lock aria-pressed="false" hidden>Tap to lock <span aria-hidden="true">↔</span></button>
         </section>
     </div>
@@ -50,7 +62,7 @@
     <section id="studio-story" class="scene studio-story-intro" data-palette="ink" aria-labelledby="studio-title">
         <canvas class="chapter-contours" data-contour="LamLab story" data-contour-period="580" aria-hidden="true"></canvas>
         <div class="origin-copy container-page">
-            <p class="eyebrow">{{ $studio->hero_eyebrow }}</p>
+            <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Chapter 01 · {{ $studio->hero_eyebrow }}</p>
             @php
                 $titleParts = explode(' ', trim($studio->hero_title ?? $store->brand_name), 2);
             @endphp
@@ -69,18 +81,23 @@
 
     @if (filled($studioCopy['problem_title']) && filled($studioCopy['problem_body']))
     <section id="problem" class="scene problem-band" aria-labelledby="problem-heading">
-        <div class="container-page problem-grid">
-            <header class="section-intro" data-chapter-arrival>
-                <p class="eyebrow">{{ $studioCopy['home_problem_label'] }}</p>
-                <h2 id="problem-heading" class="chapter-title">{{ $studioCopy['problem_title'] }}</h2>
-            </header>
-            <div class="problem-copy">
-                <p>{{ $studioCopy['problem_body'] }}</p>
-                @if (filled($studioCopy['stakes_body']))<p>{{ $studioCopy['stakes_body'] }}</p>@endif
+        <div class="container-page">
+            <div class="problem-grid">
+                <header class="section-intro" data-chapter-arrival>
+                    <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Chapter 02 · {{ $studioCopy['home_problem_label'] }}</p>
+                    <h2 id="problem-heading" class="chapter-title">{{ $studioCopy['problem_title'] }}</h2>
+                </header>
+                <div class="problem-copy">
+                    <p>{{ $studioCopy['problem_body'] }}</p>
+                    @if (filled($studioCopy['stakes_body']))<p>{{ $studioCopy['stakes_body'] }}</p>@endif
+                </div>
             </div>
+            <x-storefront.transformation-stage :studioCopy="$studioCopy" />
         </div>
     </section>
     @endif
+
+    <x-storefront.capability-theatre :startingPrice="$startingPrice" />
 
     @if ($studio->show_services && $serviceCategories->isNotEmpty())
         <section id="services" class="scene works service-catalogue" data-palette="paper" aria-labelledby="services-heading">
@@ -158,7 +175,7 @@
     <section class="scene method" data-palette="ink" aria-labelledby="process-heading">
         <div class="container-page">
             <header class="method-head">
-                <p class="eyebrow">Method</p>
+                <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Chapter 06 · Working Together</p>
                 <h2 id="process-heading" class="chapter-title">{{ $studioCopy['method_title'] }}</h2>
             </header>
             <ol class="method-track">
@@ -172,12 +189,26 @@
                     </li>
                 @endforeach
             </ol>
+            <x-storefront.process-evolution :steps="$studio->process_steps ?? []" />
             @if (in_array('how-we-work', $publishedPages, true))
-                <a class="text-link" href="{{ url('/how-we-work') }}">How we work</a>
+                <a class="text-link mt-6" href="{{ url('/how-we-work') }}">How we work <span aria-hidden="true">↗</span></a>
             @endif
         </div>
     </section>
     @endif
+
+    <section class="scene im-theatre" data-palette="ink" aria-labelledby="engineering-evidence-heading">
+        <div class="container-page">
+            <header class="works-head">
+                <div>
+                    <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Chapter 05 · Engineering Evidence</p>
+                    <h2 id="engineering-evidence-heading" class="chapter-title" style="margin-top:.75rem">Systems engineered in the studio<span class="accent-stop">.</span></h2>
+                </div>
+                <a class="text-link" href="{{ route('storefront.portfolio') }}">Full engineer portfolio <span aria-hidden="true">↗</span></a>
+            </header>
+            <x-storefront.portfolio-exhibition />
+        </div>
+    </section>
 
     @if ($offers)
         @include('storefront.partials.offer-lanes', ['carousel' => true])
@@ -225,7 +256,7 @@
 
     <section class="scene close" data-palette="ink" aria-labelledby="close-heading">
         <div class="container-page close-grid">
-            <p class="eyebrow">Invitation</p>
+            <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Chapter 07 · Start Something</p>
             <h2 id="close-heading" class="close-title">{{ $studio->cta_title }}</h2>
             <div class="close-brief">
                 @if (filled($studio->cta_body))<p>{{ $studio->cta_body }}</p>@endif

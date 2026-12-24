@@ -49,6 +49,14 @@
 
     @include('storefront.partials.studio-essay', ['essayTitle' => $studioCopy['portfolio_studies_title']])
 
+    <section class="scene im-theatre" data-palette="ink" aria-labelledby="studio-systems-heading">
+        <div class="container-page">
+            <p class="im-chapter-badge"><span class="im-chapter-dot" aria-hidden="true"></span>Engineering Exhibition</p>
+            <h2 id="studio-systems-heading" class="chapter-title" style="margin-top:.75rem">Interactive System Architectures<span class="accent-stop">.</span></h2>
+            <x-storefront.portfolio-exhibition />
+        </div>
+    </section>
+
     @if ($projects->isNotEmpty())
         <section class="scene exhibition" data-palette="ink" aria-labelledby="projects-heading">
             <div class="container-page">

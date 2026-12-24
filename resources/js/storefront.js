@@ -5,6 +5,7 @@ import {mountContours, mountResolve} from './graphics.js';
 import {mountArrivals} from './arrive.js';
 import {mountThreadStudies} from './thread-study.js';
 import {mountHeroInput, mountProcessMap, mountStudioEssay, mountStudioFans} from './studio-interactions.js';
+import {mountIntelligenceMotion} from './intelligence-motion.js';
 
 const onReady = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 
@@ -218,6 +219,7 @@ onReady(() => {
     mountArrivals();
     mountStudioFans();
     mountProcessMap();
+    mountIntelligenceMotion();
 
     document.querySelectorAll('.offer-demo').forEach(demo => {
         const replies = demo.querySelectorAll('.demo-reply');

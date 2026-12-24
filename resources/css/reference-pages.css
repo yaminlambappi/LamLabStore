@@ -1,3 +1,5 @@
+@import './intelligence-motion.css';
+
 /* Portfolio follows the reference's pale title, profile and editorial sequence. */
 .portfolio-feature {
     padding: clamp(5rem, 7vw, 8.6rem) var(--reference-edge) clamp(2.8rem, 7vw, 7rem);

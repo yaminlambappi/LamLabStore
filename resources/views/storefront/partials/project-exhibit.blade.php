@@ -11,5 +11,12 @@
     <div>
         <h3>{{ $project->title }}</h3>
         <p>{{ $project->summary }}</p>
+        @if (!empty($project->stack))
+            <div class="im-arch-flow mt-3">
+                @foreach (array_slice($project->stack, 0, 4) as $tech)
+                    <span class="im-arch-chip">{{ $tech }}</span>
+                @endforeach
+            </div>
+        @endif
     </div>
 </a>

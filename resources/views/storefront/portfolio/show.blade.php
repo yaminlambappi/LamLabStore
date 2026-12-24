@@ -33,6 +33,17 @@
         @endif
 
         <section class="scene service-body" data-palette="paper" aria-label="Case narrative">
+            <div class="container-page">
+                @if ($project->stack || $project->features)
+                    <div class="im-arch-flow mb-8" aria-label="Project architecture and technology">
+                        <span class="mono" style="color:var(--im-lime)">Architecture &amp; Stack:</span>
+                        @foreach ($project->stack ?? array_slice($project->features ?? [], 0, 4) as $node)
+                            <span class="im-arch-chip">{{ $node }}</span>
+                            @unless ($loop->last)<span class="im-arch-arrow" aria-hidden="true">→</span>@endunless
+                        @endforeach
+                    </div>
+                @endif
+            </div>
             <div class="container-page service-anatomy">
                 <div class="case-narrative">
                     @foreach (['problem' => 'Problem', 'solution' => 'Solution', 'implementation' => 'Technical implementation'] as $field => $label)

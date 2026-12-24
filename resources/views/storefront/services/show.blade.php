@@ -28,6 +28,8 @@
 
         <x-storefront.catalog-gallery :items="array_slice($service->mediaItems(), 1)" />
 
+        <x-storefront.service-simulator :service="$service" />
+
         <section class="scene service-body" data-palette="paper" aria-label="Service brief">
             <div class="container-page service-anatomy">
                 <div class="service-copy">

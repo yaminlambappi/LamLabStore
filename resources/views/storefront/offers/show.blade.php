@@ -15,6 +15,12 @@
         <x-storefront.catalog-hero class="offer-detail-hero" :eyebrow="$offer['demo_category'].' / Studio offer'" :title="$offer['title']">
             <p>{{ $offer['summary'] }}</p>
             <p class="catalog-price"><strong>@if ($multiple)From @endif{{ \App\Support\OfferCatalog::price($first) }}</strong> · {{ $first['delivery'] }}</p>
+            <div class="im-arch-flow mt-4" aria-label="Offer delivery flow">
+                @foreach ($offer['steps'] as $step)
+                    <span class="im-arch-chip">{{ sprintf('%02d', $loop->iteration) }} · {{ $step['title'] }}</span>
+                    @unless ($loop->last)<span class="im-arch-arrow" aria-hidden="true">→</span>@endunless
+                @endforeach
+            </div>
             <x-slot:actions>
                 <a href="{{ $booking }}" class="catalog-button">Book this ↗</a>
                 <a href="#pricing" class="catalog-link">{{ $multiple ? 'Compare tiers' : 'Pricing details' }} ↓</a>
